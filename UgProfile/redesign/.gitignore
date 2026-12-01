@@ -1,0 +1,7 @@
+figma/
+shots/
+scripts/upload_new.php
+# токены Telegram / reCAPTCHA secret — не коммитить
+orig/local/php_interface/
+work/local/php_interface/
+orig/local/tools/ajax.php

@@ -1,0 +1,392 @@
+/local/templates/profile/page_templates/bootstrap/template.php	4336
+/local/templates/profile/page_templates/bootstrap/lang/ru/template.php	613
+/local/templates/profile/js/app.js	14248
+/local/templates/profile/js/common.js	12176
+/local/templates/profile/js/jquery.cookie.js	3140
+/local/templates/profile/js/calc.js	5728
+/local/templates/profile/js/source.js	1161
+/local/templates/profile/css/media.css	86309
+/local/templates/profile/css/app.css	4959
+/local/templates/profile/css/main2.css	88039
+/local/templates/profile/css/main.css	93101
+/local/templates/profile/css/fonts.old	1567
+/local/templates/profile/css/custom-news-accordion.css	3737
+/local/templates/profile/css/fonts.css	1560
+/local/templates/profile/description.php	115
+/local/templates/profile/libs/slick-1.5.9/slick/slick.min.js	84264
+/local/templates/profile/libs/slick-1.5.9/slick/slick.css	1782
+/local/templates/profile/libs/slick-1.5.9/slick/config.rb	161
+/local/templates/profile/libs/slick-1.5.9/slick/slick.js	80214
+/local/templates/profile/libs/slick-1.5.9/slick/slick-theme.css	3030
+/local/templates/profile/libs/jQueryFormStyler-master/jquery.formstyler.css	12667
+/local/templates/profile/libs/jQueryFormStyler-master/jquery.formstyler.min.js	18702
+/local/templates/profile/libs/jquery-mousewheel/jquery.mousewheel.min.js	1644
+/local/templates/profile/libs/bootstrap/bootstrap-grid.css	44628
+/local/templates/profile/libs/jquery/jquery-3.6.0.min.js	89501
+/local/templates/profile/libs/respond/respond.min.js	4591
+/local/templates/profile/libs/mask/jquery.maskedinput.js	10498
+/local/templates/profile/libs/fancybox-master/dist/jquery.fancybox.js	160667
+/local/templates/profile/libs/fancybox-master/dist/jquery.fancybox.min.css	12795
+/local/templates/profile/libs/fancybox-master/dist/jquery.fancybox.min.js	68253
+/local/templates/profile/libs/fancybox-master/dist/jquery.fancybox.css	17412
+/local/templates/profile/libs/html5shiv/html5shiv.min.js	2636
+/local/templates/profile/libs/html5shiv/html5shiv-printshiv.min.js	4272
+/local/templates/profile/libs/html5shiv/respond.min.js	4591
+/local/templates/profile/libs/html5shiv/es5-shim.min.js	14315
+/local/templates/profile/libs/scroll2id/PageScroll2id.min.js	13026
+/local/templates/profile/libs/fontawesome-free-5.12.0-web/css/all.min.css	170570
+/local/templates/profile/libs/ion.rangeSlider-master/License.md	1099
+/local/templates/profile/libs/ion.rangeSlider-master/CONTRIBUTING.md	907
+/local/templates/profile/libs/ion.rangeSlider-master/.npmignore	45
+/local/templates/profile/libs/ion.rangeSlider-master/js/ion.rangeSlider.js	84707
+/local/templates/profile/libs/ion.rangeSlider-master/js/ion.rangeSlider.min.js	41171
+/local/templates/profile/libs/ion.rangeSlider-master/history.md	4242
+/local/templates/profile/libs/ion.rangeSlider-master/readme.md	13779
+/local/templates/profile/libs/ion.rangeSlider-master/css/ion.rangeSlider.css	13296
+/local/templates/profile/libs/ion.rangeSlider-master/css/ion.rangeSlider.min.css	11084
+/local/templates/profile/libs/ion.rangeSlider-master/.github/FUNDING.yml	62
+/local/templates/profile/libs/ion.rangeSlider-master/package.json	1115
+/local/templates/profile/libs/ion.rangeSlider-master/.editorconfig	89
+/local/templates/profile/libs/ion.rangeSlider-master/.gitignore	5
+/local/templates/profile/libs/ion.rangeSlider-master/less/_base.less	2648
+/local/templates/profile/libs/ion.rangeSlider-master/less/_mixins.less	274
+/local/templates/profile/libs/ion.rangeSlider-master/less/skins/square.less	2027
+/local/templates/profile/libs/ion.rangeSlider-master/less/skins/sharp.less	2839
+/local/templates/profile/libs/ion.rangeSlider-master/less/skins/big.less	2872
+/local/templates/profile/libs/ion.rangeSlider-master/less/skins/round.less	2570
+/local/templates/profile/libs/ion.rangeSlider-master/less/skins/modern.less	4256
+/local/templates/profile/libs/ion.rangeSlider-master/less/skins/flat.less	2649
+/local/templates/profile/libs/ion.rangeSlider-master/less/irs.less	186
+/local/templates/profile/libs/ion.rangeSlider-master/bower.json	943
+/local/templates/profile/template_styles.css	0
+/local/templates/profile/footer.php	7685
+/local/templates/profile/components/bitrix/system.auth.confirmation/flat/template.php	2574
+/local/templates/profile/components/bitrix/system.auth.confirmation/flat/lang/en/template.php	133
+/local/templates/profile/components/bitrix/system.auth.confirmation/flat/lang/ru/template.php	169
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/green/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/green/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/yellow/colors.css	117
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/yellow/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/wood/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/wood/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/blue/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/blue/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/red/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/red/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/black/colors.css	113
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/themes/black/colors.min.css	101
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/template.php	3802
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/lang/en/template.php	85
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/lang/ru/template.php	83
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4/card/template.php	1741
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/green/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/green/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/yellow/colors.css	117
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/yellow/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/wood/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/wood/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/blue/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/blue/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/red/colors.css	116
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/red/colors.min.css	104
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/black/colors.css	113
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/themes/black/colors.min.css	101
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/template.php	3824
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/lang/en/template.php	85
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/lang/ru/template.php	83
+/local/templates/profile/components/bitrix/catalog.item/bootstrap_v4_catalog/card/template.php	2253
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/template.php	1462
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/script.map.js	4295
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/result_modifier.php	813
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/lang/en/template.php	580
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/lang/ru/template.php	831
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/top_template.php	740
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/script.js	5335
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/ajax_template.php	1575
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/script.min.js	3841
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/style.css	4790
+/local/templates/profile/components/bitrix/sale.basket.basket.line/_bootstrap_v4/style.min.css	4065
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/template.php	1443
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/empty.php	255
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/script.map.js	4295
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/result_modifier.php	934
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/lang/en/template.php	580
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/lang/ru/template.php	1129
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/lang/ru/ajax_template.php	307
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/top_template.php	188
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/script.js	5335
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/ajax_template.php	7918
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/script.min.js	3841
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/style.css	4790
+/local/templates/profile/components/bitrix/sale.basket.basket.line/bootstrap_v4/style.min.css	4065
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/template.php	1227
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/script.map.js	4295
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/result_modifier.php	522
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/lang/en/template.php	580
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/lang/ru/template.php	829
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/top_template.php	851
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/script.js	5335
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/ajax_template.php	200
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/script.min.js	3841
+/local/templates/profile/components/bitrix/sale.basket.basket.line/header_links/style.css	4719
+/local/templates/profile/components/bitrix/menu/footer/template.php	502
+/local/templates/profile/components/bitrix/menu/.default/template.php	478
+/local/templates/profile/components/bitrix/system.pagenavigation/bootstrap_v4/template.php	5436
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/.parameters.php	1400
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/template.php	2091
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/result_modifier.php	2952
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/lang/en/.parameters.php	900
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/lang/en/template.php	126
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/lang/ru/.parameters.php	1370
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/lang/ru/template.php	174
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/style.css	2776
+/local/templates/profile/components/bitrix/catalog.section.list/bootstrap_v4/style.min.css	2306
+/local/templates/profile/components/bitrix/catalog.section.list/slidebar-catalog/template.php	885
+/local/templates/profile/components/bitrix/breadcrumb/bootstrap_v4/template.php	1160
+/local/templates/profile/components/bitrix/news.detail/bootstrap_v4/template.php	4489
+/local/templates/profile/components/bitrix/news.detail/bootstrap_v4/script.js	639
+/local/templates/profile/components/bitrix/system.auth.forgotpasswd/flat/template.php	3234
+/local/templates/profile/components/bitrix/system.auth.forgotpasswd/flat/lang/en/template.php	560
+/local/templates/profile/components/bitrix/system.auth.forgotpasswd/flat/lang/ru/template.php	928
+/local/templates/profile/components/bitrix/news/bootstrap_v4/lang/en/news.php	29
+/local/templates/profile/components/bitrix/news/bootstrap_v4/lang/ru/news.php	32
+/local/templates/profile/components/bitrix/news/bootstrap_v4/detail.php	3742
+/local/templates/profile/components/bitrix/news/bootstrap_v4/news.php	4140
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/green/colors.css	140
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/green/colors.min.css	125
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/yellow/colors.css	141
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/yellow/colors.min.css	126
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/wood/colors.css	4802
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/wood/colors.min.css	4373
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/vendor/color.css	19
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/vendor/color.min.css	0
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/blue/colors.css	139
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/blue/colors.min.css	124
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/red/colors.css	138
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/red/colors.min.css	123
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/black/colors.css	4829
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/themes/black/colors.min.css	4402
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/.parameters.php	2209
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/template.php	2966
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/ajax.php	178
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/script.map.js	18464
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/result_modifier.php	1688
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/lang/en/.parameters.php	783
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/lang/en/template.php	339
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/lang/ru/.parameters.php	1102
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/lang/ru/template.php	416
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/component_epilog.php	202
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/script.js	21725
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/style.css	18033
+/local/templates/profile/components/bitrix/catalog.smart.filter/bootstrap_v4/xml.php	3589
+/local/templates/profile/components/bitrix/system.auth.authorize/flat/template.php	4758
+/local/templates/profile/components/bitrix/system.auth.authorize/flat/lang/en/template.php	843
+/local/templates/profile/components/bitrix/system.auth.authorize/flat/lang/ru/template.php	1238
+/local/templates/profile/components/bitrix/system.auth.registration/flat/template.php	9374
+/local/templates/profile/components/bitrix/system.auth.registration/flat/lang/en/template.php	975
+/local/templates/profile/components/bitrix/system.auth.registration/flat/lang/ru/template.php	1312
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/lang/en/section_horizontal.php	59
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/lang/en/sections.php	59
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/lang/ru/section_horizontal.php	77
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/lang/ru/sections.php	118
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/section_horizontal.php	12440
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/search.php	9844
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/section.php	1780
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/element.php	13789
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/compare.php	2759
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/sections.php	18381
+/local/templates/profile/components/bitrix/catalog/bootstrap_v4/result_modifier.php	178
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/.parameters.php	3159
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/template.php	1474
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/ajax.php	2072
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/result_modifier.php	4006
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/lang/en/.parameters.php	675
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/lang/en/template.php	47
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/lang/ru/.parameters.php	1403
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/lang/ru/template.php	51
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/style.css	533
+/local/templates/profile/components/bitrix/search.title/bootstrap_v4/style.min.css	436
+/local/templates/profile/components/bitrix/catalog.section/catalog_sliders_article/template.php	5916
+/local/templates/profile/components/bitrix/catalog.section/catalog_sliders_article/result_modifier.php	264
+/local/templates/profile/components/bitrix/catalog.section/catalog_sliders/template.php	5892
+/local/templates/profile/components/bitrix/catalog.section/catalog_sliders/result_modifier.php	264
+/local/templates/profile/components/bitrix/catalog.section/catalog_sliders/component_epilog.php	1488
+/local/templates/profile/components/bitrix/catalog.section/bootstrap_v4/template.php	12824
+/local/templates/profile/components/bitrix/catalog.section/bootstrap_v4/result_modifier.php	255
+/local/templates/profile/components/bitrix/catalog.section/bootstrap_v4/lang/en/template.php	230
+/local/templates/profile/components/bitrix/catalog.section/bootstrap_v4/lang/ru/template.php	299
+/local/templates/profile/components/bitrix/catalog.section/bootstrap_v4/component_epilog.php	1432
+/local/templates/profile/components/bitrix/system.auth.changepasswd/flat/template.php	6645
+/local/templates/profile/components/bitrix/system.auth.changepasswd/flat/lang/en/template.php	667
+/local/templates/profile/components/bitrix/system.auth.changepasswd/flat/lang/ru/template.php	871
+/local/templates/profile/components/bitrix/news.list/article_sidebar/template.php	1819
+/local/templates/profile/components/bitrix/news.list/bootstrap_v4/template.php	1842
+/local/templates/profile/components/bitrix/news.list/slider-billbord/template.php	2530
+/local/templates/profile/components/bitrix/news.list/ser/template.php	1192
+/local/templates/profile/components/bitrix/news.list/faq/template.php	1265
+/local/templates/profile/components/bitrix/news.list/vacancies/template.php	1173
+/local/templates/profile/components/bitrix/news.list/catalog_related/template.php	1498
+/local/templates/profile/components/bitrix/catalog.search/bootstrap_v4/template.php	12024
+/local/templates/profile/components/bitrix/catalog.element/bootstrap_v4/template.php	29208
+/local/templates/profile/components/bitrix/catalog.element/bootstrap_v4/result_modifier.php	264
+/local/templates/profile/components/bitrix/catalog.element/bootstrap_v4/component_epilog.php	1761
+/local/templates/profile/components/bitrix/catalog.element/bootstrap_v4/script.js	81865
+/local/templates/profile/components/bitrix/catalog.element/bootstrap_v4/style.css	29726
+/local/templates/profile/components/bitrix/catalog.element/fancybox_card/template.php	5566
+/local/templates/profile/header.php	6327
+/local/templates/profile/schema-jsonld.php	10445
+/local/templates/profile/billbord-opt-once.php	37
+/local/templates/profile/billbord-cache-clear.php	37
+
+--- fonts/images counts
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/components
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/css
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/fonts
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/img
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/js
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/libs
+/var/www/u3108418/data/www/ugprofile.ru/local/templates/profile/page_templates
+Furore.ttf
+Furore.woff
+Furore.woff2
+GothamProBlack
+GothamProBlackItalic
+GothamProBold
+GothamProBoldItalic
+GothamProItalic
+GothamProLight
+GothamProLightItalic
+GothamProMedium
+GothamProMediumItalic
+GothamProRegular
+Mont-Bold.ttf
+Mont-Bold.woff
+Mont-Bold.woff2
+Mont-Light.ttf
+Mont-Light.woff
+Mont-Light.woff2
+Mont-Regular.ttf
+Mont-Regular.woff
+Mont-Regular.woff2
+Mont-SemiBold.ttf
+Mont-SemiBold.woff
+Mont-SemiBold.woff2
+ag-futura-bold
+
+--- root
+404.php
+_load-products/
+about/
+auth/
+bitrix/
+calculator/
+calculator_test/
+catalog/
+cgi-bin/
+favicon.ico
+favicon.png
+favicon.svg
+googlef2bbc12588a350f4.html
+include/
+index.html
+index.php
+local/
+login/
+marketplace/
+news/
+personal/
+php.ini
+privacy-policy/
+robots.txt
+sitemap-files.xml
+sitemap-iblock-1.xml
+sitemap-iblock-2.xml
+sitemap-iblock-3.xml
+sitemap.xml
+soglasie/
+storage.php
+test/
+thanks/
+upload/
+urlrewrite.php
+yandex_76fb654d80631594.html
+
+--- index.php
+<?
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetTitle("Металлопрофиль и металлопрокат от производителя — Купить в Ростове-на-Дону | Юг Профиль");
+$APPLICATION->SetPageProperty("description", "Производитель металлопрофиля и металлопроката в Ростове-на-Дону - Купить оптом и в розницу на заводе Юг Профиль. Выгодные цены на профнастил, трубы, сэндвич-панели и другие товары для строительства. Доставка по ЮФО и России. 20 лет на рынке.");
+?>
+
+<?$APPLICATION->IncludeComponent("bitrix:main.include", "", ["AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/section-billbord.php"], false, ['HIDE_ICONS' => 'Y']);?>
+
+<?$APPLICATION->IncludeComponent("bitrix:main.include", "", ["AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/section-advantages.php"], false, ['HIDE_ICONS' => 'Y']);?>
+
+<?$APPLICATION->IncludeComponent("bitrix:main.include", "", ["AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/section-categories.php"], false, ['HIDE_ICONS' => 'Y']);?>
+
+<?$APPLICATION->IncludeComponent("bitrix:main.include", "", ["AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/section-catalog-slider.php"], false, ['HIDE_ICONS' => 'Y']);?>
+
+<?$APPLICATION->IncludeComponent("bitrix:main.include", "", ["AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/section-about-home.php"], false, ['HIDE_ICONS' => 'Y']);?>
+
+<?$APPLICATION->IncludeComponent("bitrix:main.include", "", ["AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/section-steps.php"], false, ['HIDE_ICONS' => 'Y']);?>
+
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+--- include
+about-article-desc-home.php
+about-article-desc.php
+about-article-img.php
+about-article-title-home.php
+about-article-title.php
+about-desc.php
+about-title.php
+article-info-about.php
+card-tab-delivery.php
+delivery-desc.php
+footer-menu-catalog.php
+footer-menu-main.php
+footer-our-factories.php
+forms
+guarantee-article-desc.php
+guarantee-desc.php
+guarantee-title.php
+header-menu-main-mobile.php
+header-menu-main.php
+home-help.php
+location-drodown.php
+payment-desc-1.php
+payment-desc-2.php
+payment-title.php
+privacy-policy.php
+ral_colors.php
+retails-advantages-desc.php
+retails-desc.php
+retails-title.php
+section-about-advantages.php
+section-about-banner.php
+section-about-home.php
+section-about-vacancies.php
+section-advantages-desc.php
+section-advantages.php
+section-billbord-desc-1.php
+section-billbord-desc-2.php
+section-billbord.php
+section-catalog-slider.php
+section-categories-desc.php
+section-categories.php
+section-consultation-desc.php
+section-consultation.php
+section-steps-desc-opt.php
+section-steps-desc.php
+section-steps-opt.php
+section-steps.php
+ug-news-rest-check.php
+ug-news-rest-cleanup.php
+ug-news-rest-opcache.php
+ug-news-rest-probe.php
+ug-news-rest-setup.php
+ug-news-rest.php
+wholesale-advantages-desc.php
+wholesale-desc.php
+wholesale-title.php
+
+[cleanup] 404

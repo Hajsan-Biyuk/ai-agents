@@ -1,0 +1,62 @@
+/* Новогоднее оформление по макету «главная НГ».
+   Подключается только при галочке «Новогоднее оформление сайта» (Настройки сайта, askaron.settings UF_NEW_YEAR).
+   Зимнее фото первого экрана выводит /include/section-billbord.php. */
+
+/* Шапка Деда Мороза на логотипе: 85×57 при логотипе 198×50, растёт вместе с логотипом */
+.ugp-ny .header .logo {
+  position: relative;
+  display: block;
+}
+.ugp-ny .header .logo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -15.2%;
+  top: -72%;
+  width: 42.8%;
+  aspect-ratio: 85 / 57;
+  background: url(../img/ny/santa-hat.svg) no-repeat center / contain;
+  pointer-events: none;
+}
+
+/* «Расчёт кровли онлайн» — над «Стать дилером», зимнее фото, красный текст */
+.ugp-ny .billbord__info {
+  display: flex;
+  flex-direction: column;
+}
+.ugp-ny .calculator-block {
+  order: -1;
+  margin-bottom: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  color: #c1121f;
+  font-weight: 800;
+  background:
+    linear-gradient(
+      172deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    url(../img/ny/calc.jpg) no-repeat center / cover;
+}
+.ugp-ny .calculator-block span {
+  font-size: 160%;
+  line-height: 130%;
+  max-width: 9em;
+}
+.ugp-ny .dealer-block {
+  margin-bottom: 0;
+}
+
+/* Зимнее фото — один слайд: без этого slick сжимает ленту до пропорций картинки */
+.ugp-ny .slider-billbord .slick-list {
+  width: 100%;
+}
+
+/* ≤1200: у шапки сайта меньше отступ сверху — шапку Деда Мороза уменьшаем, чтобы не обрезалась краем экрана */
+@media only screen and (max-width: 1200px) {
+  .ugp-ny .header .logo::before {
+    left: -12%;
+    top: -45%;
+    width: 34%;
+  }
+}
