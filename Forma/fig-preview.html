@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>FORMA — проба иллюстраций</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .pv {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        padding: 20px;
+      }
+      .pv .media {
+        border-radius: 26px;
+        aspect-ratio: 16 / 11;
+      }
+      .pv .media::after {
+        background: linear-gradient(
+          180deg,
+          transparent 62%,
+          rgb(13 13 18 / 92%)
+        );
+      }
+      .fig {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      h1 {
+        padding: 20px 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="greet">Проба иллюстраций</h1>
+    <div class="pv" id="pv"></div>
+    <script type="module">
+      import { FIG, figSvg, figure, animateFigs } from "./figures.js";
+      const names = {
+        Barbell_Squat: "Присед со штангой",
+        "Barbell_Bench_Press_-_Medium_Grip": "Жим штанги лёжа",
+        "EZ-Bar_Skullcrusher": "Французский жим EZ-грифа",
+      };
+      document.getElementById("pv").innerHTML = Object.keys(FIG)
+        .flatMap((id) =>
+          ["m", "f"].map(
+            (s) => `<div class="media">${figSvg(id, s)}
+          <div class="ov"><div class="chips"><span class="chip">${s === "m" ? "Мужчина" : "Женщина"}</span></div><h3>${names[id]}</h3></div></div>`,
+          ),
+        )
+        .join("");
+      const k = location.hash.match(/k=([\d.]+)/); // #k=0 / #k=1 — стоп-кадр для скриншотов
+      if (k)
+        document
+          .querySelectorAll("svg[data-fig]")
+          .forEach(
+            (el) =>
+              (el.innerHTML = figure(el.dataset.fig, el.dataset.sex, +k[1])),
+          );
+      else animateFigs();
+    </script>
+  </body>
+</html>
