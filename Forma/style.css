@@ -21,47 +21,14 @@
   --line: rgb(255 248 235 / 8%);
   --tx: #f1ece3;
   --mu: #8e887e;
-  --ac: #f1ece3;
+  --ac: #ff7a2f;
   --ac-dim: color-mix(in srgb, var(--ac) 9%, transparent);
-  --on-ac: #0b0b0b;
+  --on-ac: #160b04;
   --vi: #8e887e;
   --r: 24px;
   --head: unbounded, system-ui, sans-serif;
 
   color-scheme: dark;
-}
-
-/* Темы: ?t=ember|cobalt|gold|ice — пока выбираем, по умолчанию «кость» */
-:root[data-theme='ember'] {
-  --ac: #ff7a2f;
-  --on-ac: #160b04;
-}
-
-:root[data-theme='cobalt'] {
-  --bg: #0a0b10;
-  --s1: #12141b;
-  --s2: #1a1d26;
-  --line: rgb(235 240 255 / 8%);
-  --tx: #eef1f7;
-  --mu: #8a90a0;
-  --ac: #4466ff;
-  --on-ac: #fff;
-}
-
-:root[data-theme='gold'] {
-  --ac: #e6b450;
-  --on-ac: #161005;
-}
-
-:root[data-theme='ice'] {
-  --bg: #0b0c0e;
-  --s1: #131518;
-  --s2: #1b1e22;
-  --line: rgb(235 245 255 / 8%);
-  --tx: #eef2f5;
-  --mu: #8b9299;
-  --ac: #9fd3ff;
-  --on-ac: #07121b;
 }
 
 *,
