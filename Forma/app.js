@@ -580,7 +580,9 @@ async function makeStory(r) {
   c.width = 1080;
   c.height = 1920;
   const g = c.getContext('2d');
-  g.fillStyle = '#0d0c0b';
+  const css = getComputedStyle(document.documentElement);
+  const ac = css.getPropertyValue('--ac').trim();
+  g.fillStyle = css.getPropertyValue('--bg').trim();
   g.fillRect(0, 0, 1080, 1920);
   const text = (t, x, y, font, color) => {
     g.font = font;
@@ -589,11 +591,11 @@ async function makeStory(r) {
     return g.measureText(t).width;
   };
   const w = text('FORMA', 90, 180, '800 56px Unbounded', '#f1ece3');
-  text('.', 90 + w, 180, '800 56px Unbounded', '#f1ece3');
+  text('.', 90 + w, 180, '800 56px Unbounded', ac);
   const date = new Date(r.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
   text(`${date} · неделя ${r.wk}`.toUpperCase(), 90, 470, '600 34px system-ui, sans-serif', '#8e887e');
   text(plan[r.d].title, 90, 600, '800 110px Unbounded', '#f1ece3');
-  text('готово', 90, 730, '800 110px Unbounded', '#f1ece3');
+  text('готово', 90, 730, '800 110px Unbounded', ac);
   const tiles = [
     [mins(r.dur), 'время'],
     [tons(r.ton), 'тоннаж'],
@@ -612,7 +614,7 @@ async function makeStory(r) {
   });
   let y = 1440;
   if (r.prs.length) {
-    text('НОВЫЕ РЕКОРДЫ', 90, y, '600 30px system-ui, sans-serif', '#f1ece3');
+    text('НОВЫЕ РЕКОРДЫ', 90, y, '600 30px system-ui, sans-serif', ac);
     for (const id of r.prs.slice(0, 3)) text(prText(id, r), 90, (y += 64), '500 40px system-ui, sans-serif', '#f1ece3');
   }
   text('Персональная программа тренировок', 90, 1820, '500 32px system-ui, sans-serif', '#8e887e');

@@ -204,7 +204,6 @@ function joints(p) {
   return { hip, d, n, at, neck, head, sh, elbow, wrist, knee, ankle, toe };
 }
 
-const ACCENT = "#f6f1e8";
 const LINE =
   'fill="none" stroke="#2f2b26" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"';
 
@@ -243,7 +242,7 @@ function person(J, hi) {
   const depth = [6, -3]; // дальние рука и нога чуть смещены — объём
   const far = (p) => add(p, depth);
   const glow = (d) =>
-    `<path d="${d}" fill="${ACCENT}" fill-opacity=".92" filter="url(#fgG)"/>`;
+    `<path d="${d}" style="fill: var(--ac)" fill-opacity=".9" filter="url(#fgG)"/>`;
   const torsoShape = (pts) => smooth(pts.map(([t, o]) => J.at(t, o)));
   const fist = (w, e) =>
     circle(add(w, mul(unit(sub(w, e)), 2.5)), 4.6, 'fill="url(#fgB)"');
@@ -346,7 +345,7 @@ const plate = (c, r) =>
   circle(
     c,
     r - 2.6,
-    'fill="none" stroke="#f1ece3" stroke-opacity=".25" stroke-width="1.6"',
+    'fill="none" style="stroke: var(--ac)" stroke-opacity=".55" stroke-width="1.6"',
   ) +
   circle(
     c,
@@ -426,18 +425,18 @@ const mix = (a, b, k) =>
 // Свет сверху-слева: тень по нижнему правому краю каждой части (fgS) даёт объём.
 const DEFS = `<defs>
   <radialGradient id="fgBg" cx="58%" cy="42%" r="70%"><stop offset="0" stop-color="#26231f"/><stop offset=".55" stop-color="#151412"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient>
-  <linearGradient id="fgB" x1="0" y1="30" x2="60" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9c2b6"/><stop offset=".6" stop-color="#9f988c"/><stop offset="1" stop-color="#6f695f"/></linearGradient>
-  <linearGradient id="fgF" x1="0" y1="30" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#55504a"/><stop offset="1" stop-color="#38352f"/></linearGradient>
+  <linearGradient id="fgB" x1="0" y1="30" x2="60" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f4f0e8"/><stop offset=".6" stop-color="#d4cec3"/><stop offset="1" stop-color="#a49d91"/></linearGradient>
+  <linearGradient id="fgF" x1="0" y1="30" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#77716a"/><stop offset="1" stop-color="#4a463f"/></linearGradient>
   <radialGradient id="fgP" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#171614"/></radialGradient>
   <linearGradient id="fgPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4640"/><stop offset="1" stop-color="#252320"/></linearGradient>
   <pattern id="fgD" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".06"/></pattern>
   <filter id="fgS" x="-20%" y="-20%" width="140%" height="140%">
     <feOffset in="SourceAlpha" dx="-2.5" dy="-3.5"/><feGaussianBlur stdDeviation="2.6" result="b"/>
     <feComposite in="SourceAlpha" in2="b" operator="out" result="edge"/>
-    <feFlood flood-color="#2b2823" flood-opacity=".55"/><feComposite in2="edge" operator="in" result="shade"/>
+    <feFlood flood-color="#4f4940" flood-opacity=".55"/><feComposite in2="edge" operator="in" result="shade"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
   </filter>
-  <filter id="fgG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#fff8ea" flood-opacity=".7"/></filter>
+  <filter id="fgG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" style="flood-color: var(--ac)" flood-opacity=".7"/></filter>
 </defs>`;
 
 // k: 0 — поза a, 1 — поза b.

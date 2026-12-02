@@ -10,7 +10,7 @@
       .pv {
         display: grid;
         gap: 18px;
-        grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         padding: 20px;
       }
       .pv .media {
@@ -34,6 +34,12 @@
         padding: 20px 20px 0;
       }
     </style>
+    <script>
+      // ?t=ember|cobalt|gold|ice — предпросмотр темы
+      const t = new URLSearchParams(location.search).get("t");
+      if (/^(ember|cobalt|gold|ice)$/.test(t || ""))
+        document.documentElement.dataset.theme = t;
+    </script>
   </head>
   <body>
     <h1 class="greet">Проба иллюстраций</h1>
