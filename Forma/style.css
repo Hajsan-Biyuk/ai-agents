@@ -1018,3 +1018,393 @@ input::-webkit-inner-spin-button {
 .backup label {
   cursor: pointer;
 }
+
+/* ---------- Режим тренировки ---------- */
+.start {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.start span {
+  font-variant-numeric: tabular-nums;
+}
+
+.extra {
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.extra b {
+  margin-right: 6px;
+  color: var(--tx);
+  font-weight: 600;
+}
+
+.clock {
+  color: var(--ac);
+  font: 700 22px var(--head);
+  font-variant-numeric: tabular-nums;
+}
+
+.run .top {
+  padding-bottom: 16px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.dots button {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--s2);
+}
+
+.dots button.ok {
+  background: var(--ac);
+}
+
+.dots button.on {
+  outline: 2px solid var(--tx);
+  outline-offset: 2px;
+}
+
+.run .eyebrow {
+  margin-bottom: 12px;
+}
+
+.runnav {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.runnav .cta {
+  margin: 0;
+}
+
+.runnav .ghost {
+  padding: 0 20px;
+}
+
+/* ---------- Итог ---------- */
+.q .acc {
+  color: var(--ac);
+}
+
+.prs {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid rgb(212 255 58 / 40%);
+  border-radius: var(--r);
+  background: linear-gradient(160deg, var(--ac-dim), var(--s1) 70%);
+}
+
+.prs h2 {
+  margin-bottom: 8px;
+  color: var(--ac);
+  font: 700 16px var(--head);
+}
+
+.share {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+
+.share img {
+  width: min(280px, 70%);
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--s1);
+  object-fit: cover;
+}
+
+.share .cta {
+  width: 100%;
+}
+
+.ghost.wide {
+  width: 100%;
+  padding: 16px;
+}
+
+/* ---------- Журнал: панели и графики ---------- */
+.panel {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--s1);
+}
+
+.panel > h2 {
+  font: 700 18px var(--head);
+}
+
+.hint {
+  margin: 4px 0 14px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.bodyf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.bodyf label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--s2);
+}
+
+.bodyf label:focus-within {
+  border-color: var(--ac);
+}
+
+.bodyf span,
+.bodyf em {
+  color: var(--mu);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.bodyf input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  border: 0;
+  background: none;
+  outline: 0;
+  font: 600 16px var(--head);
+  text-align: right;
+}
+
+.bodyf .cta {
+  grid-column: 1 / -1;
+  height: 48px;
+  margin: 0;
+}
+
+.lc {
+  position: relative;
+  margin: 16px 0 0;
+}
+
+.lc figcaption {
+  margin-bottom: 6px;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.lc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.lc text {
+  fill: var(--mu);
+  font-size: 18px;
+}
+
+.lc .g {
+  stroke: var(--s2);
+  stroke-width: 1;
+}
+
+.lc .ln {
+  fill: none;
+  stroke: var(--ac);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lc .area {
+  fill: rgb(212 255 58 / 10%);
+}
+
+.lc .end {
+  fill: var(--ac);
+  stroke: var(--s1);
+  stroke-width: 2;
+}
+
+.lc .cx {
+  stroke: var(--mu);
+  stroke-width: 1;
+}
+
+.tt {
+  position: absolute;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--s2);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.tbl {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.tbl summary {
+  color: var(--mu);
+  cursor: pointer;
+}
+
+.tbl table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.tbl th,
+.tbl td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.tbl th {
+  color: var(--mu);
+  font-weight: 500;
+}
+
+.meters {
+  display: grid;
+  gap: 10px;
+}
+
+.meter {
+  display: grid;
+  grid-template-columns: 110px 1fr 52px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.meter span {
+  color: var(--mu);
+}
+
+.track {
+  height: 10px;
+  border-radius: 4px;
+  background: var(--ac-dim);
+  overflow: hidden;
+}
+
+.track i {
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  border-radius: 0 4px 4px 0;
+  background: var(--ac);
+}
+
+.meter b {
+  font: 600 14px var(--head);
+  text-align: right;
+}
+
+.meter small {
+  color: var(--mu);
+  font-weight: 400;
+}
+
+.strength {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 8px;
+}
+
+.strength p {
+  margin: 0;
+  color: var(--mu);
+  font-size: 13px;
+}
+
+.spark {
+  flex: 0 0 120px;
+  height: 36px;
+}
+
+.spark path {
+  fill: none;
+  stroke: #5a5a66;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.spark circle {
+  fill: var(--ac);
+  stroke: var(--s2);
+  stroke-width: 2;
+}
+
+
+.panel .logrow .hist span {
+  background: var(--s1);
+}
+
+.sess {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--mu);
+  font-size: 14px;
+}
+
+.sess b {
+  color: var(--tx);
+}
+
+.sess em {
+  color: var(--ac);
+  font-style: normal;
+}
+
+.panel .logrow {
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  background: var(--s2);
+}
+
+.panel .logrow img {
+  width: 64px;
+  height: 64px;
+}
+
+.strength p b {
+  color: var(--tx);
+  font: 700 18px var(--head);
+}
+
+.strength .spark {
+  flex-basis: 80px;
+  width: 80px;
+}

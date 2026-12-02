@@ -161,6 +161,19 @@ export const validProfile = (p) =>
 // Резервная копия — чужой файл: пропускаем только известную форму, иначе попадёт в innerHTML.
 const okSet = (s) => s === null || (typeof s === 'object' && num(s.w ?? 0, 0, 1000) && num(s.r ?? 0, 0, 1000));
 const okEntry = (e) => e && num(e.wk, 1, 1e4) && num(e.d, 0, 6) && Array.isArray(e.sets) && e.sets.every(okSet);
+const okBody = (x) =>
+  x &&
+  /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
+  (x.w === null || num(x.w, 35, 250)) &&
+  (x.waist === null || num(x.waist, 40, 200));
+const okSession = (x) =>
+  okEntry({ ...x, sets: [] }) &&
+  /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
+  num(x.dur, 0, 864e5) &&
+  num(x.ton, 0, 1e7) &&
+  num(x.sets, 0, 1000) &&
+  Array.isArray(x.prs) &&
+  x.prs.every((id) => IDS.has(id));
 export const validBackup = (b) =>
   !!b &&
   validProfile(b.p) &&
@@ -170,4 +183,54 @@ export const validBackup = (b) =>
   Object.entries(b.log).every(([id, list]) => IDS.has(id) && Array.isArray(list) && list.every(okEntry)) &&
   !!b.swaps &&
   typeof b.swaps === 'object' &&
-  Object.values(b.swaps).every((v) => IDS.has(v));
+  Object.values(b.swaps).every((v) => IDS.has(v)) &&
+  (b.body === undefined || (Array.isArray(b.body) && b.body.every(okBody))) &&
+  (b.sessions === undefined || (Array.isArray(b.sessions) && b.sessions.every(okSession))) &&
+  (b.run === undefined || (okEntry({ ...b.run, sets: [] }) && num(b.run.start, 0, 1e14)));
+
+// Штанга с олимпийским грифом 20 кг — для калькулятора блинов и разминки «пустой гриф».
+const BAR = new Set([
+  'Barbell_Squat',
+  'Front_Barbell_Squat',
+  'Romanian_Deadlift',
+  'Barbell_Deadlift',
+  'Barbell_Walking_Lunge',
+  'Barbell_Bench_Press_-_Medium_Grip',
+  'Barbell_Incline_Bench_Press_-_Medium_Grip',
+  'Standing_Military_Press',
+  'Bent_Over_Barbell_Row',
+  'Close-Grip_Barbell_Bench_Press',
+  'Barbell_Hip_Thrust',
+  'Barbell_Glute_Bridge',
+]);
+export const isBar = (id) => BAR.has(id);
+
+export const e1rm = (w, r) => Math.round(w * (1 + r / 30) * 10) / 10; // формула Эпли
+
+// Разминка к рабочему весу: 40% × 10, 60% × 5, 80% × 3 (шаг 2,5 кг, со штангой не легче грифа).
+export function warmup(w, bar) {
+  if (!(w > 0)) return [];
+  const sets = [];
+  for (const [k, r] of [
+    [0.4, 10],
+    [0.6, 5],
+    [0.8, 3],
+  ]) {
+    const x = Math.max(bar ? 20 : 0, Math.round((w * k) / 2.5) * 2.5);
+    if (x > 0 && x < w && x !== sets.at(-1)?.[0]) sets.push([x, r]);
+  }
+  return sets;
+}
+
+// Блины на одну сторону грифа 20 кг; null — если вес не собрать стандартными блинами.
+export function plates(w) {
+  let side = (w - 20) / 2;
+  if (!(side > 0)) return null;
+  const out = [];
+  for (const p of [25, 20, 15, 10, 5, 2.5, 1.25])
+    while (side >= p - 1e-9) {
+      out.push(p);
+      side -= p;
+    }
+  return side > 1e-9 ? null : out;
+}

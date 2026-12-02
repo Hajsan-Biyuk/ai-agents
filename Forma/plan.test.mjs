@@ -3,7 +3,19 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { SLOTS } from './exercises.js';
 import { TECH } from './technique.js';
-import { PRIO, buildPlan, dose, metrics, options, suggest, validBackup, validProfile } from './plan.js';
+import {
+  PRIO,
+  buildPlan,
+  dose,
+  e1rm,
+  metrics,
+  options,
+  plates,
+  suggest,
+  validBackup,
+  validProfile,
+  warmup,
+} from './plan.js';
 
 const dir = new URL('.', import.meta.url).pathname;
 const P = { sex: 'm', age: 30, height: 180, weight: 80, goal: 'mass', level: 1, days: 3 };
@@ -94,5 +106,36 @@ assert.ok(!validBackup({ ...ok, log: { Leg_Press: [{ wk: 1, d: 0, sets: [{ w: '"
 assert.ok(!validBackup({ ...ok, swaps: null }));
 assert.ok(!validBackup({ ...ok, p: { ...P, days: 9 } }));
 assert.ok(!validBackup(null));
+
+// Разминка, блины, 1ПМ.
+assert.deepEqual(warmup(100, true), [
+  [40, 10],
+  [60, 5],
+  [80, 3],
+]);
+assert.deepEqual(warmup(30, true), [
+  [20, 10],
+  [25, 3],
+]); // не легче грифа, без повторов веса
+assert.deepEqual(warmup(20, true), []);
+assert.deepEqual(warmup(10, false), [
+  [5, 10],
+  [7.5, 3],
+]);
+assert.deepEqual(plates(100), [25, 15]);
+assert.deepEqual(plates(62.5), [20, 1.25]);
+assert.equal(plates(20), null);
+assert.equal(plates(61), null); // 20,5 на сторону не собрать
+assert.equal(e1rm(100, 5), 116.7);
+
+// Копия с телом и историей тренировок.
+const full = {
+  ...ok,
+  body: [{ date: '2026-12-02', w: 75, waist: null }],
+  sessions: [{ wk: 1, d: 0, date: '2026-12-02', dur: 3600000, ton: 5000, sets: 20, prs: ['Leg_Press'] }],
+};
+assert.ok(validBackup(full));
+assert.ok(!validBackup({ ...full, body: [{ date: '<b>', w: 75, waist: null }] }));
+assert.ok(!validBackup({ ...full, sessions: [{ ...full.sessions[0], prs: ['<img>'] }] }));
 
 console.log('ok');

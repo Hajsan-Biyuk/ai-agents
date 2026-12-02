@@ -8,11 +8,15 @@ import {
   PRIO,
   buildPlan,
   dose,
+  e1rm,
+  isBar,
   metrics,
   phase,
   suggest,
   validBackup,
   validProfile,
+  plates,
+  warmup,
 } from './plan.js';
 
 const KEY = 'forma.v1';
@@ -101,7 +105,7 @@ const S = load();
 const app = document.getElementById('app');
 const timerEl = document.getElementById('timer');
 const sheet = document.getElementById('sheet');
-let view = S.p ? 'plan' : 'form';
+let view = S.p ? (S.run ? 'run' : 'plan') : 'form';
 let step = 0;
 let draft = {
   sex: 'm',
@@ -119,6 +123,9 @@ let draft = {
 let plan = [];
 let week = 1;
 let day = 0;
+let cur = 0; // упражнение в режиме тренировки
+let last = null; // итог последней тренировки
+let story = null; // картинка для сторис
 let tId;
 
 // v1 хранил замену сдвигом-числом, сейчас — id упражнения
@@ -143,24 +150,59 @@ const curWeek = () => Math.max(1, Math.floor((Date.now() - S.start) / WEEK) + 1)
 const ord = (e) => e.wk * 10 + e.d;
 const topOf = (ds) => parseInt(ds.reps.split('–')[1], 10) || '';
 const bestOf = (e) => Math.max(...e.sets.filter((s) => s?.ok && s.w > 0).map((s) => s.w));
+const topSet = (e) =>
+  e?.sets
+    .filter((s) => s?.ok && s.w > 0 && s.r > 0)
+    .reduce((a, s) => (!a || e1rm(s.w, s.r) > e1rm(a.w, a.r) ? s : a), null);
+const best1rm = (list) => Math.max(0, ...list.map((e) => topSet(e)).map((s) => (s ? e1rm(s.w, s.r) : 0)));
+const today = () => new Date().toLocaleDateString('sv'); // ГГГГ-ММ-ДД по местному времени
+const ddmm = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
+const mins = (ms) => `${Math.max(1, Math.round(ms / 6e4))} мин`;
+const tons = (kg) => (kg >= 1000 ? `${(kg / 1000).toFixed(1).replace('.', ',')} т` : `${kg} кг`);
+const clock = () => {
+  const t = Math.floor((Date.now() - S.run.start) / 1000);
+  const h = Math.floor(t / 3600);
+  const mm = String(Math.floor((t % 3600) / 60)).padStart(h ? 2 : 1, '0');
+  return `${h ? h + ':' : ''}${mm}:${String(t % 60).padStart(2, '0')}`;
+};
 
 function open() {
   plan = buildPlan(S.p, S.swaps);
   week = curWeek();
-  const i = plan.findIndex((d) => d.wd >= todayWd());
-  day = i < 0 ? 0 : i;
+  if (S.run && plan[S.run.d]) {
+    ({ wk: week, d: day } = S.run);
+    cur = Math.max(
+      0,
+      plan[day].items.findIndex((it) => !isDone(it)),
+    );
+    return;
+  }
+  delete S.run;
+  pickDay();
+}
+
+// пропущенная тренировка не сгорает: открываем первую несделанную на этой неделе
+function pickDay() {
+  const i = plan.findIndex((_, d) => progress(d) < 1);
+  const c = plan.findIndex((d) => d.wd >= todayWd());
+  day = i >= 0 ? i : c < 0 ? 0 : c;
 }
 
 const entry = (id) => S.log[id]?.find((e) => e.wk === week && e.d === day);
 function entryFor(id) {
   let e = entry(id);
-  if (!e) (S.log[id] ||= []).push((e = { wk: week, d: day, date: new Date().toISOString().slice(0, 10), sets: [] }));
+  if (!e) (S.log[id] ||= []).push((e = { wk: week, d: day, date: today(), sets: [] }));
   return e;
 }
 const prevs = (id) =>
   (S.log[id] || [])
     .filter((e) => ord(e) < week * 10 + day && e.sets.some((s) => s?.ok))
     .sort((a, b) => ord(a) - ord(b));
+
+function isDone(it, d = day) {
+  const e = S.log[it.id]?.find((x) => x.wk === week && x.d === d);
+  return !!e && e.sets.slice(0, dose(it, S.p, week).sets).filter((s) => s?.ok).length >= dose(it, S.p, week).sets;
+}
 
 function progress(d) {
   let all = 0;
@@ -218,6 +260,7 @@ function formView() {
 function finish() {
   S.p = { ...draft };
   S.swaps = {}; // индексы дней меняются вместе с анкетой
+  delete S.run;
   if (!S.start) {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
@@ -260,7 +303,9 @@ function planView() {
     <section class="week">
       <button class="arrow" data-act="week" data-v="-1" ${week <= 1 ? 'disabled' : ''} aria-label="Предыдущая неделя">‹</button>
       <div>
-        <p class="eyebrow">Неделя ${week}${week === curWeek() ? ' · текущая' : ''}</p>
+        <p class="eyebrow">Неделя ${week}${week === curWeek() ? ' · текущая' : ''} · тренировок ${
+          (S.sessions || []).filter((x) => x.wk === week).length
+        } из ${p.days}</p>
         <b>${ph.name}</b><p>${ph.note}</p>
         <div class="cycle">${PHASES.map((x, i) => `<i class="${i === (week - 1) % 4 ? 'on' : ''}" title="${x.name}"></i>`).join('')}</div>
       </div>
@@ -278,7 +323,10 @@ function planView() {
     <div class="dayhead">
       <h2>${d.day} · ${d.title}</h2>
       <p>${d.items.length} упражнений · ~${Math.round(mins / 5) * 5} мин</p>
-      <p class="warm">Разминка: 5–7 минут кардио и 2 лёгких подхода в первом упражнении</p>
+      <p class="warm">Разминка: 5–7 минут кардио, затем разминочные подходы — они указаны в карточке</p>
+      <button class="cta start" data-act="start">${
+        S.run ? `Продолжить тренировку · <span id="clock">${clock()}</span>` : 'Начать тренировку'
+      }</button>
     </div>
 
     <section class="list">${d.items.map(card).join('')}</section>
@@ -310,6 +358,9 @@ function card(it, i) {
         )
         .join('');
   const done = sets.every((s) => s.ok);
+  const w = sets[0].w ?? sg.w;
+  const wu = it.base && w ? warmup(w, isBar(it.id)) : [];
+  const pl = w && isBar(it.id) ? plates(w) : null;
   return `<article class="ex ${done ? 'done' : ''}">
     <div class="media"><img src="img/${it.id}/0.jpg" alt="${it.ru}" loading="lazy"><img src="img/${it.id}/1.jpg" alt="" loading="lazy">
       <span class="n">${String(i + 1).padStart(2, '0')}</span></div>
@@ -319,6 +370,8 @@ function card(it, i) {
       <h3>${it.ru}</h3>
       <p class="dose"><b>${cardio ? ds.reps : `${ds.sets} × ${ds.reps}`}</b>${ds.rest ? ` · отдых ${fmt(ds.rest)}` : ''}</p>
       <p class="tip">${sg.text}</p>
+      ${wu.length ? `<p class="extra"><b>Разминка</b> ${wu.map(([x, r]) => `${x}×${r}`).join(' · ')}</p>` : ''}
+      ${pl ? `<p class="extra"><b>Блины на сторону</b> ${pl.join(' + ')} кг <small>(гриф 20)</small></p>` : ''}
       ${tech ? `<details class="tech"><summary>Техника</summary><ol>${tech.map((t) => `<li>${t}</li>`).join('')}</ol></details>` : ''}
       <div class="sets">${rows}</div>
     </div>
@@ -327,30 +380,285 @@ function card(it, i) {
 
 const fmt = (sec) => (sec % 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : `${sec / 60} мин`);
 
+/* ---------- Режим тренировки ---------- */
+function runView() {
+  const d = plan[day];
+  const it = d.items[cur];
+  const lastOne = cur === d.items.length - 1;
+  return `<main class="wrap run">
+    <header class="top"><button class="ghost" data-act="go" data-v="plan">↓ Свернуть</button>
+      <div class="clock" id="clock" role="timer" aria-label="Время тренировки">${clock()}</div>
+      <button class="ghost" data-act="end">Завершить</button></header>
+    <nav class="dots">${d.items
+      .map(
+        (x, i) =>
+          `<button class="${i === cur ? 'on' : ''} ${isDone(x) ? 'ok' : ''}" data-act="cur" data-v="${i}" aria-label="Упражнение ${i + 1}: ${x.ru}"></button>`,
+      )
+      .join('')}</nav>
+    <p class="eyebrow">${d.title} · упражнение ${cur + 1} из ${d.items.length}</p>
+    ${card(it, cur)}
+    <div class="runnav">
+      <button class="ghost" data-act="cur" data-v="${cur - 1}" ${cur ? '' : 'disabled'}>← Назад</button>
+      ${
+        lastOne
+          ? '<button class="cta" data-act="end">Завершить тренировку</button>'
+          : `<button class="cta" data-act="cur" data-v="${cur + 1}">Дальше →</button>`
+      }
+    </div>
+  </main>`;
+}
+
+function finishRun() {
+  const { wk, d, start } = S.run;
+  let sets = 0;
+  let ton = 0;
+  const prs = [];
+  for (const it of plan[d].items) {
+    const e = entry(it.id);
+    const ok = e?.sets.filter((s) => s?.ok) || [];
+    sets += ok.length;
+    ton += ok.reduce((t, s) => t + (s.w || 0) * (s.r || 0), 0);
+    const before = best1rm(prevs(it.id));
+    if (before > 0 && e && best1rm([e]) > before) prs.push(it.id); // рекорд по расчётному 1ПМ
+  }
+  delete S.run;
+  if (!sets) return (save(), go('plan'));
+  last = { wk, d, date: today(), dur: Date.now() - start, ton: Math.round(ton), sets, prs };
+  S.sessions = (S.sessions || []).filter((x) => x.wk !== wk || x.d !== d).concat(last);
+  save();
+  pickDay();
+  story = null;
+  go('done');
+  makeStory(last).then((b) => {
+    story = b;
+    const img = document.getElementById('story');
+    if (img) img.src = URL.createObjectURL(b);
+  });
+}
+
+const prText = (id, r) => {
+  const s = topSet(S.log[id].find((e) => e.wk === r.wk && e.d === r.d));
+  return `${NAME[id]} — ${s.w} кг × ${s.r}`;
+};
+
+function doneView() {
+  const r = last;
+  return `<main class="wrap">
+    <header class="top"><div class="logo">FORMA<i>.</i></div></header>
+    <p class="eyebrow">Тренировка завершена</p>
+    <h1 class="q">${plan[r.d].title}: <span class="acc">готово</span></h1>
+    <div class="stats">
+      <div><b>${mins(r.dur)}</b><span>время</span></div>
+      <div><b>${tons(r.ton)}</b><span>тоннаж</span></div>
+      <div><b>${r.sets}</b><span>подходов</span></div>
+      <div><b>${r.prs.length}</b><span>${r.prs.length ? 'новых рекордов' : 'рекордов'}</span></div>
+    </div>
+    ${r.prs.length ? `<section class="prs"><h2>Новые рекорды</h2>${r.prs.map((id) => `<p>${prText(id, r)}</p>`).join('')}</section>` : ''}
+    <section class="share">
+      <img id="story" alt="Карточка тренировки для сторис" ${story ? `src="${URL.createObjectURL(story)}"` : ''}>
+      <button class="cta" data-act="share">Поделиться в сторис</button>
+    </section>
+    <button class="ghost wide" data-act="go" data-v="plan">К программе</button>
+  </main>`;
+}
+
+async function makeStory(r) {
+  await Promise.all(['800 110px Unbounded', '700 40px Unbounded'].map((f) => document.fonts.load(f)));
+  const c = document.createElement('canvas');
+  c.width = 1080;
+  c.height = 1920;
+  const g = c.getContext('2d');
+  const glow = (x, y, rad, col) => {
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, col);
+    gr.addColorStop(1, 'transparent');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 1080, 1920);
+  };
+  g.fillStyle = '#09090c';
+  g.fillRect(0, 0, 1080, 1920);
+  glow(1080, 0, 1000, 'rgba(212,255,58,.22)');
+  glow(0, 500, 1000, 'rgba(124,92,255,.3)');
+  const text = (t, x, y, font, color) => {
+    g.font = font;
+    g.fillStyle = color;
+    g.fillText(t, x, y);
+    return g.measureText(t).width;
+  };
+  const w = text('FORMA', 90, 180, '800 56px Unbounded', '#f4f4f6');
+  text('.', 90 + w, 180, '800 56px Unbounded', '#d4ff3a');
+  const date = new Date(r.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  text(`${date} · неделя ${r.wk}`.toUpperCase(), 90, 470, '600 34px system-ui, sans-serif', '#8d8d9a');
+  text(plan[r.d].title, 90, 600, '800 110px Unbounded', '#f4f4f6');
+  text('готово', 90, 730, '800 110px Unbounded', '#d4ff3a');
+  const tiles = [
+    [mins(r.dur), 'время'],
+    [tons(r.ton), 'тоннаж'],
+    [String(r.sets), 'подходов'],
+    [String(r.prs.length), 'рекордов'],
+  ];
+  tiles.forEach(([v, l], i) => {
+    const x = 90 + (i % 2) * 460;
+    const y = 830 + Math.floor(i / 2) * 260;
+    g.fillStyle = 'rgba(255,255,255,.06)';
+    g.beginPath();
+    g.roundRect(x, y, 440, 230, 40);
+    g.fill();
+    text(v, x + 44, y + 120, '700 76px Unbounded', '#f4f4f6');
+    text(l, x + 44, y + 180, '500 34px system-ui, sans-serif', '#8d8d9a');
+  });
+  let y = 1440;
+  if (r.prs.length) {
+    text('НОВЫЕ РЕКОРДЫ', 90, y, '600 30px system-ui, sans-serif', '#d4ff3a');
+    for (const id of r.prs.slice(0, 3)) text(prText(id, r), 90, (y += 64), '500 40px system-ui, sans-serif', '#f4f4f6');
+  }
+  text('Персональная программа тренировок', 90, 1820, '500 32px system-ui, sans-serif', '#8d8d9a');
+  return new Promise((res) => c.toBlob(res, 'image/png'));
+}
+
+/* ---------- Графики (одна серия, акцентный цвет; таблица-дубль для доступности) ---------- */
+const r1 = (x) => Math.round(x * 10) / 10;
+
+function lineChart(pts, unit, label) {
+  const W = 600;
+  const H = 200;
+  const L = 48;
+  const R = 16;
+  const T = 14;
+  const B = 30;
+  const ys = pts.map((p) => p[1]);
+  let lo = Math.min(...ys);
+  let hi = Math.max(...ys);
+  if (hi - lo < 2) ((lo -= 1), (hi += 1));
+  const pad = (hi - lo) * 0.15;
+  const x = (i) => L + (pts.length < 2 ? (W - L - R) / 2 : (i * (W - L - R)) / (pts.length - 1));
+  const y = (v) => T + ((hi + pad - v) / (hi - lo + 2 * pad)) * (H - T - B);
+  const xy = pts.map((p, i) => [r1(x(i)), r1(y(p[1])), p[0], p[1]]);
+  const line = xy.map(([a, b], i) => `${i ? 'L' : 'M'}${a},${b}`).join('');
+  const grid = [hi, (hi + lo) / 2, lo]
+    .map(
+      (v) => `<line class="g" x1="${L}" x2="${W - R}" y1="${r1(y(v))}" y2="${r1(y(v))}"/>
+      <text x="${L - 8}" y="${r1(y(v)) + 5}" text-anchor="end">${r1(v)}</text>`,
+    )
+    .join('');
+  const [ex, ey] = xy.at(-1);
+  return `<figure class="lc" data-unit="${unit}" data-pts='${JSON.stringify(xy)}'>
+    <figcaption>${label}</figcaption>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${pts.map((p) => `${p[0]} — ${p[1]} ${unit}`).join(', ')}">
+      ${grid}
+      <text x="${L}" y="${H - 6}">${pts[0][0]}</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${pts.at(-1)[0]}</text>
+      <path class="area" d="${line}L${xy.at(-1)[0]},${H - B}L${xy[0][0]},${H - B}Z"/>
+      <path class="ln" d="${line}"/>
+      <circle class="end" cx="${ex}" cy="${ey}" r="5"/>
+      <line class="cx" y1="${T}" y2="${H - B}" style="display:none"/><circle class="cd end" r="5" style="display:none"/>
+    </svg><div class="tt" hidden></div></figure>`;
+}
+
+function spark(vals) {
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const x = (i) => (vals.length < 2 ? 60 : 4 + (i * 112) / (vals.length - 1));
+  const y = (v) => (hi === lo ? 18 : 30 - ((v - lo) / (hi - lo)) * 24);
+  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${r1(x(i))},${r1(y(v))}`).join('');
+  return `<svg class="spark" viewBox="0 0 120 36" aria-hidden="true"><path d="${d}"/>
+    <circle cx="${r1(x(vals.length - 1))}" cy="${r1(y(vals.at(-1)))}" r="4"/></svg>`;
+}
+
+function volumeView() {
+  const per = {};
+  plan.forEach((d, di) =>
+    d.items
+      .filter((it) => it.slot !== 'cardio')
+      .forEach((it) => {
+        const n = dose(it, S.p, week).sets;
+        const e = S.log[it.id]?.find((x) => x.wk === week && x.d === di);
+        const v = (per[it.muscle] ||= [0, 0]);
+        v[0] += Math.min(n, e?.sets.filter((s) => s?.ok).length || 0);
+        v[1] += n;
+      }),
+  );
+  return Object.entries(per)
+    .sort((a, b) => b[1][1] - a[1][1])
+    .map(
+      ([m, [done, all]]) => `<div class="meter" title="${m}: сделано ${done} из ${all} подходов">
+        <span>${m}</span><div class="track"><i style="--p:${done / all}"></i></div><b>${done}<small>/${all}</small></b></div>`,
+    )
+    .join('');
+}
+
 /* ---------- Журнал ---------- */
 function logView() {
+  const body = (S.body || []).slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+  const wPts = body.filter((x) => x.w).map((x) => [ddmm(x.date), x.w]);
+  const waistPts = body.filter((x) => x.waist).map((x) => [ddmm(x.date), x.waist]);
+  const lastBody = body.at(-1);
   const rows = Object.entries(S.log)
     .map(([id, list]) => {
-      const done = list.filter((e) => e.sets.some((s) => s?.ok && s.w > 0)).sort((a, b) => ord(a) - ord(b));
+      const done = list.filter((e) => topSet(e)).sort((a, b) => ord(a) - ord(b));
       if (!done.length) return '';
-      const first = bestOf(done[0]);
-      const last = bestOf(done.at(-1));
-      const diff = Math.round((last - first) * 10) / 10;
-      return `<article class="logrow"><img src="img/${id}/0.jpg" alt="${NAME[id] || id}" loading="lazy">
-        <div><h3>${NAME[id] || id}</h3>
-          <p>${done.length} трен. · ${first} → <b>${last} кг</b> ${diff > 0 ? `<em>+${diff}</em>` : ''}</p>
+      const vals = done.map((e) => best1rm([e]));
+      const diff = r1(vals.at(-1) - vals[0]);
+      return `<article class="logrow"><img src="img/${id}/0.jpg" alt="${NAME[id]}" loading="lazy">
+        <div><h3>${NAME[id]}</h3>
+          <div class="strength"><p><b>${Math.round(vals.at(-1))} кг</b> 1ПМ ${diff > 0 ? `<em>+${diff}</em>` : ''}<br>
+            <small>${done.length} трен. · лучший вес ${bestOf(done.at(-1))} кг</small></p>${done.length > 1 ? spark(vals) : ''}</div>
           <div class="hist">${done
             .slice(-8)
-            .map((e) => `<span><small>Н${e.wk}</small>${bestOf(e)}</span>`)
+            .map((e) => `<span><small>Н${e.wk}</small>${topSet(e).w}×${topSet(e).r}</span>`)
             .join('')}</div></div></article>`;
     })
     .join('');
+  const sessions = (S.sessions || []).slice().reverse();
   return `<main class="wrap">
     <header class="top"><div class="logo">FORMA<i>.</i></div>
       <nav><button class="ghost" data-act="go" data-v="plan">← Программа</button></nav></header>
-    <p class="eyebrow">Рабочие веса</p>
-    <h1 class="q">Журнал прогресса</h1>
-    <section class="log">${rows || '<p class="empty">Пока пусто. Отмечай подходы с весом — здесь появится прогресс по каждому упражнению.</p>'}</section>
+    <p class="eyebrow">Прогресс</p>
+    <h1 class="q">Журнал</h1>
+
+    <section class="panel">
+      <h2>Тело</h2>
+      <form class="bodyf" data-body>
+        <label><span>Вес</span><input name="w" type="number" inputmode="decimal" step="0.1" min="35" max="250" placeholder="${S.p.weight}"><em>кг</em></label>
+        <label><span>Талия</span><input name="waist" type="number" inputmode="decimal" step="0.5" min="40" max="200" placeholder="${lastBody?.waist ?? '—'}"><em>см</em></label>
+        <button class="cta">Записать</button>
+      </form>
+      ${wPts.length > 1 ? lineChart(wPts, 'кг', 'Вес тела, кг') : ''}
+      ${waistPts.length > 1 ? lineChart(waistPts, 'см', 'Талия, см') : ''}
+      ${
+        body.length
+          ? `<details class="tbl"><summary>Все замеры</summary><table><thead><tr><th>Дата</th><th>Вес, кг</th><th>Талия, см</th></tr></thead><tbody>${body
+              .slice()
+              .reverse()
+              .map((x) => `<tr><td>${ddmm(x.date)}</td><td>${x.w ?? '—'}</td><td>${x.waist ?? '—'}</td></tr>`)
+              .join('')}</tbody></table></details>`
+          : '<p class="hint">Записывай вес раз в неделю утром натощак. Калории пересчитаются по новому весу.</p>'
+      }
+    </section>
+
+    <section class="panel">
+      <h2>Подходы на мышцу · неделя ${week}</h2>
+      <p class="hint">Сделано / по плану. Для роста мышц ориентир — 10–20 рабочих подходов в неделю.</p>
+      <div class="meters">${volumeView()}</div>
+    </section>
+
+    <section class="panel">
+      <h2>Сила по упражнениям</h2>
+      <p class="hint">1ПМ — расчётный максимум на 1 повтор по лучшему подходу (формула Эпли).</p>
+      <div class="log">${rows || '<p class="empty">Пока пусто. Отмечай подходы с весом — здесь появится прогресс.</p>'}</div>
+    </section>
+
+    ${
+      sessions.length
+        ? `<section class="panel"><h2>Тренировки</h2><div class="sess">${sessions
+            .map(
+              (x) =>
+                `<p><b>${ddmm(x.date)}</b> · неделя ${x.wk} · ${mins(x.dur)} · ${tons(x.ton)} · ${x.sets} подх.${
+                  x.prs.length ? ` · <em>рекордов: ${x.prs.length}</em>` : ''
+                }</p>`,
+            )
+            .join('')}</div></section>`
+        : ''
+    }
     <section class="backup">
       <h2>Резервная копия</h2>
       <p>Данные хранятся только в этом браузере. Сохраняй копию, чтобы не потерять историю при смене телефона или очистке браузера.</p>
@@ -383,8 +691,9 @@ function timer(sec) {
 }
 
 /* ---------- События ---------- */
+const VIEWS = { form: formView, log: logView, plan: planView, run: runView, done: doneView };
 function render() {
-  app.innerHTML = view === 'form' ? formView() : view === 'log' ? logView() : planView();
+  app.innerHTML = VIEWS[view]();
 }
 function go(v) {
   view = v;
@@ -425,12 +734,35 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (act === 'close') return sheet.close();
+  if (act === 'start') {
+    if (S.run) ({ wk: week, d: day } = S.run);
+    else ((S.run = { wk: week, d: day, start: Date.now() }), save());
+    cur = Math.max(
+      0,
+      plan[day].items.findIndex((it) => !isDone(it)),
+    );
+    return go('run');
+  }
+  if (act === 'cur') return ((cur = +v), render(), scrollTo(0, 0));
+  if (act === 'end') {
+    if (confirm('Завершить тренировку?')) finishRun();
+    return;
+  }
+  if (act === 'share') {
+    if (!story) return;
+    const file = new File([story], `forma-${last.date}.png`, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file] }).catch(() => {});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = file.name;
+    return a.click();
+  }
   if (act === 'export') {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
     a.download = `forma-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    return URL.revokeObjectURL(a.href);
+    return setTimeout(() => URL.revokeObjectURL(a.href), 1000); // Safari/Firefox не успевают скачать при мгновенном revoke
   }
   if (act === 'set') {
     const it = item(k);
@@ -443,6 +775,8 @@ document.addEventListener('click', (e) => {
       s.r ??= topOf(ds) || null;
     }
     save();
+    // в режиме тренировки после последнего подхода — к следующему упражнению
+    if (view === 'run' && s.ok && isDone(it) && cur < plan[day].items.length - 1) (cur++, scrollTo(0, 0));
     render();
     if (s.ok && ds.rest) timer(ds.rest);
     return;
@@ -477,6 +811,20 @@ app.addEventListener('change', async (e) => {
 
 app.addEventListener('submit', (e) => {
   e.preventDefault();
+  const f = e.target;
+  if (f.matches('[data-body]')) {
+    const w = +f.w.value || null;
+    const waist = +f.waist.value || null;
+    if (!w && !waist) return;
+    const date = today();
+    const prev = (S.body || []).find((x) => x.date === date);
+    S.body = (S.body || [])
+      .filter((x) => x.date !== date)
+      .concat({ date, w: w ?? prev?.w ?? null, waist: waist ?? prev?.waist ?? null });
+    if (w) ((S.p.weight = w), (plan = buildPlan(S.p, S.swaps))); // калории и ограничения по ИМТ — от нового веса
+    save();
+    return render();
+  }
   for (const el of e.target.elements) if (el.name) draft[el.name] = +el.value;
   step++;
   render();
@@ -499,6 +847,41 @@ function openSheet(it) {
 }
 sheet.addEventListener('click', (e) => e.target === sheet && sheet.close()); // клик по фону
 
+// графики: перекрестие и подсказка у ближайшей точки
+document.addEventListener('pointermove', (e) => {
+  const f = e.target.closest?.('.lc');
+  if (!f) return;
+  const svg = f.querySelector('svg');
+  const box = svg.getBoundingClientRect();
+  const k = 600 / box.width;
+  const px = (e.clientX - box.left) * k;
+  const p = JSON.parse(f.dataset.pts).reduce((a, b) => (Math.abs(b[0] - px) < Math.abs(a[0] - px) ? b : a));
+  const cx = f.querySelector('.cx');
+  const cd = f.querySelector('.cd');
+  const tt = f.querySelector('.tt');
+  cx.setAttribute('x1', p[0]);
+  cx.setAttribute('x2', p[0]);
+  cd.setAttribute('cx', p[0]);
+  cd.setAttribute('cy', p[1]);
+  cx.style.display = cd.style.display = '';
+  tt.hidden = false;
+  tt.textContent = `${p[2]} · ${p[3]} ${f.dataset.unit}`;
+  tt.style.left = `${p[0] / k}px`;
+  tt.style.top = `${svg.offsetTop + p[1] / k}px`;
+});
+document.addEventListener('pointerout', (e) => {
+  const f = e.target.closest?.('.lc');
+  if (!f || f.contains(e.relatedTarget)) return;
+  f.querySelector('.cx').style.display = f.querySelector('.cd').style.display = 'none';
+  f.querySelector('.tt').hidden = true;
+});
+
+setInterval(() => {
+  const c = document.getElementById('clock');
+  if (c && S.run) c.textContent = clock();
+}, 1000);
+
 if (S.p) open();
+if (view === 'run' && !S.run) view = 'plan';
 render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
