@@ -35,8 +35,7 @@ const KEY = 'forma.v1';
 // shortcut: реквизиты — заглушка, заменить вместе с privacy-policy/ и soglasie-…/ когда заказчик пришлёт
 const OPERATOR = '[Наименование оператора], ИНН [ИНН]';
 const footer = () => `<footer class="foot"><p>© ${new Date().getFullYear()} ${OPERATOR}</p>
-  <p><a href="privacy-policy/">Политика конфиденциальности</a> · <a href="soglasie-na-obrabotku-personalnyh-dannyh/">Согласие на обработку персональных данных</a></p>
-  <p>Сделано в <a href="https://sheer.ru/" target="_blank" rel="noopener">Sheer</a></p></footer>`;
+  <p><a href="privacy-policy/">Политика конфиденциальности</a> · <a href="soglasie-na-obrabotku-personalnyh-dannyh/">Согласие на обработку персональных данных</a></p></footer>`;
 const WEEK = 7 * 864e5;
 const NAME = Object.fromEntries(Object.values(SLOTS).flatMap((s) => s.list.map(([id, ru]) => [id, ru])));
 const STEPS = [
