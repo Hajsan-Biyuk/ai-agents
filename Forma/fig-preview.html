@@ -10,7 +10,7 @@
       .pv {
         display: grid;
         gap: 18px;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
         padding: 20px;
       }
       .pv .media {
@@ -46,21 +46,16 @@
         "EZ-Bar_Skullcrusher": "Французский жим EZ-грифа",
       };
       document.getElementById("pv").innerHTML = Object.keys(FIG)
-        .flatMap((id) =>
-          ["m", "f"].map(
-            (s) => `<div class="media">${figSvg(id, s)}
-          <div class="ov"><div class="chips"><span class="chip">${s === "m" ? "Мужчина" : "Женщина"}</span></div><h3>${names[id]}</h3></div></div>`,
-          ),
+        .map(
+          (id) =>
+            `<div class="media">${figSvg(id)}<div class="ov"><h3>${names[id]}</h3></div></div>`,
         )
         .join("");
       const k = location.hash.match(/k=([\d.]+)/); // #k=0 / #k=1 — стоп-кадр для скриншотов
       if (k)
         document
           .querySelectorAll("svg[data-fig]")
-          .forEach(
-            (el) =>
-              (el.innerHTML = figure(el.dataset.fig, el.dataset.sex, +k[1])),
-          );
+          .forEach((el) => (el.innerHTML = figure(el.dataset.fig, +k[1])));
       else animateFigs();
     </script>
   </body>
