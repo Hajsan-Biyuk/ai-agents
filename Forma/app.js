@@ -1,5 +1,6 @@
 import { SLOTS } from './exercises.js';
 import { TECH } from './technique.js';
+import { animateFigs, figSvg } from './figures.js';
 import {
   GOALS,
   GROUPS,
@@ -462,7 +463,7 @@ function card(it, i) {
   const wu = it.base && w ? warmup(w, bar) : [];
   const pl = bar && w > bar ? plates(w, bar) : null;
   return `<article class="ex ${done ? 'done' : ''}">
-    <div class="media"><img src="img/${it.id}/0.webp" alt="${it.ru}" loading="lazy"><img src="img/${it.id}/1.webp" alt="" loading="lazy">
+    <div class="media">${figSvg(it.id)}
       <span class="n">${String(i + 1).padStart(2, '0')}</span>
       <div class="ov">
         <div class="chips"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}</div>
@@ -703,7 +704,7 @@ function logView() {
       if (!done.length) return '';
       const vals = done.map((e) => best1rm([e]));
       const diff = r1(vals.at(-1) - vals[0]);
-      return `<article class="logrow"><img src="img/${id}/0.webp" alt="${NAME[id]}" loading="lazy">
+      return `<article class="logrow">${figSvg(id, 'thumb')}
         <div><h3><button class="exname" data-act="ex" data-v="${id}">${NAME[id]}</button></h3>
           <div class="strength"><p><b>${Math.round(vals.at(-1))} кг</b> 1ПМ ${diff > 0 ? `<em>+${diff}</em>` : ''}<br>
             <small>${done.length} трен. · лучший вес ${bestOf(done.at(-1))} кг</small></p>${done.length > 1 ? spark(vals) : ''}</div>
@@ -1079,7 +1080,7 @@ function openSheet(it) {
           id,
           ru,
         ]) => `<button class="alt ${id === it.id ? 'on' : ''}" data-act="pick-ex" data-k="${it.key}" data-v="${id}">
-          <img src="img/${id}/0.webp" alt="" loading="lazy"><span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
+          ${figSvg(id, 'thumb')}<span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
       )
       .join('')}</div></div>`;
   sheet.showModal();
@@ -1142,7 +1143,7 @@ function addSheet() {
         `<h3 class="grp-h">${m}</h3><div class="alts">${l
           .map(
             ([id, ru]) =>
-              `<button class="alt" data-act="add-pick" data-v="${id}"><img src="img/${id}/0.webp" alt="" loading="lazy"><span>${ru}</span></button>`,
+              `<button class="alt" data-act="add-pick" data-v="${id}">${figSvg(id, 'thumb')}<span>${ru}</span></button>`,
           )
           .join('')}</div>`,
     )
@@ -1156,7 +1157,7 @@ function exSheet(id) {
   const label = (e) => (e.date ? ddmm(e.date) : `Н${e.wk}`);
   const tech = TECH[id];
   sheet.innerHTML = `<div class="sheet-in">${sheetHead(NAME[id])}
-    <div class="media sheet-media"><img src="img/${id}/0.webp" alt="${NAME[id]}"><img src="img/${id}/1.webp" alt=""></div>
+    <div class="media sheet-media">${figSvg(id, 'full')}</div>
     ${tech ? `<ol class="tech-list">${tech.map((t) => `<li>${t}</li>`).join('')}</ol>` : ''}
     ${
       list.length
@@ -1227,4 +1228,5 @@ if (notice && !localStorage.getItem('forma.notice')) notice.hidden = false;
 if (S.p) open();
 if (view === 'run' && !S.run) view = 'plan';
 render();
+animateFigs();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

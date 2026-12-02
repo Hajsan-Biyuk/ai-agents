@@ -4,59 +4,58 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>FORMA — проба иллюстраций</title>
+    <title>FORMA — иллюстрации упражнений</title>
     <link rel="stylesheet" href="style.css" />
     <style>
       .pv {
         display: grid;
-        gap: 18px;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        padding: 20px;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 14px;
+        padding: 16px;
       }
-      .pv .media {
-        border-radius: 26px;
-        aspect-ratio: 16 / 11;
+      .pv figure {
+        margin: 0;
       }
-      .pv .media::after {
-        background: linear-gradient(
-          180deg,
-          transparent 62%,
-          rgb(13 13 18 / 92%)
-        );
+      .pv figcaption {
+        margin-bottom: 6px;
+        color: var(--mu);
+        font-size: 13px;
       }
-      .fig {
-        position: absolute;
-        inset: 0;
+      .pv .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .pv svg {
+        display: block;
         width: 100%;
-        height: 100%;
-      }
-      h1 {
-        padding: 20px 20px 0;
+        aspect-ratio: 16 / 11;
+        border-radius: 12px;
       }
     </style>
   </head>
   <body>
-    <h1 class="greet">Проба иллюстраций</h1>
     <div class="pv" id="pv"></div>
     <script type="module">
-      import { FIG, figSvg, figure, animateFigs } from "./figures.js";
-      const names = {
-        Barbell_Squat: "Присед со штангой",
-        "Barbell_Bench_Press_-_Medium_Grip": "Жим штанги лёжа",
-        "EZ-Bar_Skullcrusher": "Французский жим EZ-грифа",
-      };
-      document.getElementById("pv").innerHTML = Object.keys(FIG)
+      import { SLOTS } from "./exercises.js";
+      import { FIG, figSvg, figure } from "./figures.js";
+      // Стоп-кадры обеих поз; ?only=Id1,Id2 — выборочно.
+      const only = new URLSearchParams(location.search).get("only")?.split(",");
+      const part = new URLSearchParams(location.search).get("part"); // ?part=0..3 — по 24 штуки
+      const list = Object.values(SLOTS)
+        .flatMap((s) => s.list)
+        .filter(([id]) => !only || only.includes(id))
+        .slice(part ? part * 24 : 0, part ? part * 24 + 24 : 999);
+      const still = (id, k) =>
+        figSvg(id, "full")
+          .replace(/data-fig="[^"]*"/, "")
+          .replace(/(<svg[^>]*>)[\s\S]*<\/svg>$/, `$1${figure(id, k)}</svg>`);
+      document.getElementById("pv").innerHTML = list
         .map(
-          (id) =>
-            `<div class="media">${figSvg(id)}<div class="ov"><h3>${names[id]}</h3></div></div>`,
+          ([id, ru], i) =>
+            `<figure><figcaption>${i + 1 + (part || 0) * 24}. ${ru}${FIG[id] ? "" : " — нет"}</figcaption>${FIG[id] ? `<div class="two">${still(id, 0)}${still(id, 1)}</div>` : ""}</figure>`,
         )
         .join("");
-      const k = location.hash.match(/k=([\d.]+)/); // #k=0 / #k=1 — стоп-кадр для скриншотов
-      if (k)
-        document
-          .querySelectorAll("svg[data-fig]")
-          .forEach((el) => (el.innerHTML = figure(el.dataset.fig, +k[1])));
-      else animateFigs();
     </script>
   </body>
 </html>
