@@ -204,7 +204,7 @@ function joints(p) {
   return { hip, d, n, at, neck, head, sh, elbow, wrist, knee, ankle, toe };
 }
 
-const ACCENT = "#ff3347";
+const ACCENT = "#2ee6c5";
 const LINE =
   'fill="none" stroke="#3d3a55" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"';
 
@@ -437,7 +437,7 @@ const DEFS = `<defs>
     <feFlood flood-color="#4a4766" flood-opacity=".55"/><feComposite in2="edge" operator="in" result="shade"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
   </filter>
-  <filter id="fgG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#ff3347" flood-opacity=".7"/></filter>
+  <filter id="fgG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#2ee6c5" flood-opacity=".7"/></filter>
 </defs>`;
 
 // k: 0 — поза a, 1 — поза b.
