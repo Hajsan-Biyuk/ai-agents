@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>FORMA — персональная программа тренировок в зале</title>
+    <meta
+      name="description"
+      content="Программа тренировок в зале под пол, возраст, вес и цель: упражнения по дням с фото, подходы и повторы, прогрессия нагрузки, журнал весов и таймер отдыха."
+    />
+    <meta name="theme-color" content="#09090c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FORMA — персональная программа тренировок в зале" />
+    <meta property="og:description" content="Упражнения по дням, подходы, прогрессия и журнал весов — под вашу цель." />
+    <meta property="og:image" content="icon-512.png" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="timer" class="timer" role="status" hidden>
+      <span>Отдых</span><b>0:00</b><button data-act="skip">Пропустить</button>
+    </div>
+    <noscript>Для работы приложения включите JavaScript.</noscript>
+  </body>
+</html>
