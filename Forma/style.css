@@ -90,7 +90,7 @@ button:disabled {
 .wrap {
   max-width: 780px;
   margin: 0 auto;
-  padding: 16px 20px calc(150px + env(safe-area-inset-bottom));
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(150px + env(safe-area-inset-bottom));
 }
 
 /* ---------- Шапка ---------- */

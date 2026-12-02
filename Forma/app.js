@@ -957,7 +957,8 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (act === 'close') return sheet.close();
-  if (act === 'notice') return (localStorage.setItem('forma.notice', '1'), (b.closest('.notice').hidden = true));
+  if (act === 'notice') return (localStorage.setItem('forma.notice', '1'), (b.closest('.notice').hidden = true), iosHint());
+  if (act === 'ios-hide') return (localStorage.setItem('forma.ios', '1'), (b.closest('.notice').hidden = true));
   if (act === 'tune') return tuneSheet(item(k));
   if (act === 'tune-reset') return (delete S.mods.edits[k], saveMods());
   if (act === 'hide') return ((S.mods.hide ||= []).push(k), saveMods());
@@ -1240,6 +1241,14 @@ setInterval(() => {
 
 const notice = document.getElementById('notice'); // нет в старом index.html из кэша — не падаем
 if (notice && !localStorage.getItem('forma.notice')) notice.hidden = false;
+// iPhone в Safari: подсказать установку на экран «Домой» (после уведомления о данных, чтобы не перекрывали друг друга)
+const iosHint = () => {
+  const el = document.getElementById('ios-install');
+  if (el && /iP(hone|ad|od)/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('forma.ios'))
+    el.hidden = false;
+};
+if (!notice || notice.hidden) iosHint();
+navigator.storage?.persist?.(); // просим браузер не чистить данные при нехватке места
 if (S.p) open();
 if (view === 'run' && !S.run) view = 'plan';
 render();
