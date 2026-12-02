@@ -1496,3 +1496,17 @@ input::-webkit-inner-spin-button {
 .link:hover {
   color: var(--ac);
 }
+
+.barbtn {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+.barbtn:hover {
+  border-color: var(--ac);
+  color: var(--ac);
+}

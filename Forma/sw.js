@@ -1,8 +1,15 @@
 // Офлайн: код и страница — сначала сеть (обновления приходят сразу), фото и шрифты — из кэша.
-const C = 'forma-v1';
+const C = 'forma-v2'; // v2: фото в WebP
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== C).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  ),
+);
 
 function put(req, res) {
   if (res.ok) {

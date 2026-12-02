@@ -418,10 +418,11 @@ function card(it, i) {
         .join('');
   const done = sets.every((s) => s.ok);
   const w = sets[0].w ?? sg.w;
-  const wu = it.base && w ? warmup(w, isBar(it.id)) : [];
-  const pl = w && isBar(it.id) ? plates(w) : null;
+  const bar = isBar(it.id) ? S.p.bar || 20 : 0;
+  const wu = it.base && w ? warmup(w, bar) : [];
+  const pl = bar && w > bar ? plates(w, bar) : null;
   return `<article class="ex ${done ? 'done' : ''}">
-    <div class="media"><img src="img/${it.id}/0.jpg" alt="${it.ru}" loading="lazy"><img src="img/${it.id}/1.jpg" alt="" loading="lazy">
+    <div class="media"><img src="img/${it.id}/0.webp" alt="${it.ru}" loading="lazy"><img src="img/${it.id}/1.webp" alt="" loading="lazy">
       <span class="n">${String(i + 1).padStart(2, '0')}</span></div>
     <div class="body">
       <div class="meta"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}
@@ -430,7 +431,12 @@ function card(it, i) {
       <p class="dose"><b>${cardio ? ds.reps : `${ds.sets} × ${ds.reps}`}</b>${ds.rest ? ` · отдых ${fmt(ds.rest)}` : ''}</p>
       <p class="tip">${sg.text}</p>
       ${wu.length ? `<p class="extra"><b>Разминка</b> ${wu.map(([x, r]) => `${x}×${r}`).join(' · ')}</p>` : ''}
-      ${pl ? `<p class="extra"><b>Блины на сторону</b> ${pl.join(' + ')} кг <small>(гриф 20)</small></p>` : ''}
+      ${
+        bar && w > bar
+          ? `<p class="extra"><b>Блины на сторону</b> ${pl ? `${pl.join(' + ')} кг` : 'не собрать стандартными блинами'}
+            <button class="barbtn" data-act="bar" aria-label="Сменить гриф, сейчас ${bar} кг">гриф ${bar} кг ⇄</button></p>`
+          : ''
+      }
       ${tech ? `<details class="tech"><summary>Техника</summary><ol>${tech.map((t) => `<li>${t}</li>`).join('')}</ol></details>` : ''}
       <div class="sets">${rows}</div>
     </div>
@@ -657,7 +663,7 @@ function logView() {
       if (!done.length) return '';
       const vals = done.map((e) => best1rm([e]));
       const diff = r1(vals.at(-1) - vals[0]);
-      return `<article class="logrow"><img src="img/${id}/0.jpg" alt="${NAME[id]}" loading="lazy">
+      return `<article class="logrow"><img src="img/${id}/0.webp" alt="${NAME[id]}" loading="lazy">
         <div><h3>${NAME[id]}</h3>
           <div class="strength"><p><b>${Math.round(vals.at(-1))} кг</b> 1ПМ ${diff > 0 ? `<em>+${diff}</em>` : ''}<br>
             <small>${done.length} трен. · лучший вес ${bestOf(done.at(-1))} кг</small></p>${done.length > 1 ? spark(vals) : ''}</div>
@@ -818,6 +824,7 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (act === 'close') return sheet.close();
+  if (act === 'bar') return ((S.p.bar = (S.p.bar || 20) === 20 ? 15 : 20), save(), render());
   if (act === 'start') {
     if (S.run) ({ wk: week, d: day } = S.run);
     else ((S.run = { wk: week, d: day, start: Date.now() }), save());
@@ -924,7 +931,7 @@ function openSheet(it) {
           id,
           ru,
         ]) => `<button class="alt ${id === it.id ? 'on' : ''}" data-act="pick-ex" data-k="${it.key}" data-v="${id}">
-          <img src="img/${id}/0.jpg" alt="" loading="lazy"><span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
+          <img src="img/${id}/0.webp" alt="" loading="lazy"><span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
       )
       .join('')}</div></div>`;
   sheet.showModal();

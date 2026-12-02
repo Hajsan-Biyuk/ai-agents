@@ -243,7 +243,8 @@ export const validProfile = (p) =>
   (p.time === undefined || has(TIMES, p.time)) &&
   (p.limits === undefined || (Array.isArray(p.limits) && p.limits.every((c) => has(LIMITS, c)))) &&
   (!p.prio || has(PRIO, p.prio)) &&
-  (p.split === undefined || validSplit(p.split, p.days));
+  (p.split === undefined || validSplit(p.split, p.days)) &&
+  (p.bar === undefined || p.bar === 15 || p.bar === 20);
 
 export const validSplit = (sp, days) =>
   Array.isArray(sp) &&
@@ -309,8 +310,8 @@ export const isBar = (id) => BAR.has(id);
 
 export const e1rm = (w, r) => Math.round(w * (1 + r / 30) * 10) / 10; // формула Эпли
 
-// Разминка к рабочему весу: 40% × 10, 60% × 5, 80% × 3 (шаг 2,5 кг, со штангой не легче грифа).
-export function warmup(w, bar) {
+// Разминка к рабочему весу: 40% × 10, 60% × 5, 80% × 3 (шаг 2,5 кг, не легче грифа; bar = 0 — не штанга).
+export function warmup(w, bar = 0) {
   if (!(w > 0)) return [];
   const sets = [];
   for (const [k, r] of [
@@ -318,15 +319,15 @@ export function warmup(w, bar) {
     [0.6, 5],
     [0.8, 3],
   ]) {
-    const x = Math.max(bar ? 20 : 0, Math.round((w * k) / 2.5) * 2.5);
+    const x = Math.max(bar, Math.round((w * k) / 2.5) * 2.5);
     if (x > 0 && x < w && x !== sets.at(-1)?.[0]) sets.push([x, r]);
   }
   return sets;
 }
 
-// Блины на одну сторону грифа 20 кг; null — если вес не собрать стандартными блинами.
-export function plates(w) {
-  let side = (w - 20) / 2;
+// Блины на одну сторону грифа (20 или 15 кг); null — если вес не собрать стандартными блинами.
+export function plates(w, bar = 20) {
+  let side = (w - bar) / 2;
   if (!(side > 0)) return null;
   const out = [];
   for (const p of [25, 20, 15, 10, 5, 2.5, 1.25])

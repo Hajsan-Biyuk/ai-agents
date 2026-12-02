@@ -27,7 +27,7 @@ const P = { sex: 'm', age: 30, height: 180, weight: 80, goal: 'mass', level: 1, 
 for (const [slot, s] of Object.entries(SLOTS)) {
   assert.ok(options(slot, { ...P, level: 0, age: 60 }).length >= 2, slot);
   for (const [id] of s.list) {
-    for (const f of [0, 1]) assert.ok(existsSync(`${dir}img/${id}/${f}.jpg`), id);
+    for (const f of [0, 1]) assert.ok(existsSync(`${dir}img/${id}/${f}.webp`), id);
     assert.equal(TECH[id]?.length, 3, `техника: ${id}`);
   }
 }
@@ -182,23 +182,29 @@ assert.ok(
 for (const n of [2, 3, 4, 5, 6]) assert.ok(validSplit(preset(n), n), `preset ${n}`);
 
 // Разминка, блины, 1ПМ.
-assert.deepEqual(warmup(100, true), [
+assert.deepEqual(warmup(100, 20), [
   [40, 10],
   [60, 5],
   [80, 3],
 ]);
-assert.deepEqual(warmup(30, true), [
+assert.deepEqual(warmup(30, 20), [
   [20, 10],
   [25, 3],
 ]); // не легче грифа, без повторов веса
-assert.deepEqual(warmup(20, true), []);
-assert.deepEqual(warmup(10, false), [
+assert.deepEqual(warmup(20, 20), []);
+assert.deepEqual(warmup(10, 0), [
   [5, 10],
   [7.5, 3],
 ]);
 assert.deepEqual(plates(100), [25, 15]);
 assert.deepEqual(plates(62.5), [20, 1.25]);
 assert.equal(plates(20), null);
+assert.deepEqual(plates(50, 15), [15, 2.5]); // женский гриф 15 кг
+assert.deepEqual(warmup(40, 15), [
+  [15, 10],
+  [25, 5],
+  [32.5, 3],
+]);
 assert.equal(plates(61), null); // 20,5 на сторону не собрать
 assert.equal(e1rm(100, 5), 116.7);
 
