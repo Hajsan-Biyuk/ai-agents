@@ -7,6 +7,7 @@ import {
   GROUPS,
   PRIO,
   preset,
+  validMods,
   validSplit,
   buildPlan,
   dose,
@@ -107,6 +108,7 @@ assert.ok(validBackup(ok));
 assert.ok(!validBackup({ ...ok, log: { '<img onerror=alert(1)>': [] } }));
 assert.ok(!validBackup({ ...ok, log: { Leg_Press: [{ wk: 1, d: 0, sets: [{ w: '"><script>' }] }] } }));
 assert.ok(!validBackup({ ...ok, swaps: null }));
+assert.ok(!validBackup({ ...ok, log: { Leg_Press: [{ wk: 1, d: 0, date: '<img onerror=x>', sets: [] }] } }));
 assert.ok(!validBackup({ ...ok, p: { ...P, days: 9 } }));
 assert.ok(!validBackup(null));
 
@@ -180,6 +182,21 @@ assert.ok(
   ),
 );
 for (const n of [2, 3, 4, 5, 6]) assert.ok(validSplit(preset(n), n), `preset ${n}`);
+
+// Ручные правки: добавить, скрыть, свои подходы/повторы с недельной волной.
+const mods = { add: { 0: ['Hammer_Curls'] }, hide: ['0-1'], edits: { '0-0': { sets: 5, lo: 3, hi: 5 } } };
+const md = buildPlan(P, {}, mods)[0];
+assert.ok(md.items.some((i) => i.id === 'Hammer_Curls' && i.added && i.key === '0-x0'));
+assert.ok(!md.items.some((i) => i.key === '0-1'));
+assert.deepEqual(
+  [1, 3, 4].map((w) => dose(md.items[0], P, w)).map((x) => `${x.sets}×${x.reps}`),
+  ['5×3–5', '6×3–5', '4×3–5'],
+);
+assert.ok(validMods(mods));
+assert.ok(!validMods({ add: { 0: ['<img>'] } }));
+assert.ok(!validMods({ edits: { '0-0': { sets: 5, lo: 8, hi: 3 } } }));
+assert.ok(!validMods({ hide: ['"><b>'] }));
+assert.ok(validBackup({ ...ok, mods }));
 
 // Разминка, блины, 1ПМ.
 assert.deepEqual(warmup(100, 20), [

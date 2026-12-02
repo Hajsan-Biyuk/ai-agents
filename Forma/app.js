@@ -161,12 +161,12 @@ function dropOldSwaps(s) {
 
 function load() {
   try {
-    const s = { log: {}, swaps: {}, ...JSON.parse(localStorage.getItem(KEY)) };
+    const s = { log: {}, swaps: {}, mods: {}, ...JSON.parse(localStorage.getItem(KEY)) };
     if (!validProfile(s.p)) delete s.p; // испорченная анкета — пройти заново, журнал сохраняем
     dropOldSwaps(s);
     return s;
   } catch {
-    return { log: {}, swaps: {} };
+    return { log: {}, swaps: {}, mods: {} };
   }
 }
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -192,7 +192,7 @@ const clock = () => {
 };
 
 function open() {
-  plan = buildPlan(S.p, S.swaps);
+  plan = buildPlan(S.p, S.swaps, S.mods);
   week = curWeek();
   if (S.run && plan[S.run.d]) {
     ({ wk: week, d: day } = S.run);
@@ -318,6 +318,7 @@ function finish() {
   else delete p.split;
   S.p = p;
   S.swaps = {}; // индексы дней меняются вместе с анкетой
+  S.mods = {};
   delete S.run;
   if (!S.start) {
     const d = new Date();
@@ -389,6 +390,10 @@ function planView() {
     </div>
 
     <section class="list">${d.items.map(card).join('')}</section>
+    <div class="dayfoot">
+      <button class="addex" data-act="add-ex">+ Добавить упражнение</button>
+      ${hiddenCount() ? `<button class="link" data-act="unhide">Убрано из дня: ${hiddenCount()} · вернуть</button>` : ''}
+    </div>
 
     <p class="note">Программа носит информационный характер и не заменяет консультацию врача и тренера.
       При болях, травмах и хронических заболеваниях — сначала к врачу.</p>
@@ -426,8 +431,10 @@ function card(it, i) {
       <span class="n">${String(i + 1).padStart(2, '0')}</span></div>
     <div class="body">
       <div class="meta"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}
-        ${it.alts.length > 1 ? `<button class="swap" data-act="swap" data-k="${it.key}">⇄ Заменить</button>` : ''}</div>
-      <h3>${it.ru}</h3>
+        ${it.alts.length > 1 ? `<button class="swap" data-act="swap" data-k="${it.key}">⇄ Заменить</button>` : ''}
+        <button class="swap tune" data-act="tune" data-k="${it.key}" aria-label="Настроить: ${it.ru}">⚙</button></div>
+      <h3><button class="exname" data-act="ex" data-v="${it.id}">${it.ru}</button></h3>
+      ${it.edit ? '<p class="extra"><b>Свои подходы и повторы</b></p>' : ''}
       <p class="dose"><b>${cardio ? ds.reps : `${ds.sets} × ${ds.reps}`}</b>${ds.rest ? ` · отдых ${fmt(ds.rest)}` : ''}</p>
       <p class="tip">${sg.text}</p>
       ${wu.length ? `<p class="extra"><b>Разминка</b> ${wu.map(([x, r]) => `${x}×${r}`).join(' · ')}</p>` : ''}
@@ -448,6 +455,8 @@ const fmt = (sec) => (sec % 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).pad
 /* ---------- Режим тренировки ---------- */
 function runView() {
   const d = plan[day];
+  if (!d.items.length) return ((view = 'plan'), planView()); // всё убрано из дня
+  cur = Math.min(cur, d.items.length - 1);
   const it = d.items[cur];
   const lastOne = cur === d.items.length - 1;
   return `<main class="wrap run">
@@ -664,7 +673,7 @@ function logView() {
       const vals = done.map((e) => best1rm([e]));
       const diff = r1(vals.at(-1) - vals[0]);
       return `<article class="logrow"><img src="img/${id}/0.webp" alt="${NAME[id]}" loading="lazy">
-        <div><h3>${NAME[id]}</h3>
+        <div><h3><button class="exname" data-act="ex" data-v="${id}">${NAME[id]}</button></h3>
           <div class="strength"><p><b>${Math.round(vals.at(-1))} кг</b> 1ПМ ${diff > 0 ? `<em>+${diff}</em>` : ''}<br>
             <small>${done.length} трен. · лучший вес ${bestOf(done.at(-1))} кг</small></p>${done.length > 1 ? spark(vals) : ''}</div>
           <div class="hist">${done
@@ -819,11 +828,23 @@ document.addEventListener('click', (e) => {
   if (act === 'pick-ex') {
     S.swaps[k] = v;
     save();
-    plan = buildPlan(S.p, S.swaps);
+    plan = buildPlan(S.p, S.swaps, S.mods);
     sheet.close();
     return render();
   }
   if (act === 'close') return sheet.close();
+  if (act === 'tune') return tuneSheet(item(k));
+  if (act === 'tune-reset') return (delete S.mods.edits[k], saveMods());
+  if (act === 'hide') return ((S.mods.hide ||= []).push(k), saveMods());
+  if (act === 'unhide') return ((S.mods.hide = S.mods.hide.filter((x) => !x.startsWith(`${day}-`))), saveMods());
+  if (act === 'add-ex') return addSheet();
+  if (act === 'add-pick') {
+    const list = ((S.mods.add ||= {})[day] ||= []);
+    if (list.length >= 10) return alert('В один день можно добавить до 10 упражнений.');
+    list.push(v);
+    return saveMods();
+  }
+  if (act === 'ex') return exSheet(v);
   if (act === 'bar') return ((S.p.bar = (S.p.bar || 20) === 20 ? 15 : 20), save(), render());
   if (act === 'start') {
     if (S.run) ({ wk: week, d: day } = S.run);
@@ -912,7 +933,7 @@ app.addEventListener('submit', (e) => {
     S.body = (S.body || [])
       .filter((x) => x.date !== date)
       .concat({ date, w: w ?? prev?.w ?? null, waist: waist ?? prev?.waist ?? null });
-    if (w) ((S.p.weight = w), (plan = buildPlan(S.p, S.swaps))); // калории и ограничения по ИМТ — от нового веса
+    if (w) ((S.p.weight = w), (plan = buildPlan(S.p, S.swaps, S.mods))); // калории и ограничения по ИМТ — от нового веса
     save();
     return render();
   }
@@ -937,6 +958,109 @@ function openSheet(it) {
   sheet.showModal();
 }
 sheet.addEventListener('click', (e) => e.target === sheet && sheet.close()); // клик по фону
+
+const sheetHead = (title) =>
+  `<div class="sheet-head"><h2>${title}</h2><button class="ghost" data-act="close" aria-label="Закрыть">✕</button></div>`;
+const hiddenCount = () => (S.mods.hide || []).filter((k) => k.startsWith(`${day}-`)).length;
+function saveMods() {
+  save();
+  plan = buildPlan(S.p, S.swaps, S.mods);
+  if (sheet.open) sheet.close();
+  render();
+}
+
+/* ---------- Ручная правка ---------- */
+function tuneSheet(it) {
+  const base = dose(it, S.p, 1); // неделя «Вход» — без волны
+  const [lo, hi] = it.slot === 'cardio' ? [] : base.reps.split('–').map(Number);
+  sheet.innerHTML = `<div class="sheet-in">${sheetHead(it.ru)}
+    ${
+      it.slot === 'cardio'
+        ? ''
+        : `<form class="tune" data-tune="${it.key}">
+      <label><span>Подходов</span><input name="sets" type="number" inputmode="numeric" min="1" max="10" step="1" value="${base.sets}" required></label>
+      <label><span>Повторов от</span><input name="lo" type="number" inputmode="numeric" min="1" max="50" step="1" value="${lo}" required></label>
+      <label><span>до</span><input name="hi" type="number" inputmode="numeric" min="1" max="60" step="1" value="${hi}" required></label>
+      <p class="hint">Волна сохраняется: на неделе «Пик» к базовым +1 подход, на «Разгрузке» −1.</p>
+      <button class="cta">Сохранить</button></form>`
+    }
+    <div class="tune-actions">
+      ${it.edit ? `<button class="ghost" data-act="tune-reset" data-k="${it.key}">Вернуть как было</button>` : ''}
+      <button class="ghost" data-act="hide" data-k="${it.key}">Убрать из тренировки</button>
+    </div></div>`;
+  sheet.showModal();
+}
+
+sheet.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const [sets, lo, hi] = [+f.sets.value, +f.lo.value, +f.hi.value];
+  if (hi < lo) {
+    f.hi.setCustomValidity('Не меньше, чем «от»');
+    f.hi.reportValidity();
+    return f.hi.setCustomValidity('');
+  }
+  (S.mods.edits ||= {})[f.dataset.tune] = { sets, lo, hi };
+  saveMods();
+});
+
+function addSheet() {
+  const inDay = new Set(plan[day].items.map((x) => x.id));
+  const groups = {};
+  for (const s of Object.values(SLOTS)) (groups[s.m] ||= []).push(...s.list.filter(([id]) => !inDay.has(id)));
+  sheet.innerHTML = `<div class="sheet-in">${sheetHead('Добавить упражнение')}${Object.entries(groups)
+    .filter(([, l]) => l.length)
+    .map(
+      ([m, l]) =>
+        `<h3 class="grp-h">${m}</h3><div class="alts">${l
+          .map(
+            ([id, ru]) =>
+              `<button class="alt" data-act="add-pick" data-v="${id}"><img src="img/${id}/0.webp" alt="" loading="lazy"><span>${ru}</span></button>`,
+          )
+          .join('')}</div>`,
+    )
+    .join('')}</div>`;
+  sheet.showModal();
+}
+
+/* ---------- Страница упражнения ---------- */
+function exSheet(id) {
+  const list = (S.log[id] || []).filter((e) => topSet(e)).sort((a, b) => ord(a) - ord(b));
+  const label = (e) => (e.date ? ddmm(e.date) : `Н${e.wk}`);
+  const tech = TECH[id];
+  sheet.innerHTML = `<div class="sheet-in">${sheetHead(NAME[id])}
+    <div class="media sheet-media"><img src="img/${id}/0.webp" alt="${NAME[id]}"><img src="img/${id}/1.webp" alt=""></div>
+    ${tech ? `<ol class="tech-list">${tech.map((t) => `<li>${t}</li>`).join('')}</ol>` : ''}
+    ${
+      list.length
+        ? `<div class="stats mini">
+            <div><b>${Math.round(best1rm(list))} кг</b><span>лучший 1ПМ</span></div>
+            <div><b>${Math.max(...list.map(bestOf))} кг</b><span>макс. вес</span></div>
+            <div><b>${list.length}</b><span>тренировок</span></div></div>
+          ${
+            list.length > 1
+              ? lineChart(
+                  list.map((e) => [label(e), r1(best1rm([e]))]),
+                  'кг',
+                  'Расчётный 1ПМ по тренировкам, кг',
+                )
+              : ''
+          }
+          <table class="tbl-in"><thead><tr><th>Дата</th><th>Подходы, кг × повт</th></tr></thead><tbody>${list
+            .slice()
+            .reverse()
+            .map(
+              (e) =>
+                `<tr><td>${label(e)}</td><td>${e.sets
+                  .filter((s) => s?.ok && s.w > 0)
+                  .map((s) => `${s.w}×${s.r ?? '—'}`)
+                  .join(', ')}</td></tr>`,
+            )
+            .join('')}</tbody></table>`
+        : '<p class="hint">Истории пока нет — отметь подходы с весом, и здесь появится прогресс.</p>'
+    }</div>`;
+  sheet.showModal();
+}
 
 // графики: перекрестие и подсказка у ближайшей точки
 document.addEventListener('pointermove', (e) => {

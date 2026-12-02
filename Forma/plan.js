@@ -165,7 +165,10 @@ function daysOf(p, keep, pr) {
   });
 }
 
-export function buildPlan(p, swaps = {}) {
+const slotOf = (id) => Object.keys(SLOTS).find((k) => SLOTS[k].list.some((r) => r[0] === id));
+
+// mods — ручные правки: add {день: [id]}, hide [ключ], edits {ключ: {sets, lo, hi}}
+export function buildPlan(p, swaps = {}, mods = {}) {
   const keep = Math.min([5, 6, 7][p.level], TIMES[p.time] ?? 7);
   const pr = PRIO[p.prio];
   return daysOf(p, keep, pr).map(({ wd, shift, title, slots: list, prio }, d) => {
@@ -174,17 +177,34 @@ export function buildPlan(p, swaps = {}) {
       const n = slots.filter(([s]) => s.split('#')[0] === pr[1]).length; // следующий вариант, чтобы не повторить
       slots.splice(1, 0, [`${pr[1]}#${n}`, `${d}-p`]);
     }
+    (mods.add?.[d] || []).forEach((id, i) => slots.push([`=${id}`, `${d}-x${i}`]));
     if (p.goal === 'cut') slots.push(['cardio', `${d}-c`]);
     const items = slots
       .map(([s, key]) => {
-        const [slot, v = 0] = s.split('#');
+        const fixed = s[0] === '=' && s.slice(1); // добавлено вручную
+        const [slot, v = 0] = fixed ? [slotOf(fixed)] : s.split('#');
         const opts = options(slot, p);
-        const [id, ru] = opts.find((o) => o[0] === swaps[key]) || opts[(+v + shift) % opts.length];
+        const [id, ru] =
+          opts.find((o) => o[0] === swaps[key]) ||
+          (fixed ? SLOTS[slot].list.find((r) => r[0] === fixed) : opts[(+v + shift) % opts.length]);
         const { m, base, lower } = SLOTS[slot];
         const alts = opts.map(([i, r]) => [i, r]);
-        return { key, slot, id, ru, muscle: m, base: !!base, lower: !!lower, prio: key.endsWith('p'), alts };
+        const edit = mods.edits?.[key];
+        return {
+          key,
+          slot,
+          id,
+          ru,
+          muscle: m,
+          base: !!base,
+          lower: !!lower,
+          prio: key.endsWith('p'),
+          added: !!fixed,
+          edit,
+          alts,
+        };
       })
-      .filter((it, i, a) => a.findIndex((x) => x.id === it.id) === i);
+      .filter((it, i, a) => !mods.hide?.includes(it.key) && a.findIndex((x) => x.id === it.id) === i);
     return { wd, day: WD[wd], title, items };
   });
 }
@@ -193,7 +213,12 @@ export function dose(it, p, week) {
   const ph = phase(week);
   if (it.slot === 'cardio') return { sets: 1, reps: `${[20, 25, 30][p.level] - (ph.d < 0 ? 5 : 0)} мин`, rest: 0 };
   const mass = p.goal === 'mass';
-  const sets = (it.base && mass ? [3, 4, 4][p.level] : 3) + (ph.d < 0 ? -1 : it.base ? ph.d : 0);
+  const delta = ph.d < 0 ? -1 : it.base ? ph.d : 0;
+  if (it.edit) {
+    const { sets, lo, hi } = it.edit; // ручные подходы/повторы, недельная волна сохраняется
+    return { sets: Math.max(1, sets + delta), reps: `${lo}–${hi}`, rest: dose({ ...it, edit: null }, p, week).rest };
+  }
+  const sets = (it.base && mass ? [3, 4, 4][p.level] : 3) + delta;
   const reps = it.base ? (mass ? (p.level && p.age < 50 ? '6–10' : '8–12') : '10–12') : mass ? '10–15' : '12–15';
   const rest = (it.base ? (mass ? 120 : 75) : mass ? 75 : 45) + (p.age >= 50 ? 30 : 0);
   return { sets: Math.max(2, sets), reps, rest };
@@ -263,7 +288,13 @@ export const validSplit = (sp, days) =>
 
 // Резервная копия — чужой файл: пропускаем только известную форму, иначе попадёт в innerHTML.
 const okSet = (s) => s === null || (typeof s === 'object' && num(s.w ?? 0, 0, 1000) && num(s.r ?? 0, 0, 1000));
-const okEntry = (e) => e && num(e.wk, 1, 1e4) && num(e.d, 0, 6) && Array.isArray(e.sets) && e.sets.every(okSet);
+const okEntry = (e) =>
+  e &&
+  num(e.wk, 1, 1e4) &&
+  num(e.d, 0, 6) &&
+  (e.date === undefined || /^\d{4}-\d{2}-\d{2}$/.test(e.date)) &&
+  Array.isArray(e.sets) &&
+  e.sets.every(okSet);
 const okBody = (x) =>
   x &&
   /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
@@ -277,6 +308,29 @@ const okSession = (x) =>
   num(x.sets, 0, 1000) &&
   Array.isArray(x.prs) &&
   x.prs.every((id) => IDS.has(id));
+const KEY_RE = /^\d-(\d+|p|c|x\d+)$/;
+export const validMods = (m) =>
+  !!m &&
+  typeof m === 'object' &&
+  (m.add === undefined ||
+    (typeof m.add === 'object' &&
+      Object.entries(m.add).every(
+        ([d, l]) => /^\d$/.test(d) && Array.isArray(l) && l.length <= 10 && l.every((id) => IDS.has(id)),
+      ))) &&
+  (m.hide === undefined || (Array.isArray(m.hide) && m.hide.every((k) => KEY_RE.test(k)))) &&
+  (m.edits === undefined ||
+    (typeof m.edits === 'object' &&
+      Object.entries(m.edits).every(
+        ([k, e]) =>
+          KEY_RE.test(k) &&
+          Number.isInteger(e?.sets) &&
+          num(e.sets, 1, 10) &&
+          Number.isInteger(e.lo) &&
+          Number.isInteger(e.hi) &&
+          num(e.lo, 1, 50) &&
+          num(e.hi, e.lo, 60),
+      )));
+
 export const validBackup = (b) =>
   !!b &&
   validProfile(b.p) &&
@@ -289,6 +343,7 @@ export const validBackup = (b) =>
   Object.values(b.swaps).every((v) => IDS.has(v)) &&
   (b.body === undefined || (Array.isArray(b.body) && b.body.every(okBody))) &&
   (b.sessions === undefined || (Array.isArray(b.sessions) && b.sessions.every(okSession))) &&
+  (b.mods === undefined || validMods(b.mods)) &&
   (b.run === undefined || (okEntry({ ...b.run, sets: [] }) && num(b.run.start, 0, 1e14)));
 
 // Штанга с олимпийским грифом 20 кг — для калькулятора блинов и разминки «пустой гриф».

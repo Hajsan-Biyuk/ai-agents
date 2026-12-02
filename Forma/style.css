@@ -1510,3 +1510,162 @@ input::-webkit-inner-spin-button {
   border-color: var(--ac);
   color: var(--ac);
 }
+
+/* ---------- Ручная правка и страница упражнения ---------- */
+.exname {
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.exname:hover {
+  text-decoration-color: var(--mu);
+}
+
+.swap.tune {
+  margin-left: 0;
+  padding: 6px 10px;
+}
+
+.dayfoot {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.addex {
+  width: 100%;
+  padding: 16px;
+  border: 1px dashed rgb(255 255 255 / 18%);
+  border-radius: var(--r);
+  color: var(--mu);
+  font-weight: 600;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.addex:hover {
+  border-color: var(--ac);
+  color: var(--ac);
+}
+
+.sheet {
+  overflow-y: auto;
+}
+
+.tune {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.tune label {
+  display: grid;
+  gap: 4px;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+.tune input {
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: 0;
+  background: var(--s2);
+  font: 600 18px var(--head);
+}
+
+.tune input:focus {
+  border-color: var(--ac);
+}
+
+.tune .hint,
+.tune .cta {
+  grid-column: 1 / -1;
+}
+
+.tune .cta {
+  margin: 0;
+}
+
+.tune-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.grp-h {
+  margin: 16px 0 8px;
+  color: var(--mu);
+  font: 600 12px var(--head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sheet-media {
+  margin-bottom: 14px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.tech-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: #c9c9d3;
+  font-size: 14px;
+}
+
+.tech-list li + li {
+  margin-top: 6px;
+}
+
+.tech-list li::marker {
+  color: var(--ac);
+  font-weight: 700;
+}
+
+.stats.mini {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stats.mini div {
+  padding: 12px 14px;
+}
+
+.stats.mini b {
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.tbl-in {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tbl-in th,
+.tbl-in td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tbl-in th {
+  color: var(--mu);
+  font-weight: 500;
+}
+
+.tbl-in td:first-child {
+  width: 64px;
+  color: var(--mu);
+}
