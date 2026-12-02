@@ -1,5 +1,19 @@
 import { SLOTS } from './exercises.js';
-import { GOALS, LEVELS, PHASES, buildPlan, dose, metrics, phase, suggest } from './plan.js';
+import { TECH } from './technique.js';
+import {
+  GOALS,
+  LEVELS,
+  LIMITS,
+  PHASES,
+  PRIO,
+  buildPlan,
+  dose,
+  metrics,
+  phase,
+  suggest,
+  validBackup,
+  validProfile,
+} from './plan.js';
 
 const KEY = 'forma.v1';
 const WEEK = 7 * 864e5;
@@ -30,6 +44,17 @@ const STEPS = [
     ],
   },
   {
+    k: 'prio',
+    q: 'На чём сделать акцент?',
+    opts: [
+      ['', 'Без акцента', 'Всё тело равномерно'],
+      ['glutes', 'Ягодицы', '+1 упражнение в дни ног и всего тела'],
+      ['chest', 'Грудь', '+1 упражнение в дни верха'],
+      ['back', 'Спина', '+1 упражнение в дни верха'],
+      ['delts', 'Плечи', '+1 упражнение в дни верха'],
+    ],
+  },
+  {
     k: 'level',
     q: 'Опыт в зале',
     opts: [
@@ -49,22 +74,65 @@ const STEPS = [
       [6, '6 дней', 'Жим / тяга / ноги × 2'],
     ],
   },
+  {
+    k: 'time',
+    q: 'Сколько времени на тренировку?',
+    opts: [
+      [45, '45 минут', 'До 4 упражнений'],
+      [60, '60 минут', 'До 6 упражнений'],
+      [90, '90 минут', 'До 7 упражнений'],
+    ],
+  },
+  {
+    k: 'limits',
+    multi: true,
+    q: 'Есть ограничения?',
+    sub: 'Отметьте, что беспокоит, — уберём рискованные упражнения. Если ничего — просто соберите программу.',
+    opts: [
+      ['k', 'Колени', 'Без выпадов, приседов и разгибаний ног'],
+      ['b', 'Поясница', 'Без осевой нагрузки и тяг в наклоне'],
+      ['s', 'Плечи', 'Без жимов над головой, брусьев и разводок'],
+    ],
+  },
 ];
+const NUM = ['level', 'days', 'time'];
 
 const S = load();
 const app = document.getElementById('app');
 const timerEl = document.getElementById('timer');
+const sheet = document.getElementById('sheet');
 let view = S.p ? 'plan' : 'form';
 let step = 0;
-let draft = { sex: 'm', age: 30, height: 175, weight: 75, goal: 'mass', level: 0, days: 3, ...S.p };
+let draft = {
+  sex: 'm',
+  age: 30,
+  height: 175,
+  weight: 75,
+  goal: 'mass',
+  prio: '',
+  level: 0,
+  days: 3,
+  time: 60,
+  limits: [],
+  ...S.p,
+};
 let plan = [];
 let week = 1;
 let day = 0;
 let tId;
 
+// v1 хранил замену сдвигом-числом, сейчас — id упражнения
+function dropOldSwaps(s) {
+  if (s?.swaps && typeof s.swaps === 'object')
+    for (const k in s.swaps) if (typeof s.swaps[k] !== 'string') delete s.swaps[k];
+}
+
 function load() {
   try {
-    return { log: {}, swaps: {}, ...JSON.parse(localStorage.getItem(KEY)) };
+    const s = { log: {}, swaps: {}, ...JSON.parse(localStorage.getItem(KEY)) };
+    if (!validProfile(s.p)) delete s.p; // испорченная анкета — пройти заново, журнал сохраняем
+    dropOldSwaps(s);
+    return s;
   } catch {
     return { log: {}, swaps: {} };
   }
@@ -89,11 +157,10 @@ function entryFor(id) {
   if (!e) (S.log[id] ||= []).push((e = { wk: week, d: day, date: new Date().toISOString().slice(0, 10), sets: [] }));
   return e;
 }
-const prev = (id) =>
+const prevs = (id) =>
   (S.log[id] || [])
     .filter((e) => ord(e) < week * 10 + day && e.sets.some((s) => s?.ok))
-    .sort((a, b) => ord(a) - ord(b))
-    .pop();
+    .sort((a, b) => ord(a) - ord(b));
 
 function progress(d) {
   let all = 0;
@@ -110,20 +177,31 @@ function progress(d) {
 /* ---------- Анкета ---------- */
 function formView() {
   const s = STEPS[step];
-  const body = s.nums
-    ? `<form class="nums">${s.nums
+  const body = s.multi
+    ? `<div class="opts">${s.opts
         .map(
-          ([k, l, u, min, max, st]) => `<label class="num"><span>${l}</span>
-            <input name="${k}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${st}" value="${draft[k]}" required>
-            <em>${u}</em></label>`,
-        )
-        .join('')}<button class="cta">Далее</button></form>`
-    : `<div class="opts opts-${s.k}">${s.opts
-        .map(
-          ([v, t, sub]) => `<button class="opt ${draft[s.k] === v ? 'on' : ''}" data-act="pick" data-v="${v}">
+          ([
+            v,
+            t,
+            sub,
+          ]) => `<button class="opt ${draft.limits.includes(v) ? 'on' : ''}" data-act="limit" data-v="${v}" aria-pressed="${draft.limits.includes(v)}">
             <b>${t}</b><small>${sub}</small></button>`,
         )
-        .join('')}</div>`;
+        .join('')}</div><button class="cta" data-act="finish">Собрать программу</button>`
+    : s.nums
+      ? `<form class="nums">${s.nums
+          .map(
+            ([k, l, u, min, max, st]) => `<label class="num"><span>${l}</span>
+            <input name="${k}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${st}" value="${draft[k]}" required>
+            <em>${u}</em></label>`,
+          )
+          .join('')}<button class="cta">Далее</button></form>`
+      : `<div class="opts opts-${s.k}">${s.opts
+          .map(
+            ([v, t, sub]) => `<button class="opt ${draft[s.k] === v ? 'on' : ''}" data-act="pick" data-v="${v}">
+            <b>${t}</b><small>${sub}</small></button>`,
+          )
+          .join('')}</div>`;
   return `<main class="wrap wizard">
     <header class="top"><div class="logo">FORMA<i>.</i></div>
       ${S.p ? '<button class="ghost" data-act="go" data-v="plan">Отмена</button>' : ''}</header>
@@ -131,6 +209,7 @@ function formView() {
     ${step === 0 && !S.p ? '<p class="hero-line">Персональная программа в зал <span>за 30 секунд</span></p>' : ''}
     <p class="eyebrow">Шаг ${step + 1} из ${STEPS.length}</p>
     <h1 class="q">${s.q}</h1>
+    ${s.sub ? `<p class="sub">${s.sub}</p>` : ''}
     ${body}
     ${step ? '<button class="back" data-act="back">← Назад</button>' : ''}
   </main>`;
@@ -146,6 +225,7 @@ function finish() {
     S.start = +d;
   }
   save();
+  navigator.storage?.persist?.(); // просим браузер не чистить данные при нехватке места
   open();
   go('plan');
 }
@@ -165,7 +245,9 @@ function planView() {
       <nav><button class="ghost" data-act="go" data-v="log">Журнал</button><button class="ghost" data-act="edit">Анкета</button></nav></header>
 
     <section class="hero">
-      <p class="eyebrow">${LEVELS[p.level]} · ${p.days} ${p.days < 5 ? 'тренировки' : 'тренировок'} в неделю</p>
+      <p class="eyebrow">${LEVELS[p.level]} · ${p.days} ${p.days < 5 ? 'тренировки' : 'тренировок'} в неделю · ${p.time || 90} мин${
+        p.prio ? ` · акцент: ${PRIO[p.prio][0].toLowerCase()}` : ''
+      }${p.limits?.length ? ` · без нагрузки: ${p.limits.map((c) => LIMITS[c].toLowerCase()).join(', ')}` : ''}</p>
       <h1>Программа<br><span>${GOALS[p.goal].toLowerCase()}</span></h1>
       <div class="stats">
         <div><b>${m.bmi}</b><span>ИМТ · ${m.label}</span></div>
@@ -208,8 +290,9 @@ function planView() {
 
 function card(it, i) {
   const ds = dose(it, S.p, week);
-  const sg = suggest(prev(it.id), it, ds, week);
+  const sg = suggest(prevs(it.id), it, ds, week);
   const e = entry(it.id);
+  const tech = TECH[it.id];
   const sets = Array.from({ length: ds.sets }, (_, k) => e?.sets[k] || {});
   const cardio = it.slot === 'cardio';
   const rows = cardio
@@ -231,11 +314,12 @@ function card(it, i) {
     <div class="media"><img src="img/${it.id}/0.jpg" alt="${it.ru}" loading="lazy"><img src="img/${it.id}/1.jpg" alt="" loading="lazy">
       <span class="n">${String(i + 1).padStart(2, '0')}</span></div>
     <div class="body">
-      <div class="meta"><span class="chip">${it.muscle}</span>
-        ${it.alts > 1 ? `<button class="swap" data-act="swap" data-k="${it.key}">⇄ Заменить</button>` : ''}</div>
+      <div class="meta"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}
+        ${it.alts.length > 1 ? `<button class="swap" data-act="swap" data-k="${it.key}">⇄ Заменить</button>` : ''}</div>
       <h3>${it.ru}</h3>
       <p class="dose"><b>${cardio ? ds.reps : `${ds.sets} × ${ds.reps}`}</b>${ds.rest ? ` · отдых ${fmt(ds.rest)}` : ''}</p>
       <p class="tip">${sg.text}</p>
+      ${tech ? `<details class="tech"><summary>Техника</summary><ol>${tech.map((t) => `<li>${t}</li>`).join('')}</ol></details>` : ''}
       <div class="sets">${rows}</div>
     </div>
   </article>`;
@@ -267,6 +351,12 @@ function logView() {
     <p class="eyebrow">Рабочие веса</p>
     <h1 class="q">Журнал прогресса</h1>
     <section class="log">${rows || '<p class="empty">Пока пусто. Отмечай подходы с весом — здесь появится прогресс по каждому упражнению.</p>'}</section>
+    <section class="backup">
+      <h2>Резервная копия</h2>
+      <p>Данные хранятся только в этом браузере. Сохраняй копию, чтобы не потерять историю при смене телефона или очистке браузера.</p>
+      <div><button class="ghost" data-act="export">Скачать копию</button>
+        <label class="ghost">Восстановить из файла<input type="file" accept=".json,application/json" data-import hidden></label></div>
+    </section>
     <button class="danger" data-act="reset">Удалить все данные</button>
   </main>`;
 }
@@ -311,26 +401,41 @@ document.addEventListener('click', (e) => {
   const i = +b.dataset.i;
   if (act === 'pick') {
     const s = STEPS[step];
-    draft[s.k] = isNaN(v) ? v : +v;
-    if (step === STEPS.length - 1) return finish();
+    draft[s.k] = NUM.includes(s.k) ? +v : v;
+    if (s.k === 'sex' && !S.p) draft.prio = v === 'f' ? 'glutes' : ''; // подсказка по умолчанию, можно сменить
     step++;
     return render();
   }
+  if (act === 'limit') {
+    draft.limits = draft.limits.includes(v) ? draft.limits.filter((c) => c !== v) : [...draft.limits, v];
+    return render();
+  }
+  if (act === 'finish') return finish();
   if (act === 'back') return (step--, render());
-  if (act === 'edit') return ((step = 0), (draft = { ...S.p }), go('form'));
+  if (act === 'edit') return ((step = 0), (draft = { ...draft, ...S.p }), go('form'));
   if (act === 'go') return go(v);
   if (act === 'week') return ((week = Math.max(1, week + +v)), render());
   if (act === 'day') return ((day = +v), render());
-  if (act === 'swap') {
-    S.swaps[k] = (S.swaps[k] || 0) + 1;
+  if (act === 'swap') return openSheet(item(k));
+  if (act === 'pick-ex') {
+    S.swaps[k] = v;
     save();
     plan = buildPlan(S.p, S.swaps);
+    sheet.close();
     return render();
+  }
+  if (act === 'close') return sheet.close();
+  if (act === 'export') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+    a.download = `forma-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    return URL.revokeObjectURL(a.href);
   }
   if (act === 'set') {
     const it = item(k);
     const ds = dose(it, S.p, week);
-    const sg = suggest(prev(it.id), it, ds, week);
+    const sg = suggest(prevs(it.id), it, ds, week);
     const s = (entryFor(it.id).sets[i] ||= {});
     s.ok = !s.ok;
     if (s.ok && it.slot !== 'cardio') {
@@ -349,8 +454,21 @@ document.addEventListener('click', (e) => {
   }
 });
 
-app.addEventListener('change', (e) => {
+app.addEventListener('change', async (e) => {
   const t = e.target;
+  if (t.matches('[data-import]')) {
+    let b;
+    try {
+      b = JSON.parse(await t.files[0].text());
+      dropOldSwaps(b);
+    } catch {
+      b = null;
+    }
+    if (!validBackup(b)) return alert('Это не резервная копия FORMA или файл повреждён.');
+    if (!confirm('Заменить текущие данные данными из файла?')) return;
+    localStorage.setItem(KEY, JSON.stringify(b));
+    return location.reload();
+  }
   if (!t.dataset.f) return;
   const s = (entryFor(item(t.dataset.k).id).sets[+t.dataset.i] ||= {});
   s[t.dataset.f] = t.value === '' ? null : +t.value;
@@ -363,6 +481,23 @@ app.addEventListener('submit', (e) => {
   step++;
   render();
 });
+
+/* ---------- Замена упражнения ---------- */
+function openSheet(it) {
+  sheet.innerHTML = `<div class="sheet-in"><div class="sheet-head"><h2>Замена: ${it.muscle.toLowerCase()}</h2>
+      <button class="ghost" data-act="close" aria-label="Закрыть">✕</button></div>
+    <div class="alts">${it.alts
+      .map(
+        ([
+          id,
+          ru,
+        ]) => `<button class="alt ${id === it.id ? 'on' : ''}" data-act="pick-ex" data-k="${it.key}" data-v="${id}">
+          <img src="img/${id}/0.jpg" alt="" loading="lazy"><span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
+      )
+      .join('')}</div></div>`;
+  sheet.showModal();
+}
+sheet.addEventListener('click', (e) => e.target === sheet && sheet.close()); // клик по фону
 
 if (S.p) open();
 render();

@@ -2,32 +2,42 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { SLOTS } from './exercises.js';
-import { buildPlan, dose, metrics, options, suggest } from './plan.js';
+import { TECH } from './technique.js';
+import { PRIO, buildPlan, dose, metrics, options, suggest, validBackup, validProfile } from './plan.js';
 
 const dir = new URL('.', import.meta.url).pathname;
 const P = { sex: 'm', age: 30, height: 180, weight: 80, goal: 'mass', level: 1, days: 3 };
 
-// У каждого слота есть безопасный вариант для новичка, и все фото на месте.
+// У каждого слота есть безопасный вариант для новичка; у каждого упражнения фото и техника.
 for (const [slot, s] of Object.entries(SLOTS)) {
   assert.ok(options(slot, { ...P, level: 0, age: 60 }).length >= 2, slot);
-  for (const [id] of s.list) for (const f of [0, 1]) assert.ok(existsSync(`${dir}img/${id}/${f}.jpg`), id);
+  for (const [id] of s.list) {
+    for (const f of [0, 1]) assert.ok(existsSync(`${dir}img/${id}/${f}.jpg`), id);
+    assert.equal(TECH[id]?.length, 3, `техника: ${id}`);
+  }
 }
 
-// Все комбинации собираются; число дней и упражнений верное, без повторов в дне.
+// Все комбинации собираются: верное число дней, упражнений хватает, без повторов в дне.
 for (const days of [2, 3, 4, 5, 6])
   for (const level of [0, 1, 2])
     for (const goal of ['mass', 'cut'])
-      for (const age of [25, 60]) {
-        const p = { ...P, days, level, goal, age };
-        const plan = buildPlan(p);
-        assert.equal(plan.length, days);
-        for (const d of plan) {
-          assert.equal(d.items.length, [5, 6, 7][level] + (goal === 'cut'));
-          const ids = d.items.map((i) => i.id);
-          assert.equal(new Set(ids).size, ids.length, `${days}/${level}/${goal}/${d.title}: ${ids}`);
-          for (let w = 1; w <= 4; w++) assert.ok(dose(d.items[0], p, w).sets >= 2);
-        }
-      }
+      for (const age of [25, 60])
+        for (const time of [45, 60, 90])
+          for (const prio of ['', ...Object.keys(PRIO)])
+            for (const limits of [[], ['k', 'b', 's']]) {
+              const p = { ...P, days, level, goal, age, time, prio, limits };
+              assert.ok(validProfile(p));
+              const plan = buildPlan(p);
+              assert.equal(plan.length, days);
+              for (const d of plan) {
+                const n = d.items.filter((i) => i.slot !== 'cardio').length;
+                const max = Math.min([5, 6, 7][level], { 45: 4, 60: 6, 90: 7 }[time]) + 1;
+                assert.ok(n >= 3 && n <= max, `${JSON.stringify(p)} ${d.title}: ${n}`);
+                const ids = d.items.map((i) => i.id);
+                assert.equal(new Set(ids).size, ids.length, `${d.title}: ${ids}`);
+                for (let w = 1; w <= 4; w++) assert.ok(dose(d.items[0], p, w).sets >= 2);
+              }
+            }
 
 // 50+: без осевой нагрузки; новичок не получает штангу в приседе.
 const old = buildPlan({ ...P, age: 55, level: 2 }).flatMap((d) => d.items.map((i) => i.id));
@@ -35,27 +45,54 @@ assert.ok(!old.includes('Barbell_Squat') && !old.includes('Pullups'));
 assert.equal(buildPlan({ ...P, level: 0 })[0].items[0].id, 'Hack_Squat');
 assert.equal(buildPlan(P)[0].items[0].id, 'Barbell_Squat');
 
-// Замена: следующий вариант слота.
-assert.equal(buildPlan(P, { '0-0': 1 })[0].items[0].id, 'Hack_Squat');
+// Колени: без выпадов и разгибаний; присед остаётся только жимом ногами.
+const knees = buildPlan({ ...P, days: 4, limits: ['k'] })[1].items.map((i) => i.id);
+assert.ok(knees.includes('Leg_Press') && !knees.some((id) => /Lunge|Extension|Squat/.test(id)), knees);
+
+// Акцент на ягодицы: второе упражнение в днях ног, в днях верха нет.
+const g = buildPlan({ ...P, days: 4, prio: 'glutes' });
+assert.equal(g[1].items[1].slot, 'glute');
+assert.ok(!g[0].items.some((i) => i.slot === 'glute'));
+
+// Замена: выбранное упражнение из списка; чужой id игнорируется.
+assert.equal(buildPlan(P, { '0-0': 'Leg_Press' })[0].items[0].id, 'Leg_Press');
+assert.equal(buildPlan(P, { '0-0': 'Butterfly' })[0].items[0].id, 'Barbell_Squat');
 
 // Метрики: 30 лет, 180 см, 80 кг, 3 дня, набор → BMR 1780, ×1.55 ×1.1 = 3035 → 3030.
 const m = metrics(P);
 assert.deepEqual([m.bmi, m.label, m.kcal, m.protein, m.fat], [24.7, 'норма', 3030, 144, 72]);
 assert.equal(metrics({ ...P, weight: 150 }).protein, 146); // от веса при ИМТ 25, не 270
 
-// Прогрессия.
+// Прогрессия (присед, 6–10 повторов).
 const it = buildPlan(P)[0].items[0];
 const ds = dose(it, P, 2);
-const sets = (w, r) => ({
+const s = (w, r) => ({
   sets: [
     { ok: 1, w, r },
     { ok: 1, w, r },
   ],
 });
-assert.equal(suggest(null, it, ds, 2).w, null);
-assert.equal(suggest(sets(100, 10), it, ds, 2).w, 105);
-assert.equal(suggest(sets(100, 8), it, ds, 2).w, 100);
-assert.equal(suggest(sets(100, 10), it, ds, 4).w, 85);
+assert.equal(suggest([], it, ds, 2).w, null);
+assert.equal(suggest([s(100, 10)], it, ds, 2).w, 105);
+assert.equal(suggest([s(100, 8)], it, ds, 2).w, 100);
+assert.equal(suggest([s(100, 5)], it, ds, 2).w, 100); // один провал — держим
+assert.equal(suggest([s(100, 5), s(100, 4)], it, ds, 2).w, 90); // два подряд — минус 10%
+assert.equal(suggest([s(90, 5), s(100, 4)], it, ds, 2).w, 100); // разный вес — не считаем
+assert.equal(suggest([s(100, 10)], it, ds, 4).w, 85);
 assert.deepEqual([dose(it, P, 3).sets, dose(it, P, 4).sets], [5, 3]);
+
+// Резервная копия: своя проходит, мусор и HTML — нет.
+const ok = {
+  p: P,
+  start: 1,
+  swaps: { '0-0': 'Leg_Press' },
+  log: { Leg_Press: [{ wk: 1, d: 0, sets: [null, { ok: true, w: 50, r: 10 }] }] },
+};
+assert.ok(validBackup(ok));
+assert.ok(!validBackup({ ...ok, log: { '<img onerror=alert(1)>': [] } }));
+assert.ok(!validBackup({ ...ok, log: { Leg_Press: [{ wk: 1, d: 0, sets: [{ w: '"><script>' }] }] } }));
+assert.ok(!validBackup({ ...ok, swaps: null }));
+assert.ok(!validBackup({ ...ok, p: { ...P, days: 9 } }));
+assert.ok(!validBackup(null));
 
 console.log('ok');

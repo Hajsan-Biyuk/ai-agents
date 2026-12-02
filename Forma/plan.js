@@ -3,6 +3,16 @@ import { SLOTS } from './exercises.js';
 export const LEVELS = ['Новичок', 'Средний', 'Опытный'];
 export const GOALS = { cut: 'Похудение', mass: 'Набор мышц' };
 export const WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+export const LIMITS = { k: 'Колени', b: 'Поясница', s: 'Плечи' };
+export const TIMES = { 45: 4, 60: 6, 90: 7 }; // минут → максимум упражнений (без кардио)
+const FULL = ['FA', 'FB', 'FC'];
+// Акцент: [название, слот, в какие дни добавлять +1 упражнение]
+export const PRIO = {
+  glutes: ['Ягодицы', 'glute', [...FULL, 'LO', 'LG']],
+  chest: ['Грудь', 'chestiso', [...FULL, 'UP', 'PU']],
+  back: ['Спина', 'hpull', [...FULL, 'UP', 'PL']],
+  delts: ['Плечи', 'lateral', [...FULL, 'UP', 'PU']],
+};
 
 // Шаблоны дней: слоты по порядку (база → изоляция). «#1» — второй вариант слота, чтобы дни не повторялись.
 const T = {
@@ -58,26 +68,37 @@ export function metrics(p) {
 }
 
 export function options(slot, p) {
-  const safe = p.age >= 50 || bmiOf(p) >= 30;
-  return SLOTS[slot].list.filter(([, , lvl, ax]) => lvl <= p.level && !(safe && ax));
+  const ban = (p.limits || []).join('') + (p.age >= 50 || bmiOf(p) >= 30 ? 'bw' : '');
+  return SLOTS[slot].list.filter(([, , lvl, f]) => lvl <= p.level && ![...f].some((c) => ban.includes(c)));
 }
 
 export function buildPlan(p, swaps = {}) {
   const [codes, wd] = SPLITS[p.days];
   const list = codes.split(' ');
-  const keep = [5, 6, 7][p.level];
+  const keep = Math.min([5, 6, 7][p.level], TIMES[p.time] ?? 7);
+  const pr = PRIO[p.prio];
   return list.map((code, d) => {
     const [t, shift = 0] = code.split('+');
     const twice = list.filter((c) => c.startsWith(t)).length > 1;
-    const slots = T[t].slice(0, keep).concat(p.goal === 'cut' ? ['cardio'] : []);
-    const items = slots.map((s, pos) => {
-      const [slot, v = 0] = s.split('#');
-      const opts = options(slot, p);
-      const key = `${d}-${pos}`;
-      const [id, ru] = opts[(+v + +shift + (swaps[key] || 0)) % opts.length];
-      const { m, base, lower } = SLOTS[slot];
-      return { key, slot, id, ru, muscle: m, base: !!base, lower: !!lower, alts: opts.length };
-    });
+    const slots = T[t]
+      .map((s, pos) => [s, `${d}-${pos}`])
+      .filter(([s]) => options(s.split('#')[0], p).length) // всё в слоте под запретом (ограничения) — пропускаем
+      .slice(0, keep);
+    if (pr?.[2].includes(t)) {
+      const n = slots.filter(([s]) => s.split('#')[0] === pr[1]).length; // следующий вариант, чтобы не повторить
+      slots.splice(1, 0, [`${pr[1]}#${n}`, `${d}-p`]);
+    }
+    if (p.goal === 'cut') slots.push(['cardio', `${d}-c`]);
+    const items = slots
+      .map(([s, key]) => {
+        const [slot, v = 0] = s.split('#');
+        const opts = options(slot, p);
+        const [id, ru] = opts.find((o) => o[0] === swaps[key]) || opts[(+v + +shift) % opts.length];
+        const { m, base, lower } = SLOTS[slot];
+        const alts = opts.map(([i, r]) => [i, r]);
+        return { key, slot, id, ru, muscle: m, base: !!base, lower: !!lower, prio: key.endsWith('p'), alts };
+      })
+      .filter((it, i, a) => a.findIndex((x) => x.id === it.id) === i);
     return { wd: wd[d], day: WD[wd[d]], title: NAMES[t] + (twice ? (+shift ? ' B' : ' A') : ''), items };
   });
 }
@@ -94,13 +115,17 @@ export function dose(it, p, week) {
 
 const half = (x) => Math.round(x * 2) / 2;
 
-// Двойная прогрессия: все подходы рабочим весом на верхней границе повторов → прибавляем вес.
-export function suggest(prev, it, ds, week) {
+const work = (e) => e?.sets.filter((s) => s?.ok && s.w > 0) || [];
+
+// Двойная прогрессия: все подходы рабочим весом на верхней границе → +вес;
+// две тренировки подряд ниже нижней границы на том же весе → −10%. prevs — прошлые сессии по порядку.
+export function suggest(prevs, it, ds, week) {
   if (it.slot === 'cardio') return { w: null, text: 'Пульс 120–140: говорить можешь, петь уже нет' };
-  const done = prev?.sets.filter((s) => s?.ok && s.w > 0) || [];
+  const done = work(prevs.at(-1));
   if (!done.length) return { w: null, text: 'Подбери вес: последние 2 повтора с усилием, техника чистая' };
   const w = Math.max(...done.map((s) => s.w));
-  const top = parseInt(ds.reps.split('–')[1], 10);
+  const [low, top] = ds.reps.split('–').map((x) => parseInt(x, 10));
+  const miss = (e) => work(e).some((s) => s.w === w && s.r < low);
   if (phase(week).d < 0) {
     const x = half(w * 0.85);
     return { w: x, text: `Разгрузка: ${x} кг, без отказа` };
@@ -109,5 +134,40 @@ export function suggest(prev, it, ds, week) {
     const x = w + (it.base ? (it.lower ? 5 : 2.5) : 1);
     return { w: x, text: `В прошлый раз ${w} кг × ${top}. Прибавляем: ${x} кг` };
   }
+  if (miss(prevs.at(-1)) && miss(prevs.at(-2))) {
+    const x = half(w * 0.9);
+    return { w: x, text: `Две тренировки подряд меньше ${low} повторов на ${w} кг. Снижаем: ${x} кг` };
+  }
   return { w, text: `Держи ${w} кг и добери до ${top} повторов` };
 }
+
+const has = (o, k) => Object.hasOwn(o, k);
+const num = (x, a, b) => typeof x === 'number' && x >= a && x <= b;
+const IDS = new Set(Object.values(SLOTS).flatMap((s) => s.list.map(([id]) => id)));
+
+export const validProfile = (p) =>
+  !!p &&
+  (p.sex === 'm' || p.sex === 'f') &&
+  has(GOALS, p.goal) &&
+  has(SPLITS, p.days) &&
+  num(p.level, 0, 2) &&
+  num(p.age, 14, 80) &&
+  num(p.height, 120, 230) &&
+  num(p.weight, 35, 250) &&
+  (p.time === undefined || has(TIMES, p.time)) &&
+  (p.limits === undefined || (Array.isArray(p.limits) && p.limits.every((c) => has(LIMITS, c)))) &&
+  (!p.prio || has(PRIO, p.prio));
+
+// Резервная копия — чужой файл: пропускаем только известную форму, иначе попадёт в innerHTML.
+const okSet = (s) => s === null || (typeof s === 'object' && num(s.w ?? 0, 0, 1000) && num(s.r ?? 0, 0, 1000));
+const okEntry = (e) => e && num(e.wk, 1, 1e4) && num(e.d, 0, 6) && Array.isArray(e.sets) && e.sets.every(okSet);
+export const validBackup = (b) =>
+  !!b &&
+  validProfile(b.p) &&
+  num(b.start, 0, 1e14) &&
+  !!b.log &&
+  typeof b.log === 'object' &&
+  Object.entries(b.log).every(([id, list]) => IDS.has(id) && Array.isArray(list) && list.every(okEntry)) &&
+  !!b.swaps &&
+  typeof b.swaps === 'object' &&
+  Object.values(b.swaps).every((v) => IDS.has(v));
