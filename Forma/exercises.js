@@ -164,8 +164,9 @@ export const SLOTS = {
     m: 'Трицепс',
     list: [
       ['Triceps_Pushdown_-_Rope_Attachment', 'Разгибания на блоке с канатом', 0, ''],
-      ['EZ-Bar_Skullcrusher', 'Французский жим EZ-грифа', 1, ''],
+      ['EZ-Bar_Skullcrusher', 'Французский жим EZ-грифа лёжа', 0, ''],
       ['Cable_Rope_Overhead_Triceps_Extension', 'Разгибания из-за головы на блоке', 0, ''],
+      ['Seated_Triceps_Press', 'Французский жим с гантелью сидя', 0, 's'],
       ['Close-Grip_Barbell_Bench_Press', 'Жим лёжа узким хватом', 1, 's'],
       ['Bench_Dips', 'Обратные отжимания от скамьи', 0, 's'],
     ],
