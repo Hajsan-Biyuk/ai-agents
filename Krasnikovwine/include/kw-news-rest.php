@@ -17,9 +17,9 @@ header("X-Robots-Tag: noindex");
 final class KwNewsRest
 {
     private const IBLOCK_ID = 1;
-    private const USER_ID = 17; // kw_news_api
+    private const USER_ID = 18; // kw_news_api
     // sha256 ключа: сам ключ в коде не хранится
-    private const TOKEN_SHA256 = "05556ad9fb7e379b8b02fc136b39fd90e20c58a4de96cacd92ac00fa1451fba6";
+    private const TOKEN_SHA256 = "571a5e2da3a6a3cee9fccb61b01e61f77140ec6458064b9e91156ceaeace4c7b";
     private const SITE = "https://krasnikovwine.ru";
 
     public static function handle(): void
@@ -537,6 +537,7 @@ final class KwNewsRest
                 "d.m.Y H:i",
                 "d.m.Y",
                 "Y-m-d H:i:s",
+                "Y-m-d H:i",
                 "Y-m-d\TH:i:s",
                 "Y-m-d",
             ]
