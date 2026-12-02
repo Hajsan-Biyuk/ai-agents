@@ -339,6 +339,17 @@ function finish() {
 }
 
 /* ---------- Программа ---------- */
+const ICON = {
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+};
+
+// кольцо прогресса тренировки дня
+function ring(p) {
+  const c = r1(2 * Math.PI * 34);
+  return `<svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/>
+    <circle class="fg" cx="40" cy="40" r="34" stroke-dasharray="${c}" stroke-dashoffset="${r1(c * (1 - p))}"/></svg>`;
+}
+
 function planView() {
   const p = S.p;
   const m = metrics(p);
@@ -348,27 +359,50 @@ function planView() {
     const ds = dose(it, p, week);
     return t + (it.slot === 'cardio' ? parseInt(ds.reps, 10) : (ds.sets * (45 + ds.rest)) / 60);
   }, 0);
+  const pr = progress(day);
+  const now = week === curWeek();
+  const monday = S.start + (week - 1) * WEEK;
+  const byWd = Object.fromEntries(plan.map((x, i) => [x.wd, i]));
   return `<main class="wrap">
     <header class="top"><div class="logo">FORMA<i>.</i></div>
-      <nav><button class="ghost" data-act="go" data-v="log">Журнал</button><button class="ghost" data-act="edit">Анкета</button></nav></header>
+      <button class="iconbtn" data-act="edit" aria-label="Анкета и настройки">${ICON.user}</button></header>
 
-    <section class="hero">
+    <section class="greet">
       <p class="eyebrow">${LEVELS[p.level]} · ${p.days} ${p.days < 5 ? 'тренировки' : 'тренировок'} в неделю · ${p.time || 90} мин${
         p.prio ? ` · акцент: ${PRIO[p.prio][0].toLowerCase()}` : ''
       }${p.limits?.length ? ` · без нагрузки: ${p.limits.map((c) => LIMITS[c].toLowerCase()).join(', ')}` : ''}</p>
-      <h1>Программа<br><span>${GOALS[p.goal].toLowerCase()}</span></h1>
-      <div class="stats">
-        <div><b>${m.bmi}</b><span>ИМТ · ${m.label}</span></div>
-        <div><b>${m.kcal}</b><span>ккал в день</span></div>
-        <div><b>${m.protein}<small> г</small></b><span>белок</span></div>
-        <div><b>${m.fat}<small>/</small>${m.carbs}</b><span>жиры / углеводы, г</span></div>
-      </div>
+      <h1>${GOALS[p.goal]}</h1>
     </section>
 
-    <section class="week">
+    <nav class="cal" aria-label="Неделя">${WD.map((w, j) => {
+      const i = byWd[j];
+      const date = new Date(monday + j * 864e5).getDate();
+      const today = now && j === todayWd() ? 'now' : '';
+      if (i === undefined) return `<div class="cd rest ${today}"><small>${w}</small><b>${date}</b><i></i></div>`;
+      const pp = progress(i);
+      return `<button class="cd ${i === day ? 'on' : ''} ${pp >= 1 ? 'ok' : ''} ${today}" data-act="day" data-v="${i}"
+        aria-label="${w}, ${plan[i].title}${pp >= 1 ? ', выполнено' : ''}"><small>${w}</small><b>${date}</b><i style="--p:${pp}"></i></button>`;
+    }).join('')}</nav>
+
+    <section class="today">
+      <div class="today-top">
+        <div>
+          <p class="eyebrow">${d.day}${now && d.wd === todayWd() ? ' · сегодня' : ''} · тренировка ${day + 1} из ${plan.length}</p>
+          <h2>${d.title}</h2>
+          <p class="today-meta">${d.items.length} упражнений · ~${Math.round(mins / 5) * 5} мин</p>
+        </div>
+        <div class="ringbox" role="img" aria-label="Выполнено ${Math.round(pr * 100)}%">${ring(pr)}<b>${Math.round(pr * 100)}<small>%</small></b></div>
+      </div>
+      <button class="cta start" data-act="start">${
+        S.run ? `Продолжить · <span data-clock>${clock()}</span>` : 'Начать тренировку'
+      }</button>
+      <button class="link" data-act="edit-split">Настроить группы мышц по дням</button>
+    </section>
+
+    <section class="weekbar">
       <button class="arrow" data-act="week" data-v="-1" ${week <= 1 ? 'disabled' : ''} aria-label="Предыдущая неделя">‹</button>
       <div>
-        <p class="eyebrow">Неделя ${week}${week === curWeek() ? ' · текущая' : ''} · тренировок ${
+        <p class="eyebrow">Неделя ${week}${now ? ' · текущая' : ''} · тренировок ${
           (S.sessions || []).filter((x) => x.wk === week).length
         } из ${p.days}</p>
         <b>${ph.name}</b><p>${ph.note}</p>
@@ -377,22 +411,16 @@ function planView() {
       <button class="arrow" data-act="week" data-v="1" aria-label="Следующая неделя">›</button>
     </section>
 
-    <nav class="days">${plan
-      .map(
-        (x, i) => `<button class="day ${i === day ? 'on' : ''}" data-act="day" data-v="${i}">
-          <small>${x.day}${x.wd === todayWd() && week === curWeek() ? ' · сегодня' : ''}</small><b>${x.title}</b>
-          <i style="--p:${progress(i)}"></i></button>`,
-      )
-      .join('')}</nav>
-    <button class="link" data-act="edit-split">Настроить группы мышц по дням</button>
+    <div class="stats">
+      <div><b>${m.kcal}</b><span>ккал в день</span></div>
+      <div><b>${m.protein}<small> г</small></b><span>белок</span></div>
+      <div><b>${m.fat}<small>/</small>${m.carbs}</b><span>жиры / углеводы, г</span></div>
+      <div><b>${m.bmi}</b><span>ИМТ · ${m.label}</span></div>
+    </div>
 
     <div class="dayhead">
-      <h2>${d.day} · ${d.title}</h2>
-      <p>${d.items.length} упражнений · ~${Math.round(mins / 5) * 5} мин</p>
+      <h2>Упражнения</h2>
       <p class="warm">Разминка: 5–7 минут кардио, затем разминочные подходы — они указаны в карточке</p>
-      <button class="cta start" data-act="start">${
-        S.run ? `Продолжить тренировку · <span id="clock">${clock()}</span>` : 'Начать тренировку'
-      }</button>
     </div>
 
     <section class="list">${d.items.map(card).join('')}</section>
@@ -435,14 +463,17 @@ function card(it, i) {
   const pl = bar && w > bar ? plates(w, bar) : null;
   return `<article class="ex ${done ? 'done' : ''}">
     <div class="media"><img src="img/${it.id}/0.webp" alt="${it.ru}" loading="lazy"><img src="img/${it.id}/1.webp" alt="" loading="lazy">
-      <span class="n">${String(i + 1).padStart(2, '0')}</span></div>
+      <span class="n">${String(i + 1).padStart(2, '0')}</span>
+      <div class="ov">
+        <div class="chips"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}</div>
+        <h3><button class="exname" data-act="ex" data-v="${it.id}">${it.ru}</button></h3>
+        <p class="dose"><b>${cardio ? ds.reps : `${ds.sets} × ${ds.reps}`}</b>${ds.rest ? ` · отдых ${fmt(ds.rest)}` : ''}</p>
+      </div></div>
     <div class="body">
-      <div class="meta"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}
+      <div class="meta">
         ${it.alts.length > 1 ? `<button class="swap" data-act="swap" data-k="${it.key}">⇄ Заменить</button>` : ''}
-        <button class="swap tune" data-act="tune" data-k="${it.key}" aria-label="Настроить: ${it.ru}">⚙</button></div>
-      <h3><button class="exname" data-act="ex" data-v="${it.id}">${it.ru}</button></h3>
+        <button class="swap tunebtn" data-act="tune" data-k="${it.key}" aria-label="Настроить: ${it.ru}">⚙ Настроить</button></div>
       ${it.edit ? '<p class="extra"><b>Свои подходы и повторы</b></p>' : ''}
-      <p class="dose"><b>${cardio ? ds.reps : `${ds.sets} × ${ds.reps}`}</b>${ds.rest ? ` · отдых ${fmt(ds.rest)}` : ''}</p>
       <p class="tip">${sg.text}</p>
       ${wu.length ? `<p class="extra"><b>Разминка</b> ${wu.map(([x, r]) => `${x}×${r}`).join(' · ')}</p>` : ''}
       ${
@@ -468,7 +499,7 @@ function runView() {
   const lastOne = cur === d.items.length - 1;
   return `<main class="wrap run">
     <header class="top"><button class="ghost" data-act="go" data-v="plan">↓ Свернуть</button>
-      <div class="clock" id="clock" role="timer" aria-label="Время тренировки">${clock()}</div>
+      <div class="clock" data-clock role="timer" aria-label="Время тренировки">${clock()}</div>
       <button class="ghost" data-act="end">Завершить</button></header>
     <nav class="dots">${d.items
       .map(
@@ -692,7 +723,7 @@ function logView() {
   const sessions = (S.sessions || []).slice().reverse();
   return `<main class="wrap">
     <header class="top"><div class="logo">FORMA<i>.</i></div>
-      <nav><button class="ghost" data-act="go" data-v="plan">← Программа</button></nav></header>
+      <button class="iconbtn" data-act="edit" aria-label="Анкета и настройки">${ICON.user}</button></header>
     <p class="eyebrow">Прогресс</p>
     <h1 class="q">Журнал</h1>
 
@@ -781,8 +812,16 @@ function timer(sec) {
 
 /* ---------- События ---------- */
 const VIEWS = { form: formView, log: logView, plan: planView, run: runView, done: doneView };
+const tabbar = document.getElementById('tabbar');
 function render() {
   app.innerHTML = VIEWS[view]();
+  if (tabbar) {
+    tabbar.hidden = !(view === 'plan' || view === 'log');
+    tabbar.dataset.view = view;
+    const l = tabbar.querySelector('[data-tablabel]');
+    l.toggleAttribute('data-clock', !!S.run);
+    l.textContent = S.run ? clock() : 'Старт';
+  }
   if (view === 'log') fillPhotos();
 }
 
@@ -1187,8 +1226,7 @@ document.addEventListener('pointerout', (e) => {
 });
 
 setInterval(() => {
-  const c = document.getElementById('clock');
-  if (c && S.run) c.textContent = clock();
+  if (S.run) for (const c of document.querySelectorAll('[data-clock]')) c.textContent = clock();
 }, 1000);
 
 const notice = document.getElementById('notice'); // нет в старом index.html из кэша — не падаем
