@@ -911,6 +911,7 @@ input::-webkit-inner-spin-button {
 
 /* ---------- Окно замены ---------- */
 .sheet {
+  overflow-y: auto;
   width: min(560px, 100%);
   max-height: 85vh;
   margin: auto auto 0;
@@ -1555,10 +1556,6 @@ input::-webkit-inner-spin-button {
   color: var(--ac);
 }
 
-.sheet {
-  overflow-y: auto;
-}
-
 .tune {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -1668,4 +1665,70 @@ input::-webkit-inner-spin-button {
 .tbl-in td:first-child {
   width: 64px;
   color: var(--mu);
+}
+
+/* ---------- Фото «до и после» ---------- */
+.addphoto {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.ba {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.ba figure,
+.pgrid figure {
+  position: relative;
+  margin: 0;
+}
+
+.ba img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.ba figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(9 9 12 / 80%);
+  font-size: 12px;
+}
+
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pgrid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.pgrid figcaption {
+  color: var(--mu);
+  font-size: 12px;
+}
+
+.pdel {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(9 9 12 / 80%);
+  font-size: 12px;
 }

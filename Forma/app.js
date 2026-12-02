@@ -710,6 +710,13 @@ function logView() {
     </section>
 
     <section class="panel">
+      <h2>Фото «до и после»</h2>
+      <p class="hint">Фото хранятся только на этом устройстве и не попадают в резервную копию.</p>
+      <label class="ghost addphoto">+ Добавить фото<input type="file" accept="image/*" data-photo multiple hidden></label>
+      <div id="photos"></div>
+    </section>
+
+    <section class="panel">
       <h2>Подходы на мышцу · неделя ${week}</h2>
       <p class="hint">Сделано / по плану. Для роста мышц ориентир — 10–20 рабочих подходов в неделю.</p>
       <div class="meters">${volumeView()}</div>
@@ -768,6 +775,68 @@ function timer(sec) {
 const VIEWS = { form: formView, log: logView, plan: planView, run: runView, done: doneView };
 function render() {
   app.innerHTML = VIEWS[view]();
+  if (view === 'log') fillPhotos();
+}
+
+/* ---------- Фото «до и после»: IndexedDB, в localStorage не поместятся ---------- */
+const openDb = () =>
+  new Promise((res, rej) => {
+    const r = indexedDB.open('forma', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+async function photos(mode, fn) {
+  const db = await openDb();
+  const t = db.transaction('photos', mode);
+  const req = fn(t.objectStore('photos'));
+  return new Promise((res, rej) => {
+    t.oncomplete = () => (db.close(), res(req.result)); // закрываем, иначе «удалить все данные» зависнет на deleteDatabase
+    t.onerror = () => (db.close(), rej(t.error));
+  });
+}
+
+// уменьшаем до 1080 px по большей стороне — фото с телефона весят 3–8 МБ
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const k = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k);
+  c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.82));
+}
+
+let photoUrls = [];
+async function fillPhotos() {
+  const box = document.getElementById('photos');
+  let list;
+  try {
+    list = await photos('readonly', (s) => s.getAll());
+  } catch {
+    if (box) box.innerHTML = '<p class="hint">Браузер не дал доступ к хранилищу фото.</p>';
+    return;
+  }
+  if (!box) return;
+  photoUrls.forEach((u) => URL.revokeObjectURL(u));
+  photoUrls = [];
+  const url = (p) => (photoUrls.push(URL.createObjectURL(p.blob)), photoUrls.at(-1));
+  list.sort((a, b) => (a.date === b.date ? a.id - b.id : a.date < b.date ? -1 : 1));
+  const fig = (p, cap) => `<figure><img src="${url(p)}" alt="${cap}"><figcaption>${cap}</figcaption></figure>`;
+  box.innerHTML =
+    (list.length > 1
+      ? `<div class="ba">${fig(list[0], `До · ${ddmm(list[0].date)}`)}${fig(list.at(-1), `После · ${ddmm(list.at(-1).date)}`)}</div>`
+      : '') +
+    `<div class="pgrid">${list
+      .slice()
+      .reverse()
+      .map(
+        (
+          p,
+        ) => `<figure><img src="${url(p)}" alt="Фото ${ddmm(p.date)}" loading="lazy"><figcaption>${ddmm(p.date)}</figcaption>
+          <button class="pdel" data-act="photo-del" data-v="${p.id}" aria-label="Удалить фото ${ddmm(p.date)}">✕</button></figure>`,
+      )
+      .join('')}</div>`;
 }
 function go(v) {
   view = v;
@@ -845,6 +914,10 @@ document.addEventListener('click', (e) => {
     return saveMods();
   }
   if (act === 'ex') return exSheet(v);
+  if (act === 'photo-del') {
+    if (confirm('Удалить фото?')) photos('readwrite', (s) => s.delete(+v)).then(fillPhotos);
+    return;
+  }
   if (act === 'bar') return ((S.p.bar = (S.p.bar || 20) === 20 ? 15 : 20), save(), render());
   if (act === 'start') {
     if (S.run) ({ wk: week, d: day } = S.run);
@@ -896,12 +969,25 @@ document.addEventListener('click', (e) => {
   if (act === 'skip') return (clearInterval(tId), (timerEl.hidden = true));
   if (act === 'reset' && confirm('Удалить анкету, программу и журнал весов?')) {
     localStorage.removeItem(KEY);
+    indexedDB.deleteDatabase('forma');
     location.reload();
   }
 });
 
 app.addEventListener('change', async (e) => {
   const t = e.target;
+  if (t.matches('[data-photo]')) {
+    try {
+      for (const f of t.files) {
+        const blob = await shrink(f);
+        await photos('readwrite', (s) => s.add({ date: today(), blob }));
+      }
+    } catch {
+      alert('Не удалось сохранить фото. Попробуйте другой файл.');
+    }
+    t.value = '';
+    return fillPhotos();
+  }
   if (t.matches('[data-import]')) {
     let b;
     try {
