@@ -13,6 +13,7 @@
     <meta property="og:title" content="FORMA — персональная программа тренировок в зале" />
     <meta property="og:description" content="Упражнения по дням, подходы, прогрессия и журнал весов — под вашу цель." />
     <meta property="og:image" content="icon-512.png" />
+    <link rel="icon" href="favicon.png" type="image/png" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="icon" href="icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="icon-192.png" />
@@ -25,6 +26,13 @@
     <div id="app"></div>
     <div id="timer" class="timer" role="status" hidden>
       <span>Отдых</span><b>0:00</b><button data-act="skip">Пропустить</button>
+    </div>
+    <div id="notice" class="notice" role="region" aria-label="Хранение данных" hidden>
+      <p>
+        Приложение хранит ваши данные только на этом устройстве.
+        <a href="privacy-policy/">Политика конфиденциальности</a>
+      </p>
+      <button class="ghost" data-act="notice">Понятно</button>
     </div>
     <dialog id="sheet" class="sheet" aria-label="Замена упражнения"></dialog>
     <noscript>Для работы приложения включите JavaScript.</noscript>

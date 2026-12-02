@@ -24,6 +24,11 @@ import {
 } from './plan.js';
 
 const KEY = 'forma.v1';
+// shortcut: реквизиты — заглушка, заменить вместе с privacy-policy/ и soglasie-…/ когда заказчик пришлёт
+const OPERATOR = '[Наименование оператора], ИНН [ИНН]';
+const footer = () => `<footer class="foot"><p>© ${new Date().getFullYear()} ${OPERATOR}</p>
+  <p><a href="privacy-policy/">Политика конфиденциальности</a> · <a href="soglasie-na-obrabotku-personalnyh-dannyh/">Согласие на обработку персональных данных</a></p>
+  <p>Сделано в <a href="https://sheer.ru/" target="_blank" rel="noopener">Sheer</a></p></footer>`;
 const WEEK = 7 * 864e5;
 const NAME = Object.fromEntries(Object.values(SLOTS).flatMap((s) => s.list.map(([id, ru]) => [id, ru])));
 const STEPS = [
@@ -281,6 +286,7 @@ function formView() {
     ${s.sub ? `<p class="sub">${s.sub}</p>` : ''}
     ${body}
     ${step ? '<button class="back" data-act="back">← Назад</button>' : ''}
+    ${footer()}
   </main>`;
 }
 
@@ -397,6 +403,7 @@ function planView() {
 
     <p class="note">Программа носит информационный характер и не заменяет консультацию врача и тренера.
       При болях, травмах и хронических заболеваниях — сначала к врачу.</p>
+    ${footer()}
   </main>`;
 }
 
@@ -747,6 +754,7 @@ function logView() {
         <label class="ghost">Восстановить из файла<input type="file" accept=".json,application/json" data-import hidden></label></div>
     </section>
     <button class="danger" data-act="reset">Удалить все данные</button>
+    ${footer()}
   </main>`;
 }
 
@@ -902,6 +910,7 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (act === 'close') return sheet.close();
+  if (act === 'notice') return (localStorage.setItem('forma.notice', '1'), (b.closest('.notice').hidden = true));
   if (act === 'tune') return tuneSheet(item(k));
   if (act === 'tune-reset') return (delete S.mods.edits[k], saveMods());
   if (act === 'hide') return ((S.mods.hide ||= []).push(k), saveMods());
@@ -1182,6 +1191,8 @@ setInterval(() => {
   if (c && S.run) c.textContent = clock();
 }, 1000);
 
+const notice = document.getElementById('notice'); // нет в старом index.html из кэша — не падаем
+if (notice && !localStorage.getItem('forma.notice')) notice.hidden = false;
 if (S.p) open();
 if (view === 'run' && !S.run) view = 'plan';
 render();

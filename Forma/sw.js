@@ -25,7 +25,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     /\/(img|fonts)\//.test(req.url)
       ? caches.match(req).then((hit) => hit || fetch(req).then((res) => put(req, res)))
-      : fetch(req)
+      : fetch(req, { cache: 'no-cache' }) // перепроверить на сервере: index.html и app.js не должны разойтись по версиям
           .then((res) => put(req, res))
           .catch(() => caches.match(req)),
   );
