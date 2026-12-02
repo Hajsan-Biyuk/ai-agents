@@ -1,5 +1,6 @@
 // node Forma/plan.test.mjs
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { SLOTS } from "./exercises.js";
 import { TECH } from "./technique.js";
 import { FIG, scene } from "./figures.js";
@@ -31,11 +32,12 @@ const P = {
   days: 3,
 };
 
-// У каждого слота есть безопасный вариант для новичка; у каждого упражнения иллюстрация и техника.
+// У каждого слота есть безопасный вариант для новичка; у каждого упражнения фото, схема и техника.
 for (const [slot, s] of Object.entries(SLOTS)) {
   assert.ok(options(slot, { ...P, level: 0, age: 60 }).length >= 2, slot);
   for (const [id] of s.list) {
     assert.ok(FIG[id], `иллюстрация: ${id}`);
+    for (const f of [0, 1]) assert.ok(existsSync(new URL(`img/${id}/${f}.webp`, import.meta.url)), `фото: ${id}`);
     for (const k of [0, 0.5, 1])
       assert.ok(!/NaN|undefined/.test(scene(id, k)), `поза ${id} ${k}`);
     assert.equal(TECH[id]?.length, 3, `техника: ${id}`);

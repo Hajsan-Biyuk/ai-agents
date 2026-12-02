@@ -1,5 +1,5 @@
-// Офлайн: код и страница — сначала сеть (обновления приходят сразу), шрифты — из кэша.
-const C = 'forma-v3'; // v3: иллюстрации SVG вместо фото
+// Офлайн: код и страница — сначала сеть (обновления приходят сразу), фото и шрифты — из кэша.
+const C = 'forma-v4'; // v4: фото вернулись, схема — на выбор
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) =>
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    /\/fonts\//.test(req.url)
+    /\/(img|fonts)\//.test(req.url)
       ? caches.match(req).then((hit) => hit || fetch(req).then((res) => put(req, res)))
       : fetch(req, { cache: 'no-cache' }) // перепроверить на сервере: index.html и app.js не должны разойтись по версиям
           .then((res) => put(req, res))

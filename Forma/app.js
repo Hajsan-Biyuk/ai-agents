@@ -1,6 +1,13 @@
 import { SLOTS } from './exercises.js';
 import { TECH } from './technique.js';
 import { animateFigs, figSvg } from './figures.js';
+
+// Вид упражнений: фото (по умолчанию) или схема-иллюстрация; выбор хранится на устройстве.
+let media = localStorage.getItem('forma.media') === 'fig' ? 'fig' : 'photo';
+const pic = (id, area = 'card', alt = '') =>
+  media === 'fig'
+    ? figSvg(id, area)
+    : `<img src="img/${id}/0.webp" alt="${alt}" loading="lazy">${area === 'thumb' ? '' : `<img src="img/${id}/1.webp" alt="" loading="lazy">`}`;
 import {
   GOALS,
   GROUPS,
@@ -420,7 +427,15 @@ function planView() {
     </div>
 
     <div class="dayhead">
-      <h2>Упражнения</h2>
+      <div class="dayhead-top">
+        <h2>Упражнения</h2>
+        <div class="seg" role="group" aria-label="Вид упражнений">${[
+          ['photo', 'Фото'],
+          ['fig', 'Схема'],
+        ]
+          .map(([v, t]) => `<button data-act="media" data-v="${v}" aria-pressed="${media === v}">${t}</button>`)
+          .join('')}</div>
+      </div>
       <p class="warm">Разминка: 5–7 минут кардио, затем разминочные подходы — они указаны в карточке</p>
     </div>
 
@@ -463,7 +478,7 @@ function card(it, i) {
   const wu = it.base && w ? warmup(w, bar) : [];
   const pl = bar && w > bar ? plates(w, bar) : null;
   return `<article class="ex ${done ? 'done' : ''}">
-    <div class="media">${figSvg(it.id)}
+    <div class="media">${pic(it.id, 'card', it.ru)}
       <span class="n">${String(i + 1).padStart(2, '0')}</span>
       <div class="ov">
         <div class="chips"><span class="chip">${it.muscle}</span>${it.prio ? '<span class="chip acc">Акцент</span>' : ''}</div>
@@ -704,7 +719,7 @@ function logView() {
       if (!done.length) return '';
       const vals = done.map((e) => best1rm([e]));
       const diff = r1(vals.at(-1) - vals[0]);
-      return `<article class="logrow">${figSvg(id, 'thumb')}
+      return `<article class="logrow">${pic(id, 'thumb', NAME[id])}
         <div><h3><button class="exname" data-act="ex" data-v="${id}">${NAME[id]}</button></h3>
           <div class="strength"><p><b>${Math.round(vals.at(-1))} кг</b> 1ПМ ${diff > 0 ? `<em>+${diff}</em>` : ''}<br>
             <small>${done.length} трен. · лучший вес ${bestOf(done.at(-1))} кг</small></p>${done.length > 1 ? spark(vals) : ''}</div>
@@ -955,6 +970,7 @@ document.addEventListener('click', (e) => {
     list.push(v);
     return saveMods();
   }
+  if (act === 'media') return (localStorage.setItem('forma.media', (media = v === 'fig' ? 'fig' : 'photo')), render());
   if (act === 'ex') return exSheet(v);
   if (act === 'photo-del') {
     if (confirm('Удалить фото?')) photos('readwrite', (s) => s.delete(+v)).then(fillPhotos);
@@ -1080,7 +1096,7 @@ function openSheet(it) {
           id,
           ru,
         ]) => `<button class="alt ${id === it.id ? 'on' : ''}" data-act="pick-ex" data-k="${it.key}" data-v="${id}">
-          ${figSvg(id, 'thumb')}<span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
+          ${pic(id, 'thumb')}<span>${ru}</span>${id === it.id ? '<em>сейчас</em>' : ''}</button>`,
       )
       .join('')}</div></div>`;
   sheet.showModal();
@@ -1143,7 +1159,7 @@ function addSheet() {
         `<h3 class="grp-h">${m}</h3><div class="alts">${l
           .map(
             ([id, ru]) =>
-              `<button class="alt" data-act="add-pick" data-v="${id}">${figSvg(id, 'thumb')}<span>${ru}</span></button>`,
+              `<button class="alt" data-act="add-pick" data-v="${id}">${pic(id, 'thumb')}<span>${ru}</span></button>`,
           )
           .join('')}</div>`,
     )
@@ -1157,7 +1173,7 @@ function exSheet(id) {
   const label = (e) => (e.date ? ddmm(e.date) : `Н${e.wk}`);
   const tech = TECH[id];
   sheet.innerHTML = `<div class="sheet-in">${sheetHead(NAME[id])}
-    <div class="media sheet-media">${figSvg(id, 'full')}</div>
+    <div class="media sheet-media">${pic(id, 'full', NAME[id])}</div>
     ${tech ? `<ol class="tech-list">${tech.map((t) => `<li>${t}</li>`).join('')}</ol>` : ''}
     ${
       list.length
