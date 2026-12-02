@@ -580,29 +580,20 @@ async function makeStory(r) {
   c.width = 1080;
   c.height = 1920;
   const g = c.getContext('2d');
-  const glow = (x, y, rad, col) => {
-    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
-    gr.addColorStop(0, col);
-    gr.addColorStop(1, 'transparent');
-    g.fillStyle = gr;
-    g.fillRect(0, 0, 1080, 1920);
-  };
-  g.fillStyle = '#09090c';
+  g.fillStyle = '#0d0c0b';
   g.fillRect(0, 0, 1080, 1920);
-  glow(1080, 0, 1000, 'rgba(212,255,58,.22)');
-  glow(0, 500, 1000, 'rgba(124,92,255,.3)');
   const text = (t, x, y, font, color) => {
     g.font = font;
     g.fillStyle = color;
     g.fillText(t, x, y);
     return g.measureText(t).width;
   };
-  const w = text('FORMA', 90, 180, '800 56px Unbounded', '#f4f4f6');
-  text('.', 90 + w, 180, '800 56px Unbounded', '#2ee6c5');
+  const w = text('FORMA', 90, 180, '800 56px Unbounded', '#f1ece3');
+  text('.', 90 + w, 180, '800 56px Unbounded', '#f1ece3');
   const date = new Date(r.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-  text(`${date} · неделя ${r.wk}`.toUpperCase(), 90, 470, '600 34px system-ui, sans-serif', '#8d8d9a');
-  text(plan[r.d].title, 90, 600, '800 110px Unbounded', '#f4f4f6');
-  text('готово', 90, 730, '800 110px Unbounded', '#2ee6c5');
+  text(`${date} · неделя ${r.wk}`.toUpperCase(), 90, 470, '600 34px system-ui, sans-serif', '#8e887e');
+  text(plan[r.d].title, 90, 600, '800 110px Unbounded', '#f1ece3');
+  text('готово', 90, 730, '800 110px Unbounded', '#f1ece3');
   const tiles = [
     [mins(r.dur), 'время'],
     [tons(r.ton), 'тоннаж'],
@@ -616,15 +607,15 @@ async function makeStory(r) {
     g.beginPath();
     g.roundRect(x, y, 440, 230, 40);
     g.fill();
-    text(v, x + 44, y + 120, '700 76px Unbounded', '#f4f4f6');
-    text(l, x + 44, y + 180, '500 34px system-ui, sans-serif', '#8d8d9a');
+    text(v, x + 44, y + 120, '700 76px Unbounded', '#f1ece3');
+    text(l, x + 44, y + 180, '500 34px system-ui, sans-serif', '#8e887e');
   });
   let y = 1440;
   if (r.prs.length) {
-    text('НОВЫЕ РЕКОРДЫ', 90, y, '600 30px system-ui, sans-serif', '#2ee6c5');
-    for (const id of r.prs.slice(0, 3)) text(prText(id, r), 90, (y += 64), '500 40px system-ui, sans-serif', '#f4f4f6');
+    text('НОВЫЕ РЕКОРДЫ', 90, y, '600 30px system-ui, sans-serif', '#f1ece3');
+    for (const id of r.prs.slice(0, 3)) text(prText(id, r), 90, (y += 64), '500 40px system-ui, sans-serif', '#f1ece3');
   }
-  text('Персональная программа тренировок', 90, 1820, '500 32px system-ui, sans-serif', '#8d8d9a');
+  text('Персональная программа тренировок', 90, 1820, '500 32px system-ui, sans-serif', '#8e887e');
   return new Promise((res) => c.toBlob(res, 'image/png'));
 }
 

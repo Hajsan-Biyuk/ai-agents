@@ -204,9 +204,9 @@ function joints(p) {
   return { hip, d, n, at, neck, head, sh, elbow, wrist, knee, ankle, toe };
 }
 
-const ACCENT = "#2ee6c5";
+const ACCENT = "#f6f1e8";
 const LINE =
-  'fill="none" stroke="#3d3a55" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"';
+  'fill="none" stroke="#2f2b26" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"';
 
 function foot(A, T) {
   const u = unit(sub(T, A));
@@ -232,8 +232,8 @@ function head(J) {
     add(J.head, add(mul(fw, x * r), mul(up, y * r)));
   return (
     `<path d="${smooth(HEAD.map((p) => P(p)))}" fill="url(#fgB)"/>` +
-    `<path d="${smooth(HAIR.map((p) => P(p)))}" fill="#34324a"/>` +
-    `<ellipse cx="${P([-0.15, 0.02])[0].toFixed(1)}" cy="${P([-0.15, 0.02])[1].toFixed(1)}" rx="2.6" ry="3.6" fill="#9a97b3"/>` +
+    `<path d="${smooth(HAIR.map((p) => P(p)))}" fill="#2a2723"/>` +
+    `<ellipse cx="${P([-0.15, 0.02])[0].toFixed(1)}" cy="${P([-0.15, 0.02])[1].toFixed(1)}" rx="2.6" ry="3.6" fill="#8a8378"/>` +
     `<path d="${smooth([P([0.62, 0.34]), P([0.78, 0.36])], false)}" ${LINE} stroke-width="1.4"/>`
   );
 }
@@ -346,17 +346,17 @@ const plate = (c, r) =>
   circle(
     c,
     r - 2.6,
-    'fill="none" stroke="#7c5cff" stroke-opacity=".7" stroke-width="1.6"',
+    'fill="none" stroke="#f1ece3" stroke-opacity=".25" stroke-width="1.6"',
   ) +
   circle(
     c,
     r * 0.62,
     'fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="3"',
   ) +
-  circle(c, r * 0.24, 'fill="#1b1b24" stroke="#9a97b3" stroke-width="1.5"') +
-  circle(c, 2.6, 'fill="#e4e2f0"');
+  circle(c, r * 0.24, 'fill="#1c1b18" stroke="#8a8378" stroke-width="1.5"') +
+  circle(c, 2.6, 'fill="#e8e2d8"');
 const bench = (x1, x2, y) =>
-  `<g fill="#26252f"><rect x="${x1 + 14}" y="${y + 9}" width="7" height="${FLOOR - y - 9}"/><rect x="${x2 - 22}" y="${y + 9}" width="7" height="${FLOOR - y - 9}"/>` +
+  `<g fill="#24221f"><rect x="${x1 + 14}" y="${y + 9}" width="7" height="${FLOOR - y - 9}"/><rect x="${x2 - 22}" y="${y + 9}" width="7" height="${FLOOR - y - 9}"/>` +
   `<rect x="${x1 + 6}" y="${FLOOR - 3}" width="23" height="3" rx="1.5"/><rect x="${x2 - 30}" y="${FLOOR - 3}" width="23" height="3" rx="1.5"/></g>` +
   `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="11" rx="5.5" fill="url(#fgPad)"/>` +
   `<rect x="${x1 + 5}" y="${y + 1}" width="${x2 - x1 - 10}" height="1.6" rx=".8" fill="#fff" fill-opacity=".1"/>`;
@@ -425,19 +425,19 @@ const mix = (a, b, k) =>
 
 // Свет сверху-слева: тень по нижнему правому краю каждой части (fgS) даёт объём.
 const DEFS = `<defs>
-  <radialGradient id="fgBg" cx="58%" cy="42%" r="70%"><stop offset="0" stop-color="#2a2350"/><stop offset=".55" stop-color="#14131c"/><stop offset="1" stop-color="#0d0d12"/></radialGradient>
-  <linearGradient id="fgB" x1="0" y1="30" x2="60" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7f6fc"/><stop offset=".6" stop-color="#d6d4e4"/><stop offset="1" stop-color="#a9a6bf"/></linearGradient>
-  <linearGradient id="fgF" x1="0" y1="30" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#77748f"/><stop offset="1" stop-color="#4b4962"/></linearGradient>
-  <radialGradient id="fgP" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3948"/><stop offset="1" stop-color="#16161d"/></radialGradient>
-  <linearGradient id="fgPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4858"/><stop offset="1" stop-color="#25242d"/></linearGradient>
+  <radialGradient id="fgBg" cx="58%" cy="42%" r="70%"><stop offset="0" stop-color="#26231f"/><stop offset=".55" stop-color="#151412"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient>
+  <linearGradient id="fgB" x1="0" y1="30" x2="60" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9c2b6"/><stop offset=".6" stop-color="#9f988c"/><stop offset="1" stop-color="#6f695f"/></linearGradient>
+  <linearGradient id="fgF" x1="0" y1="30" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#55504a"/><stop offset="1" stop-color="#38352f"/></linearGradient>
+  <radialGradient id="fgP" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#171614"/></radialGradient>
+  <linearGradient id="fgPad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4640"/><stop offset="1" stop-color="#252320"/></linearGradient>
   <pattern id="fgD" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".06"/></pattern>
   <filter id="fgS" x="-20%" y="-20%" width="140%" height="140%">
     <feOffset in="SourceAlpha" dx="-2.5" dy="-3.5"/><feGaussianBlur stdDeviation="2.6" result="b"/>
     <feComposite in="SourceAlpha" in2="b" operator="out" result="edge"/>
-    <feFlood flood-color="#4a4766" flood-opacity=".55"/><feComposite in2="edge" operator="in" result="shade"/>
+    <feFlood flood-color="#2b2823" flood-opacity=".55"/><feComposite in2="edge" operator="in" result="shade"/>
     <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
   </filter>
-  <filter id="fgG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#2ee6c5" flood-opacity=".7"/></filter>
+  <filter id="fgG" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#fff8ea" flood-opacity=".7"/></filter>
 </defs>`;
 
 // k: 0 — поза a, 1 — поза b.
@@ -448,7 +448,7 @@ export function figure(id, k = 0) {
   const bg = `x="${vx}" y="${vy}" width="${vw}" height="${(vw * 11) / 16}"`;
   return `${DEFS}<rect ${bg} fill="url(#fgBg)"/><rect ${bg} fill="url(#fgD)"/>
   <ellipse cx="215" cy="${FLOOR + 2}" rx="110" ry="7" fill="#000" opacity=".45"/>
-  <line x1="-100" y1="${FLOOR}" x2="500" y2="${FLOOR}" stroke="#2c2b36" stroke-width="1.5"/>
+  <line x1="-100" y1="${FLOOR}" x2="500" y2="${FLOOR}" stroke="#2b2925" stroke-width="1.5"/>
   ${x.back ? x.back(J) : ""}${person(J, x.hi)}${x.front ? x.front(J) : ""}`;
 }
 
