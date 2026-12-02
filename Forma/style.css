@@ -406,6 +406,7 @@ input::-webkit-inner-spin-button {
   position: relative;
   flex: 0 0 auto;
   min-width: 140px;
+  max-width: 200px;
   padding: 14px 16px 18px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -1366,7 +1367,6 @@ input::-webkit-inner-spin-button {
   stroke-width: 2;
 }
 
-
 .panel .logrow .hist span {
   background: var(--s1);
 }
@@ -1407,4 +1407,92 @@ input::-webkit-inner-spin-button {
 .strength .spark {
   flex-basis: 80px;
   width: 80px;
+}
+
+/* ---------- Свой сплит ---------- */
+.split {
+  display: grid;
+  gap: 12px;
+}
+
+.srow {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--s1);
+}
+
+.wds {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 10px 0 12px;
+}
+
+.wd {
+  height: 40px;
+  border-radius: 12px;
+  background: var(--s2);
+  color: var(--mu);
+  font: 600 13px var(--head);
+}
+
+.wd.on {
+  background: var(--tx);
+  color: #0b0b0b;
+}
+
+.gchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gchip {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.gchip.on {
+  border-color: var(--ac);
+  background: var(--ac);
+  color: #0b0b0b;
+  font-weight: 600;
+}
+
+.warn {
+  margin-top: 10px;
+  color: #ff8a65;
+  font-size: 13px;
+}
+
+.cta:disabled {
+  box-shadow: none;
+}
+
+.split ~ .cta {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.split ~ .hint {
+  margin-top: 14px;
+}
+
+.link {
+  margin-top: 6px;
+  padding: 6px 0;
+  color: var(--mu);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--ac);
 }

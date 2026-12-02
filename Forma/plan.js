@@ -7,12 +7,71 @@ export const LIMITS = { k: 'Колени', b: 'Поясница', s: 'Плечи
 export const TIMES = { 45: 4, 60: 6, 90: 7 }; // минут → максимум упражнений (без кардио)
 const FULL = ['FA', 'FB', 'FC'];
 // Акцент: [название, слот, в какие дни добавлять +1 упражнение]
+// Акцент: [название, слот, шаблоны дней, группы своего сплита] — где добавлять +1 упражнение
 export const PRIO = {
-  glutes: ['Ягодицы', 'glute', [...FULL, 'LO', 'LG']],
-  chest: ['Грудь', 'chestiso', [...FULL, 'UP', 'PU']],
-  back: ['Спина', 'hpull', [...FULL, 'UP', 'PL']],
-  delts: ['Плечи', 'lateral', [...FULL, 'UP', 'PU']],
+  glutes: ['Ягодицы', 'glute', [...FULL, 'LO', 'LG'], ['legs', 'glutes']],
+  chest: ['Грудь', 'chestiso', [...FULL, 'UP', 'PU'], ['chest']],
+  back: ['Спина', 'hpull', [...FULL, 'UP', 'PL'], ['back']],
+  delts: ['Плечи', 'lateral', [...FULL, 'UP', 'PU'], ['delts']],
 };
+
+// Свой сплит: группа → [название, вес (крупным мышцам больше упражнений), слоты по порядку]
+export const GROUPS = {
+  chest: ['Грудь', 2, ['hpush', 'incline', 'chestiso', 'hpush#1', 'chestiso#1']],
+  back: ['Спина', 2, ['vpull', 'hpull', 'hpull#1', 'vpull#1', 'reardelt']],
+  legs: ['Ноги', 2, ['squat', 'hinge', 'lunge', 'legext', 'hamcurl', 'calf']],
+  glutes: ['Ягодицы', 2, ['glute', 'hinge', 'glute#1', 'lunge', 'glute#2']],
+  delts: ['Плечи', 1, ['vpush', 'lateral', 'reardelt', 'lateral#1']],
+  biceps: ['Бицепс', 1, ['biceps', 'biceps#1', 'biceps#2']],
+  triceps: ['Трицепс', 1, ['triceps', 'triceps#1', 'triceps#2']],
+  core: ['Пресс', 1, ['core', 'core#1']],
+};
+// Заготовки своего сплита по числу дней
+export const PRESETS = {
+  2: [
+    ['chest', 'back', 'biceps'],
+    ['legs', 'delts', 'triceps'],
+  ],
+  3: [
+    ['chest', 'triceps'],
+    ['back', 'biceps'],
+    ['legs', 'delts'],
+  ],
+  4: [
+    ['chest', 'triceps'],
+    ['back', 'biceps'],
+    ['legs', 'core'],
+    ['delts', 'glutes'],
+  ],
+  5: [['chest'], ['back'], ['legs'], ['delts', 'core'], ['biceps', 'triceps']],
+  6: [
+    ['chest', 'delts', 'triceps'],
+    ['back', 'biceps'],
+    ['legs', 'core'],
+    ['chest', 'delts', 'triceps'],
+    ['back', 'biceps'],
+    ['legs', 'glutes'],
+  ],
+};
+export const preset = (days) => PRESETS[days].map((g, i) => ({ wd: SPLITS[days][1][i], g: [...g] }));
+
+// Делим лимит упражнений между группами пропорционально весу; крупные группы — первыми.
+function customSlots(groups, keep, p) {
+  const used = new Set();
+  const gs = groups
+    .map((k) => ({ w: GROUPS[k][1], list: GROUPS[k][2].filter((s) => options(s.split('#')[0], p).length), out: [] }))
+    .sort((a, b) => b.w - a.w);
+  for (let left = keep; left > 0; left--) {
+    const g = gs
+      .filter((x) => x.list.some((s) => !used.has(s)))
+      .sort((a, b) => a.out.length / a.w - b.out.length / b.w)[0];
+    if (!g) break;
+    const s = g.list.find((x) => !used.has(x));
+    used.add(s);
+    g.out.push(s);
+  }
+  return gs.flatMap((g) => g.out);
+}
 
 // Шаблоны дней: слоты по порядку (база → изоляция). «#1» — второй вариант слота, чтобы дни не повторялись.
 const T = {
@@ -72,19 +131,46 @@ export function options(slot, p) {
   return SLOTS[slot].list.filter(([, , lvl, f]) => lvl <= p.level && ![...f].some((c) => ban.includes(c)));
 }
 
-export function buildPlan(p, swaps = {}) {
+// в том же порядке, что и упражнения: крупные группы первыми
+const groupTitle = (g) =>
+  g
+    .slice()
+    .sort((a, b) => GROUPS[b][1] - GROUPS[a][1])
+    .map((k, i) => (i ? GROUPS[k][0].toLowerCase() : GROUPS[k][0]))
+    .join(' + ');
+
+// Дни программы: свой сплит (p.split) или автоматический шаблон по числу дней.
+function daysOf(p, keep, pr) {
+  if (p.split)
+    return p.split.map(({ wd, g }) => ({
+      wd,
+      shift: 0,
+      title: groupTitle(g),
+      slots: customSlots(g, keep, p),
+      prio: !!pr?.[3].some((k) => g.includes(k)),
+    }));
   const [codes, wd] = SPLITS[p.days];
   const list = codes.split(' ');
-  const keep = Math.min([5, 6, 7][p.level], TIMES[p.time] ?? 7);
-  const pr = PRIO[p.prio];
   return list.map((code, d) => {
     const [t, shift = 0] = code.split('+');
     const twice = list.filter((c) => c.startsWith(t)).length > 1;
-    const slots = T[t]
-      .map((s, pos) => [s, `${d}-${pos}`])
-      .filter(([s]) => options(s.split('#')[0], p).length) // всё в слоте под запретом (ограничения) — пропускаем
-      .slice(0, keep);
-    if (pr?.[2].includes(t)) {
+    return {
+      wd: wd[d],
+      shift: +shift,
+      title: NAMES[t] + (twice ? (+shift ? ' B' : ' A') : ''),
+      // всё в слоте под запретом (ограничения) — пропускаем
+      slots: T[t].filter((s) => options(s.split('#')[0], p).length).slice(0, keep),
+      prio: !!pr?.[2].includes(t),
+    };
+  });
+}
+
+export function buildPlan(p, swaps = {}) {
+  const keep = Math.min([5, 6, 7][p.level], TIMES[p.time] ?? 7);
+  const pr = PRIO[p.prio];
+  return daysOf(p, keep, pr).map(({ wd, shift, title, slots: list, prio }, d) => {
+    const slots = list.map((s, pos) => [s, `${d}-${pos}`]);
+    if (prio) {
       const n = slots.filter(([s]) => s.split('#')[0] === pr[1]).length; // следующий вариант, чтобы не повторить
       slots.splice(1, 0, [`${pr[1]}#${n}`, `${d}-p`]);
     }
@@ -93,13 +179,13 @@ export function buildPlan(p, swaps = {}) {
       .map(([s, key]) => {
         const [slot, v = 0] = s.split('#');
         const opts = options(slot, p);
-        const [id, ru] = opts.find((o) => o[0] === swaps[key]) || opts[(+v + +shift) % opts.length];
+        const [id, ru] = opts.find((o) => o[0] === swaps[key]) || opts[(+v + shift) % opts.length];
         const { m, base, lower } = SLOTS[slot];
         const alts = opts.map(([i, r]) => [i, r]);
         return { key, slot, id, ru, muscle: m, base: !!base, lower: !!lower, prio: key.endsWith('p'), alts };
       })
       .filter((it, i, a) => a.findIndex((x) => x.id === it.id) === i);
-    return { wd: wd[d], day: WD[wd[d]], title: NAMES[t] + (twice ? (+shift ? ' B' : ' A') : ''), items };
+    return { wd, day: WD[wd], title, items };
   });
 }
 
@@ -156,7 +242,23 @@ export const validProfile = (p) =>
   num(p.weight, 35, 250) &&
   (p.time === undefined || has(TIMES, p.time)) &&
   (p.limits === undefined || (Array.isArray(p.limits) && p.limits.every((c) => has(LIMITS, c)))) &&
-  (!p.prio || has(PRIO, p.prio));
+  (!p.prio || has(PRIO, p.prio)) &&
+  (p.split === undefined || validSplit(p.split, p.days));
+
+export const validSplit = (sp, days) =>
+  Array.isArray(sp) &&
+  sp.length === days &&
+  new Set(sp.map((x) => x?.wd)).size === days &&
+  sp.every(
+    (x) =>
+      Number.isInteger(x?.wd) &&
+      num(x.wd, 0, 6) &&
+      Array.isArray(x.g) &&
+      x.g.length >= 1 &&
+      x.g.length <= 4 &&
+      new Set(x.g).size === x.g.length &&
+      x.g.every((k) => has(GROUPS, k)),
+  );
 
 // Резервная копия — чужой файл: пропускаем только известную форму, иначе попадёт в innerHTML.
 const okSet = (s) => s === null || (typeof s === 'object' && num(s.w ?? 0, 0, 1000) && num(s.r ?? 0, 0, 1000));

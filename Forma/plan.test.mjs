@@ -4,7 +4,10 @@ import { existsSync } from 'node:fs';
 import { SLOTS } from './exercises.js';
 import { TECH } from './technique.js';
 import {
+  GROUPS,
   PRIO,
+  preset,
+  validSplit,
   buildPlan,
   dose,
   e1rm,
@@ -106,6 +109,77 @@ assert.ok(!validBackup({ ...ok, log: { Leg_Press: [{ wk: 1, d: 0, sets: [{ w: '"
 assert.ok(!validBackup({ ...ok, swaps: null }));
 assert.ok(!validBackup({ ...ok, p: { ...P, days: 9 } }));
 assert.ok(!validBackup(null));
+
+// Свой сплит: пример заказчика — Пн грудь+трицепс, Ср спина+бицепс, Пт ноги+плечи.
+const cs = buildPlan({ ...P, time: 60, split: preset(3) });
+assert.deepEqual(
+  cs.map((d) => `${d.day} ${d.title}`),
+  ['Пн Грудь + трицепс', 'Ср Спина + бицепс', 'Пт Ноги + плечи'],
+);
+assert.deepEqual(
+  cs[0].items.map((i) => i.slot),
+  ['hpush', 'incline', 'chestiso', 'hpush', 'triceps', 'triceps'], // крупная группа первой, 4 : 2
+);
+assert.deepEqual(
+  cs[2].items.map((i) => i.slot),
+  ['squat', 'hinge', 'lunge', 'legext', 'vpush', 'lateral'],
+);
+// Акцент на ягодицы попадает только в день с ногами/ягодицами.
+const csg = buildPlan({ ...P, split: preset(3), prio: 'glutes' });
+assert.ok(csg[2].items.some((i) => i.prio) && !csg[0].items.some((i) => i.prio));
+// Любая группа и пара групп собираются при любых ограничениях: ≥1 упражнение, без повторов.
+const keys = Object.keys(GROUPS);
+for (const a of keys)
+  for (const b of [null, ...keys])
+    for (const limits of [[], ['k', 'b', 's']])
+      for (const level of [0, 2]) {
+        if (a === b) continue;
+        const g = b ? [a, b] : [a];
+        const p = {
+          ...P,
+          level,
+          limits,
+          days: 2,
+          split: [
+            { wd: 0, g },
+            { wd: 3, g: ['core'] },
+          ],
+        };
+        assert.ok(validProfile(p), JSON.stringify(g));
+        const ids = buildPlan(p)[0].items.map((i) => i.id);
+        assert.ok(ids.length >= 1 && new Set(ids).size === ids.length, `${g} ${limits}: ${ids}`);
+      }
+// Проверка сплита: число дней, уникальные дни недели, известные группы.
+assert.ok(validSplit(preset(5), 5));
+assert.ok(!validSplit(preset(3), 4));
+assert.ok(
+  !validSplit(
+    [
+      { wd: 0, g: ['chest'] },
+      { wd: 0, g: ['back'] },
+    ],
+    2,
+  ),
+);
+assert.ok(
+  !validSplit(
+    [
+      { wd: 0, g: [] },
+      { wd: 1, g: ['back'] },
+    ],
+    2,
+  ),
+);
+assert.ok(
+  !validSplit(
+    [
+      { wd: 0, g: ['<b>'] },
+      { wd: 1, g: ['back'] },
+    ],
+    2,
+  ),
+);
+for (const n of [2, 3, 4, 5, 6]) assert.ok(validSplit(preset(n), n), `preset ${n}`);
 
 // Разминка, блины, 1ПМ.
 assert.deepEqual(warmup(100, true), [

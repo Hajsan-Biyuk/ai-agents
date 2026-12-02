@@ -2,6 +2,7 @@ import { SLOTS } from './exercises.js';
 import { TECH } from './technique.js';
 import {
   GOALS,
+  GROUPS,
   LEVELS,
   LIMITS,
   PHASES,
@@ -15,6 +16,9 @@ import {
   suggest,
   validBackup,
   validProfile,
+  validSplit,
+  WD,
+  preset,
   plates,
   warmup,
 } from './plan.js';
@@ -79,6 +83,19 @@ const STEPS = [
     ],
   },
   {
+    k: 'mode',
+    q: 'Как распределить мышцы по дням?',
+    opts: [
+      ['auto', 'Автоматически', 'Схема под ваш опыт и число дней'],
+      ['custom', 'Выбрать самому', 'Например: Пн — грудь и трицепс, Ср — спина и бицепс, Пт — ноги и плечи'],
+    ],
+  },
+  {
+    split: true,
+    q: 'Группы мышц по дням',
+    sub: 'Для каждой тренировки — день недели и 1–4 группы. Крупные мышцы идут первыми и получают больше упражнений.',
+  },
+  {
     k: 'time',
     q: 'Сколько времени на тренировку?',
     opts: [
@@ -118,7 +135,8 @@ let draft = {
   days: 3,
   time: 60,
   limits: [],
-  ...S.p,
+  mode: 'auto',
+  ...copyP(),
 };
 let plan = [];
 let week = 1;
@@ -127,6 +145,13 @@ let cur = 0; // упражнение в режиме тренировки
 let last = null; // итог последней тренировки
 let story = null; // картинка для сторис
 let tId;
+
+// черновик анкеты из сохранённой: сплит копируем, чтобы правки не трогали S.p до «Собрать программу»
+function copyP() {
+  return S.p
+    ? { ...S.p, split: S.p.split?.map((x) => ({ wd: x.wd, g: [...x.g] })), mode: S.p.split ? 'custom' : 'auto' }
+    : {};
+}
 
 // v1 хранил замену сдвигом-числом, сейчас — id упражнения
 function dropOldSwaps(s) {
@@ -219,31 +244,33 @@ function progress(d) {
 /* ---------- Анкета ---------- */
 function formView() {
   const s = STEPS[step];
-  const body = s.multi
-    ? `<div class="opts">${s.opts
-        .map(
-          ([
-            v,
-            t,
-            sub,
-          ]) => `<button class="opt ${draft.limits.includes(v) ? 'on' : ''}" data-act="limit" data-v="${v}" aria-pressed="${draft.limits.includes(v)}">
-            <b>${t}</b><small>${sub}</small></button>`,
-        )
-        .join('')}</div><button class="cta" data-act="finish">Собрать программу</button>`
-    : s.nums
-      ? `<form class="nums">${s.nums
+  const body = s.split
+    ? splitEditor()
+    : s.multi
+      ? `<div class="opts">${s.opts
           .map(
-            ([k, l, u, min, max, st]) => `<label class="num"><span>${l}</span>
+            ([
+              v,
+              t,
+              sub,
+            ]) => `<button class="opt ${draft.limits.includes(v) ? 'on' : ''}" data-act="limit" data-v="${v}" aria-pressed="${draft.limits.includes(v)}">
+            <b>${t}</b><small>${sub}</small></button>`,
+          )
+          .join('')}</div><button class="cta" data-act="finish">Собрать программу</button>`
+      : s.nums
+        ? `<form class="nums">${s.nums
+            .map(
+              ([k, l, u, min, max, st]) => `<label class="num"><span>${l}</span>
             <input name="${k}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${st}" value="${draft[k]}" required>
             <em>${u}</em></label>`,
-          )
-          .join('')}<button class="cta">Далее</button></form>`
-      : `<div class="opts opts-${s.k}">${s.opts
-          .map(
-            ([v, t, sub]) => `<button class="opt ${draft[s.k] === v ? 'on' : ''}" data-act="pick" data-v="${v}">
+            )
+            .join('')}<button class="cta">Далее</button></form>`
+        : `<div class="opts opts-${s.k}">${s.opts
+            .map(
+              ([v, t, sub]) => `<button class="opt ${draft[s.k] === v ? 'on' : ''}" data-act="pick" data-v="${v}">
             <b>${t}</b><small>${sub}</small></button>`,
-          )
-          .join('')}</div>`;
+            )
+            .join('')}</div>`;
   return `<main class="wrap wizard">
     <header class="top"><div class="logo">FORMA<i>.</i></div>
       ${S.p ? '<button class="ghost" data-act="go" data-v="plan">Отмена</button>' : ''}</header>
@@ -257,8 +284,39 @@ function formView() {
   </main>`;
 }
 
+function splitEditor() {
+  const sp = draft.split;
+  const used = new Set(sp.flatMap((x) => x.g));
+  const miss = Object.keys(GROUPS)
+    .filter((k) => !used.has(k))
+    .map((k) => GROUPS[k][0].toLowerCase());
+  return `<div class="split">${sp
+    .map(
+      (row, i) => `<section class="srow"><p class="eyebrow">Тренировка ${i + 1}</p>
+      <div class="wds" role="group" aria-label="День недели, тренировка ${i + 1}">${WD.map(
+        (w, j) =>
+          `<button class="wd ${row.wd === j ? 'on' : ''}" data-act="wd" data-i="${i}" data-v="${j}" aria-pressed="${row.wd === j}">${w}</button>`,
+      ).join('')}</div>
+      <div class="gchips" role="group" aria-label="Группы мышц, тренировка ${i + 1}">${Object.entries(GROUPS)
+        .map(([k, [name]]) => {
+          const on = row.g.includes(k);
+          return `<button class="gchip ${on ? 'on' : ''}" data-act="grp" data-i="${i}" data-v="${k}" aria-pressed="${on}" ${
+            !on && row.g.length >= 4 ? 'disabled' : ''
+          }>${name}</button>`;
+        })
+        .join('')}</div>
+      ${row.g.length ? '' : '<p class="warn">Выберите хотя бы одну группу</p>'}</section>`,
+    )
+    .join('')}</div>
+    ${miss.length ? `<p class="hint">За неделю не тренируются: ${miss.join(', ')}</p>` : ''}
+    <button class="cta" data-act="split-next" ${validSplit(sp, draft.days) ? '' : 'disabled'}>Далее</button>`;
+}
+
 function finish() {
-  S.p = { ...draft };
+  const { mode, ...p } = draft;
+  if (mode === 'custom') p.split = p.split.slice().sort((a, b) => a.wd - b.wd);
+  else delete p.split;
+  S.p = p;
   S.swaps = {}; // индексы дней меняются вместе с анкетой
   delete S.run;
   if (!S.start) {
@@ -319,6 +377,7 @@ function planView() {
           <i style="--p:${progress(i)}"></i></button>`,
       )
       .join('')}</nav>
+    <button class="link" data-act="edit-split">Настроить группы мышц по дням</button>
 
     <div class="dayhead">
       <h2>${d.day} · ${d.title}</h2>
@@ -708,6 +767,25 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const { act, v, k } = b.dataset;
   const i = +b.dataset.i;
+  if (act === 'pick' && STEPS[step].k === 'mode') {
+    draft.mode = v;
+    if (v === 'custom' && !validSplit(draft.split, draft.days)) draft.split = preset(draft.days);
+    step += v === 'custom' ? 1 : 2; // автоматически — пропускаем редактор
+    return render();
+  }
+  if (act === 'wd') {
+    const row = draft.split[i];
+    const other = draft.split.find((x) => x.wd === +v);
+    if (other) other.wd = row.wd; // день занят — меняем местами
+    row.wd = +v;
+    return render();
+  }
+  if (act === 'grp') {
+    const g = draft.split[i].g;
+    draft.split[i].g = g.includes(v) ? g.filter((x) => x !== v) : g.length < 4 ? [...g, v] : g;
+    return render();
+  }
+  if (act === 'split-next') return validSplit(draft.split, draft.days) && (step++, render(), scrollTo(0, 0));
   if (act === 'pick') {
     const s = STEPS[step];
     draft[s.k] = NUM.includes(s.k) ? +v : v;
@@ -720,8 +798,14 @@ document.addEventListener('click', (e) => {
     return render();
   }
   if (act === 'finish') return finish();
-  if (act === 'back') return (step--, render());
-  if (act === 'edit') return ((step = 0), (draft = { ...draft, ...S.p }), go('form'));
+  if (act === 'back') {
+    step--;
+    if (STEPS[step].split && draft.mode !== 'custom') step--;
+    return render();
+  }
+  if (act === 'edit') return ((step = 0), (draft = { ...draft, ...copyP() }), go('form'));
+  if (act === 'edit-split')
+    return ((step = STEPS.findIndex((x) => x.k === 'mode')), (draft = { ...draft, ...copyP() }), go('form'));
   if (act === 'go') return go(v);
   if (act === 'week') return ((week = Math.max(1, week + +v)), render());
   if (act === 'day') return ((day = +v), render());
