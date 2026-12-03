@@ -3826,3 +3826,5 @@ img[src*="logo-opt.png"], img[data-src*="logo-opt.png"] {height: 25px !important
 .header-opt .logo-row .logotype img[src*="logo-opt.png"], .header-opt .logo-row .logo img[data-src*="logo-opt.png"] {height: 25px !important; width: auto !important;}
 /* 02.12: отступ 63px нужен только под закреплённую мобильную шапку (mfixed_Y), на опте она в потоке */
 @media (max-width:1023px) {body > .wrapper1.mfixed_N {margin-top: 0;}}
+/* 03.12 п.3: товары бренда (/info/brands/…/) сеткой — на телефоне 2 в ряд, как в каталоге (Аспро ставит grid в одну колонку) */
+@media (max-width:600px) {body .content_linked_goods .catalog_block.items {grid-template-columns: repeat(2, minmax(0, 1fr));}}

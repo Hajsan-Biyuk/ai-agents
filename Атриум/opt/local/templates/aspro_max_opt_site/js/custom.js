@@ -33,13 +33,20 @@ $(document).ready(function(){
 		}
 
 		$text.addClass('loading');
+		var data = {
+			ajax_get: 'Y',
+			AJAX_REQUEST: 'Y',
+			BLOCK: $block.data('block') || 'assoc'
+		};
+		// 03.12 п.3: выбрана вкладка раздела (бренды) — передаём её, как штатный обработчик Аспро, иначе догружались товары всех разделов
+		var sectionIds = decodeURIComponent($block.attr('data-sections-ids') || '');
+		if (sectionIds) {
+			data.ajax = 'y';
+			data.ajax_section_id = sectionIds;
+		}
 		$.ajax({
 			url: nextUrl,
-			data: {
-				ajax_get: 'Y',
-				AJAX_REQUEST: 'Y',
-				BLOCK: $block.data('block') || 'assoc'
-			},
+			data: data,
 			success: function(html) {
 				var $wrap = $('<div>').append($.parseHTML(html, document, false));
 				$wrap.find('.item_block').each(function() {

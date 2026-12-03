@@ -1,4 +1,5 @@
 <? // link goods?>
+<?$arParams['DETAIL_LINKED_GOODS_SLIDER'] = 'N'; // 03.12 п.3 правок: товары бренда сеткой как в каталоге (с «Загрузить ещё»), а не слайдером — независимо от настройки в /info/brands/index.php?>
 <?if($arParams["SHOW_LINKED_PRODUCTS"] == "Y" && strlen($arParams["LINKED_PRODUCTS_PROPERTY"])):?>
 	<?
 	
