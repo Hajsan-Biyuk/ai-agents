@@ -2112,7 +2112,6 @@ $(document).ready(function () {
 		infinite: true,
 		slidesToShow: 1,
 		slidesToScroll: 1,
-		asNavFor: '.slider-nav',
 		touchThreshold: 1000,
 		prevArrow: '<div class="slick-prev slick-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.828 12L15.778 7.05001L14.364 5.63601L8 12L14.364 18.364L15.778 16.95L10.828 12Z" fill="#2B5840" /></svg></div>',
 		nextArrow: '<div class="slick-next slick-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.172 12L8.222 7.05001L9.636 5.63601L16 12L9.636 18.364L8.222 16.95L13.172 12Z" fill="#2B5840" /></svg></div>',
@@ -2137,6 +2136,17 @@ $(document).ready(function () {
 				}
 			}
 		]
+	});
+
+	// 03.12 п.1 правок: вместо asNavFor у главного слайдера — slick 1.8.1 сдвигает полосу миниатюр, даже когда они все в неё влезают (3 фото → полоса уезжала в пустоту)
+	$('.slider-for').on('beforeChange', function (e, slick, cur, next) {
+		var nav = $('.slider-nav').slick('getSlick');
+		if (nav && nav.slideHandler) nav.slideHandler(next, true, nav.slideCount <= nav.options.slidesToShow);
+	});
+
+	// 03.12 п.1–2 правок: клоны slick и слайды, въезжающие transform'ом, ленивая подгрузка Аспро не видит — оставались пустыми. При первом листании грузим все фото галереи
+	$('.slider-for, .slider-nav').one('beforeChange', function () {
+		$('.slider-for img[data-src], .slider-nav img[data-src]').attr('src', function () { return this.getAttribute('data-src'); });
 	});
 });
 </script>
