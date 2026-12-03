@@ -3,6 +3,7 @@ use Bitrix\Highloadblock as HL;
 use Bitrix\Main\Entity;
 
 \Bitrix\Main\Loader::includeModule('highloadblock');
+require_once dirname(__DIR__, 4).'/opt_section_image.php';
 
 $hlblockId = 9; // замените на актуальный ID
 
@@ -16,7 +17,7 @@ if (!function_exists('atriumOptCatalogMenu')) {
 		$cache = \Bitrix\Main\Data\Cache::createInstance();
 		// на опте управляемый кеш выключен — тег iblock_id_80 не сбрасывается; ключ меняется при любом сохранении раздела
 		$changed = (string)\Bitrix\Main\Application::getConnection()->queryScalar('SELECT MAX(TIMESTAMP_X) FROM b_iblock_section WHERE IBLOCK_ID = 80');
-		if ($cache->initCache(3600, 'atrium_opt_catalog_menu_v4_' . md5($changed), '/atrium_opt_menu')) {
+		if ($cache->initCache(3600, 'atrium_opt_catalog_menu_v5_' . md5($changed), '/atrium_opt_menu')) {
 			return $cache->getVars();
 		}
 		$cache->startDataCache();
@@ -42,7 +43,7 @@ if (!function_exists('atriumOptCatalogMenu')) {
 			['LEFT_MARGIN' => 'ASC'],
 			['IBLOCK_ID' => 80, 'ACTIVE' => 'Y', 'GLOBAL_ACTIVE' => 'Y', '<=DEPTH_LEVEL' => 3],
 			false,
-			['ID', 'NAME', 'PICTURE', 'UF_MENU_PICTURE', 'DEPTH_LEVEL', 'IBLOCK_SECTION_ID', 'SECTION_PAGE_URL']
+			['ID', 'NAME', 'CODE', 'PICTURE', 'UF_MENU_PICTURE', 'DEPTH_LEVEL', 'IBLOCK_SECTION_ID', 'SECTION_PAGE_URL']
 		);
 		while ($sec = $rs->GetNext()) {
 			// «Изображение в правом меню» важнее «Изображения» (оно же плитка на главной)
@@ -59,7 +60,9 @@ if (!function_exists('atriumOptCatalogMenu')) {
 				'PERMISSION' => 'R',
 				'ADDITIONAL_LINKS' => [],
 				'ITEM_TYPE' => 'D',
-				'PARAMS' => ['FROM_IBLOCK' => 1, 'DEPTH_LEVEL' => $depth, 'IBLOCK_ID' => 80, 'SECTION_ID' => (int)$sec['ID'], 'PICTURE' => $picture ?: false],
+				'PARAMS' => ['FROM_IBLOCK' => 1, 'DEPTH_LEVEL' => $depth, 'IBLOCK_ID' => 80, 'SECTION_ID' => (int)$sec['ID'], 'PICTURE' => $picture ?: false,
+					// плитка подраздела справа без картинок в админке — как на плашках раздела (иконка из розницы / фото товара)
+					'PICTURE_SRC' => !$picture && $sec['DEPTH_LEVEL'] == 2 ? atriumOptSectionImage(['ID' => $sec['ID'], 'CODE' => $sec['CODE']], 80, ['width' => 160, 'height' => 160], BX_RESIZE_IMAGE_PROPORTIONAL_ALT) : ''],
 				'DEPTH_LEVEL' => $depth,
 				'IS_PARENT' => 0,
 				'CHILD' => [],

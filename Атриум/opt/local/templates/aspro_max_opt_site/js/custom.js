@@ -552,3 +552,47 @@ function optMenuUnpin(){
 }
 $(document).on('click', '.close-item-absolute a, .shadow-block', optMenuUnpin);
 $(document).on('keydown', function(e){ if(e.key === 'Escape') optMenuUnpin(); });
+
+// Мессенджеры на телефоне: панель .fixed-buttons лежит в шапке ПК (скрыта <992px) — копия соцкнопок закреплена в body
+$(function(){
+	var src = document.querySelector('.fixed-buttons__social');
+	if (!src || document.querySelector('.opt-mob-msg')) return;
+	var box = document.createElement('div');
+	box.className = 'opt-mob-msg';
+	box.innerHTML = src.innerHTML;
+	box.querySelectorAll('img[data-src]').forEach(function(img){ img.src = img.getAttribute('data-src'); img.classList.remove('lazy'); });
+	box.querySelectorAll('a').forEach(function(a){ a.className = 'opt-mob-msg__btn'; });
+	document.body.appendChild(box);
+});
+
+// Табы разделов на странице бренда: штатный скрипт грузит товары без индикатора — пока ждём ответ, лента полупрозрачная, табы не кликаются (быстрые клики путали ответы)
+$(document).on('click', 'div.section-detail-list__info', function(){
+	$('.content_linked_goods, .sections_wrap_detail').addClass('opt-tab-loading');
+});
+$(document).ajaxComplete(function(e, xhr, settings){
+	if (settings.url && settings.url.indexOf('ajax_get_sections=Y') !== -1) $('.opt-tab-loading').removeClass('opt-tab-loading');
+});
+
+// jQuery 2.1: скрипты внутри подгружаемого HTML (табы бренда и др.) качаются синхронно с меткой «_=» — мимо кеша браузера, страница замирала на каждом клике
+$.ajaxPrefilter('script', function(options){ options.cache = true; });
+
+// Блок NEW в разделе: стрелки листают ленту карточек, скрываются у краёв
+$(function(){
+	$('.opt-new--cards').each(function(){
+		var list = this.querySelector('.opt-new__cards'), prev = this.querySelector('.opt-new__nav--prev'), next = this.querySelector('.opt-new__nav--next');
+		if (!list || !prev || !next) return;
+		var step = function(){ var c = list.querySelector('.opt-new__card'); return c ? (c.offsetWidth + 16) * 2 : 300; };
+		var sync = function(){ prev.hidden = list.scrollLeft <= 2; next.hidden = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2; };
+		prev.addEventListener('click', function(){ list.scrollBy({left: -step(), behavior: 'smooth'}); });
+		next.addEventListener('click', function(){ list.scrollBy({left: step(), behavior: 'smooth'}); });
+		list.addEventListener('scroll', sync, {passive: true});
+		window.addEventListener('resize', sync);
+		sync();
+	});
+});
+
+// п.8 правок 03.12: клик по «Каталогу» в шапке открывает мега-меню (как наведение), а не уводит на /catalog/
+$(document).on('click', '.menu-row .mega-menu td.catalog.wide_menu > .wrap > a.dropdown-toggle', function (e) {
+	e.preventDefault();
+	$(this).closest('td').trigger('mouseenter');
+});

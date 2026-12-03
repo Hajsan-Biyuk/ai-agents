@@ -26,25 +26,23 @@ if(
 <?$APPLICATION->SetPageProperty("HIDE_LEFT_BLOCK", ( $bShowLeftBlock ? 'N' : 'Y' ) );?>
 <div class="main-catalog-wrapper">
 	<div class="section-content-wrapper <?=($bShowLeftBlock ? 'with-leftblock' : '');?>">
-		<?$APPLICATION->IncludeComponent(
-			"bitrix:news.list",
-			"catalog-sections",
-			Array(
-				"FIELD_CODE" => Array("NAME","PREVIEW_TEXT","PREVIEW_PICTURE","DETAIL_TEXT","DETAIL_PICTURE",""),
-				"IBLOCK_ID" => "82",
-				"INCLUDE_IBLOCK_INTO_CHAIN" => "N",
-				"NEWS_COUNT" => "99",
-				"PROPERTY_CODE" => array("*"),
-				"SET_BROWSER_TITLE" => "N",
-				"SET_TITLE" => "N",
-				"SORT_BY1" => "SORT",
-				"SORT_ORDER1" => "ASC"
-			),
-		false,
-		Array(
-			'HIDE_ICONS' => 'N'
-		)
-		);?>
+		<?// п.8 правок 03.12: все разделы верхнего уровня плитками, как на главной (раньше — 3 плитки инфоблока 82 «Меню каталога»)
+$GLOBALS['arOptRootFilter'] = ['DEPTH_LEVEL' => 1]; // шаблон выполняется внутри функции — фильтр компоненту только через $GLOBALS
+$APPLICATION->IncludeComponent("bitrix:catalog.section.list", "main_categories", [
+	"IBLOCK_TYPE" => "1c_catalog",
+	"IBLOCK_ID" => "80",
+	"SECTION_ID" => "",
+	"TOP_DEPTH" => "1",
+	"FILTER_NAME" => "arOptRootFilter",
+	"SECTION_URL" => "/catalog/#SECTION_CODE_PATH#/",
+	"SECTION_FIELDS" => ["NAME", "PICTURE", "SORT"],
+	"SECTION_USER_FIELDS" => ["UF_OPT_MAIN_NAME"],
+	"COUNT_ELEMENTS" => "N",
+	"ADD_SECTIONS_CHAIN" => "N",
+	"OPT_ALL" => "Y", // все разделы, без плашки «Показать всё» (она ведёт сюда же)
+	"CACHE_TYPE" => "A", "CACHE_TIME" => "36000", "CACHE_GROUPS" => "N", "CACHE_FILTER" => "Y",
+], false, ["HIDE_ICONS" => "N"]);
+unset($GLOBALS['arOptRootFilter']);?>
 		<div style="display:none;">
 		<?@include_once('page_blocks/'.$sViewElementTemplate.'.php');?>
 		</div>

@@ -18,6 +18,10 @@ foreach ($arResult['SECTIONS'] as &$arSection) {
 		$img = CFile::ResizeImageGet($fileId, ['width' => 452, 'height' => 306], BX_RESIZE_IMAGE_PROPORTIONAL);
 		$arSection['OPT_IMAGE'] = $img['src'] ?? '';
 	}
+	if ($arSection['OPT_IMAGE'] === '' && (string)($arSection['CODE'] ?? '') !== '') { // нет ни картинки, ни фото товара — иконка раздела из розницы
+		require_once dirname(__DIR__, 4).'/opt_section_image.php';
+		$arSection['OPT_IMAGE'] = atriumOptSectionImage(['ID' => $arSection['ID'], 'CODE' => $arSection['CODE']], (int)$arParams['IBLOCK_ID'], ['width' => 452, 'height' => 306]);
+	}
 }
 unset($arSection);
 

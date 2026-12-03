@@ -38,7 +38,9 @@ $arParams["MAX_LEVEL"] = 3;
 
 			if($arParams['HAS_PICTURE'] && $arParams['WIDE_MENU']):
 				$arSubItemImg = ( (isset($arParams['ITEM']['PARAMS']['SECTION_ICON'])) ? $arParams['ITEM']['PARAMS']['SECTION_ICON'] : $arParams['ITEM']['PARAMS']['PICTURE'] );
-				$arImg = CFile::ResizeImageGet($arSubItemImg, array('width' => 160, 'height' => 160), BX_RESIZE_IMAGE_PROPORTIONAL_ALT); // 80px в меню (Figma 45-448) ×2 для ретины
+				$arImg = !$arSubItemImg && !empty($arParams['ITEM']['PARAMS']['PICTURE_SRC']) // картинка как на плашках раздела (result_modifier)
+					? ['src' => $arParams['ITEM']['PARAMS']['PICTURE_SRC']]
+					: CFile::ResizeImageGet($arSubItemImg, array('width' => 160, 'height' => 160), BX_RESIZE_IMAGE_PROPORTIONAL_ALT); // 80px в меню (Figma 45-448) ×2 для ретины
 
 				if(is_array($arImg)):?>
 					<div class="menu_img <?=$arParams['HAS_ICON'] ? 'icon' : ''?>">
@@ -475,7 +477,7 @@ $arParams["MAX_LEVEL"] = 3;
 																		<?foreach($arSubItem["CHILD"] as $arSubItem2):?>
 
 																			<?
-																			$bHasPicture = ( (isset($arSubItem2['PARAMS']['PICTURE']) && $arSubItem2['PARAMS']['PICTURE'] || (isset($arSubItem2['PARAMS']['SECTION_ICON'])) ) && $arTheme['SHOW_CATALOG_SECTIONS_ICONS']['VALUE'] == 'Y');
+																			$bHasPicture = ( (isset($arSubItem2['PARAMS']['PICTURE']) && $arSubItem2['PARAMS']['PICTURE'] || !empty($arSubItem2['PARAMS']['PICTURE_SRC']) || (isset($arSubItem2['PARAMS']['SECTION_ICON'])) ) && $arTheme['SHOW_CATALOG_SECTIONS_ICONS']['VALUE'] == 'Y');
 																			$bIcon = (isset($arSubItem2['PARAMS']['SECTION_ICON'])) && $arSubItem2['PARAMS']['SECTION_ICON'];
 																			
 																			?>
