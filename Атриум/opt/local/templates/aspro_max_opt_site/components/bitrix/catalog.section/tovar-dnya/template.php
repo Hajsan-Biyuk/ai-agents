@@ -20,10 +20,7 @@ $this->AddEditAction($item['ID'], $item['EDIT_LINK'], CIBlock::GetArrayByID($ite
 						<span class="opt-day__old"><?=$price['PRINT_RATIO_BASE_PRICE']?></span>
 					<?endif;?>
 				</span>
-				<span class="opt-day__tag">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 2v14h16V5H4Zm4.5 9H14a.5.5 0 1 0 0-1h-4a2.5 2.5 0 1 1 0-5h1V6h2v2h2.5v2H10a.5.5 0 0 0 0 1h4a2.5 2.5 0 1 1 0 5h-1v2h-2v-2H8.5v-2Z" fill="#2B5840"/></svg>
-					Минимальная цена
-				</span>
+				<span class="opt-day__tag">Перейти к товару</span>
 			<?endif;?>
 		</span>
 	</span>
