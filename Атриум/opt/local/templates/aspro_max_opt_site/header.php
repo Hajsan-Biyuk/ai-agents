@@ -1,4 +1,6 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();?>
+<?// 02.12 обмен 1С вынес подразделы «Сантехники» в корень каталога — старые адреса /catalog/santekhnika/… ведём на новые
+if (strpos($_SERVER['REQUEST_URI'], '/catalog/santekhnika/') === 0) LocalRedirect('/catalog/' . substr($_SERVER['REQUEST_URI'], strlen('/catalog/santekhnika/')), true, '301 Moved permanently');?>
 <?include __DIR__."/inn_register.php";?>
 <?if($_GET["debug"] == "y")
 	error_reporting(E_ERROR | E_PARSE);
@@ -19,8 +21,8 @@ if ($countReplace > 0)
 
 
 global $USER;
-// РРЦ — вид по умолчанию, пока оптовик сам не переключил на В2В
-if(!isset($_SESSION['switch_price'])) $_SESSION['switch_price'] = 'Y';
+// По умолчанию: вошедшим — В2В, гостям — РРЦ (01.12). При входе/выходе выбор сбрасывается — init_opt_price_switch.php
+if(!isset($_SESSION['switch_price'])) $_SESSION['switch_price'] = $USER->IsAuthorized() ? 'N' : 'Y';
 $bg_red_switch_price = "";
 if($USER->IsAuthorized()){
 	$arGroups = CUser::GetUserGroup($USER->GetID());
