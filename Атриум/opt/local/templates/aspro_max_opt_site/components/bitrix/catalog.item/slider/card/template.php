@@ -23,7 +23,7 @@ use \Bitrix\Main\Localization\Loc;
  */
 
 	$preview_picture = CFile::ResizeImageGet($item['PREVIEW_PICTURE']['ID'], ['width'=>1400, 'height'=>1400], BX_RESIZE_IMAGE_PROPORTIONAL);
-	if(empty($preview_picture['src'])) $item['PREVIEW_PICTURE']['SRC'] = TMPL_URL . '/images/no_photo.png';
+	if(empty($preview_picture['src'])) $item['PREVIEW_PICTURE']['SRC'] = SITE_TEMPLATE_PATH . '/images/no_photo.png'; // 04.12 п.10–11: константы TMPL_URL нет — товар без картинки ронял «Новинки» и главную
 	else $item['PREVIEW_PICTURE']['SRC'] = $preview_picture['src'];
 ?>
 <div class="inner_wrap TYPE_2">
