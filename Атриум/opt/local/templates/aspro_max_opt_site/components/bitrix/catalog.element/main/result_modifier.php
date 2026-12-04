@@ -1322,6 +1322,7 @@ if(!empty($arResult['DISPLAY_PROPERTIES']))
 		if('F' == $arDispProp['PROPERTY_TYPE'])
 			unset($arResult['DISPLAY_PROPERTIES'][$propKey]);
 	}
+	unset($arResult['DISPLAY_PROPERTIES']['ARTIKUL_PROIZVODITELYA']); // 04.12 правки (вкладка «Розница», п.2): у RGW в карточке только «Артикул»; свойство остаётся — по нему ищут артикулы RGW
 }
 
 if($arSKUPropList)
