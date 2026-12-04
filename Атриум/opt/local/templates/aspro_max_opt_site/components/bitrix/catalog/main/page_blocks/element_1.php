@@ -129,7 +129,7 @@
 			"MAX_IMAGE_SIZE" => (isset($arParams['MAX_IMAGE_SIZE']) ? $arParams['MAX_IMAGE_SIZE'] : '0.5'),
 
 			"USE_RATING" => $arParams["USE_RATING"],
-			"USE_REVIEW" => $arParams["USE_REVIEW"],
+			"USE_REVIEW" => "N", // 04.12 п.9 правок: в опте без вкладок «Отзывы», «Как купить», «Оплата», «Доставка»
 			"REVIEWS_VIEW" => $arTheme["REVIEWS_VIEW"]["VALUE"],
 			"REVIEW_COMMENT_REQUIRED" => $arParams["REVIEW_COMMENT_REQUIRED"],
 			"REVIEW_FILTER_BUTTONS" => $arParams["REVIEW_FILTER_BUTTONS"],
@@ -248,9 +248,9 @@
 			"LINKED_FILTER_BY_FILTER" => $arTab,
 			"LINKED_BLOG" => $linkedArticles,
 
-			"SHOW_PAYMENT" => (isset($arParams["SHOW_PAYMENT"]) ? $arParams["SHOW_PAYMENT"] : "Y"),
-			"SHOW_DELIVERY" => (isset($arParams["SHOW_DELIVERY"]) ? $arParams["SHOW_DELIVERY"] : "Y"),
-			"SHOW_HOW_BUY" => (isset($arParams["SHOW_HOW_BUY"]) ? $arParams["SHOW_HOW_BUY"] : "Y"),
+			"SHOW_PAYMENT" => "N",
+			"SHOW_DELIVERY" => "N",
+			"SHOW_HOW_BUY" => "N",
 			"TITLE_HOW_BUY" => ($arParams["TITLE_HOW_BUY"] ? $arParams["TITLE_HOW_BUY"] : GetMessage("TITLE_HOW_BUY")),
 			"TITLE_DELIVERY" => ($arParams["TITLE_DELIVERY"] ? $arParams["TITLE_DELIVERY"] : GetMessage("TITLE_DELIVERY")),
 			"TITLE_PAYMENT" => ($arParams["TITLE_PAYMENT"] ? $arParams["TITLE_PAYMENT"] : GetMessage("TITLE_PAYMENT")),
