@@ -18,7 +18,7 @@ global $USER;
 	<meta itemprop="telephone" content="+7 (978) 770-35-30">
 	<meta itemprop="telephone" content="+7 (978) 800-55-56">
 	<a itemprop="email" href="mailto:optplitka-crimea@yandex.ru">optplitka-crimea@yandex.ru</a>
-	<span itemprop="openingHours" content="Mo-Fr 09:00-19:00">Пн–Пт 9:00–19:00</span>
+	<span itemprop="openingHours" content="Mo-Fr 09:00-18:00">Пн–Пт 9:00–18:00</span>
 	<div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
 		<span itemprop="addressCountry">Россия</span>
 		<span itemprop="addressLocality">Симферополь</span>
