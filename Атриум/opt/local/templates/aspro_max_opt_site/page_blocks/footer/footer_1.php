@@ -74,7 +74,7 @@ if($obCache->InitCache(3600, 'opt_footer_sections_main', '/opt_footer')){
 					<div class="opt-footer__text">
 						<p><b>Адрес:</b><br>Республика Крым, г. Симферополь, ул. Вилара, 47</p>
 						<p><b>Почта:</b><br><a href="mailto:aquada.da@yandex.ru">aquada.da@yandex.ru</a><br><a href="mailto:optplitka-crimea@yandex.ru">optplitka-crimea@yandex.ru</a></p>
-						<p><b>Режим работы:</b><br>Пн–Пт 9:00–18:00</p>
+						<p><b>Режим работы:</b><br>Пн–Пт 9:00–19:00<br>Дежурный менеджер: Сб–Вс 9:00–17:00</p>
 					</div>
 				</div>
 			</div>

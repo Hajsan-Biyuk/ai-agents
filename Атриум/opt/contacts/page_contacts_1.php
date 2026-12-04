@@ -38,7 +38,7 @@ $showMap = $bUseMap;?>
 						<div class="property schedule">
 							<div class="title font_upper muted">Режим работы</div>
 							<div class="value darken">
-								<p>Пн – Пт: с 9:00 до 18:00</p>
+								<p>Пн–Пт 9:00–19:00<br>Дежурный менеджер: Сб–Вс 9:00–17:00</p>
 							</div>
 						</div>
 						<?//CMax::showContactSchedule('Режим работы', false);?>
