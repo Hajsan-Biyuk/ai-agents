@@ -22,6 +22,7 @@ $arOptNewFilter = OptNewFilter();
 		"IS_CATALOG_PAGE" => "Y",
 		"PROPERTY_CODE" => ["HIT", "BRAND", "CML2_ARTICLE"],
 		"ADD_PICT_PROP" => "MORE_PHOTO",
+		"ADD_DETAIL_TO_SLIDER" => "Y", // 04.12 п.10 правок: первой — детальная картинка с инфографикой, как в каталоге (раньше галерея брала только MORE_PHOTO)
 		"SHOW_GALLERY" => "Y",
 		"MAX_GALLERY_ITEMS" => "5",
 		"STIKERS_PROP" => "HIT",
