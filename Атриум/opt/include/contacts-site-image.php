@@ -1,1 +1,1 @@
-<img src="/upload/santehnika-1.jpg">
+<img src="/upload/contacts-esla-8.jpg" alt="АТРИУМ — мебель и сантехника для ванной">
