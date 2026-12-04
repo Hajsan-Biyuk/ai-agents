@@ -2,7 +2,7 @@
 // Редизайн 2026 под флагом: ?sk_preview=1 — включить себе, ?sk_preview=0 — выключить. Для всех — SK_DEFAULT_ON = true.
 if (!defined('SK_NEW')) {
 	define('SK_DEFAULT_ON', true); // 18.11.2026 включено для всех по команде заказчика; откат — false
-	define('SK_V', '11');
+	define('SK_V', '12');
 	if (isset($_GET['sk_preview']) && ($_GET['sk_preview'] === '1' || $_GET['sk_preview'] === '0')) {
 		setcookie('sk_preview', $_GET['sk_preview'], time() + 86400 * 30, '/');
 		$_COOKIE['sk_preview'] = $_GET['sk_preview'];
@@ -88,4 +88,48 @@ function sk_home_edit_button()
 	$d = sk_home_props();
 	if (!$d['ID'] || !is_object($USER) || !$USER->IsAdmin() || !$APPLICATION->GetShowIncludeAreas()) return '';
 	return '<a class="sk-home-edit" href="/bitrix/admin/iblock_element_edit.php?IBLOCK_ID=' . $d['IBLOCK_ID'] . '&type=info&ID=' . $d['ID'] . '&lang=ru" target="_blank">✎ Редактировать главную</a>';
+}
+
+if (!function_exists('sk_seo_end_buffer')) {
+	function sk_seo_end_buffer(&$content)
+	{
+		if (!is_string($content) || $content === '') {
+			return;
+		}
+		if (preg_match('#<title[^>]*>(.*?)</title>#is', $content, $m)) {
+			$title = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8'));
+			if ($title !== '') {
+				$safe = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+				$tmp = preg_replace('#<meta\s+property=["\']og:title["\']\s+content=["\'][^"\']*["\'][^>]*>#is', '<meta property="og:title" content="'.$safe.'" />', $content, 1);
+				if (is_string($tmp)) {
+					$content = $tmp;
+				}
+			}
+		}
+		if (preg_match('#<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)["\']#is', $content, $m) || preg_match('#<meta\s+content=["\']([^"\']*)["\']\s+name=["\']description["\']#is', $content, $m)) {
+			$desc = trim(html_entity_decode($m[1], ENT_QUOTES, 'UTF-8'));
+			if ($desc !== '') {
+				$safe = htmlspecialchars($desc, ENT_QUOTES, 'UTF-8');
+				$tmp = preg_replace('#<meta\s+property=["\']og:description["\']\s+content=["\'][^"\']*["\'][^>]*>#is', '<meta property="og:description" content="'.$safe.'" />', $content, 1);
+				if (is_string($tmp)) {
+					$content = $tmp;
+				}
+			}
+		}
+		if (stripos($content, 'rel="canonical"') === false && stripos($content, "rel='canonical'") === false) {
+			$path = '/';
+			if (isset($GLOBALS['APPLICATION']) && is_object($GLOBALS['APPLICATION'])) {
+				$cur = $GLOBALS['APPLICATION']->GetCurPage(false);
+				if (is_string($cur) && $cur !== '') {
+					$path = $cur;
+				}
+			}
+			$tag = '<link rel="canonical" href="https://stroy-krovlya26.ru'.htmlspecialchars($path, ENT_QUOTES, 'UTF-8').'" />';
+			$tmp = preg_replace('#</head>#i', $tag."\n</head>", $content, 1);
+			if (is_string($tmp)) {
+				$content = $tmp;
+			}
+		}
+	}
+	AddEventHandler('main', 'OnEndBufferContent', 'sk_seo_end_buffer');
 }

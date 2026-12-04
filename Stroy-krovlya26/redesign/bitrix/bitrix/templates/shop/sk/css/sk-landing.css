@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   Посадочная «Натуральная черепица Braas» (Figma «БРААС» 108:27), /naturalnaya-cherepica/.
+   Поверх sk.css: контейнер, кнопки, форма, чекбокс — оттуда. Свои классы — префикс skl-.
+   ========================================================================== */
+
+.skl-bg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 0;
+}
+
+.sk-scope .skl-bg {
+	max-width: none;
+	height: 100%;
+}
+
+.skl-bar {
+	display: block;
+	height: 6px;
+	border-radius: 6px;
+	background: var(--sk-grad);
+}
+
+.skl-center {
+	display: flex;
+	justify-content: center;
+}
+
+.sk-scope .skl-title {
+	font-size: 42px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-title--big {
+	font-size: 48px;
+}
+
+.sk-scope .skl-lead {
+	max-width: 1306px;
+	margin-top: 24px;
+	font-size: 20px;
+	line-height: 1.6;
+}
+
+.sk-scope .skl-lead--narrow {
+	max-width: 930px;
+}
+
+/* Плашка с точкой */
+.sk-scope .skl-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 16px;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.3);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1.4;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.skl-badge__dot {
+	flex: 0 0 24px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: radial-gradient(circle, #e80807 0 6px, rgba(254, 64, 21, 0.4) 6.5px);
+}
+
+/* Список с галочками */
+.sk-scope .skl-checks {
+	display: flex;
+	flex-direction: column;
+	font-size: 20px;
+	line-height: 1.6;
+}
+
+.sk-scope .skl-checks li {
+	position: relative;
+	padding-left: 22px;
+}
+
+.sk-scope .skl-checks li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+/* ---------- Первый экран ---------- */
+.skl-hero {
+	position: relative;
+	display: block;
+	min-height: 990px;
+	background: var(--sk-dark);
+	color: #fff;
+}
+
+.skl-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 19%), linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 60%),
+		rgba(0, 0, 0, 0.3);
+}
+
+.skl-hero__inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding-top: 209px;
+	padding-bottom: 180px;
+}
+
+.sk-scope .skl-hero__title {
+	max-width: 700px; /* перенос как в макете: «…Braas / в Ставрополе» */
+	margin-top: 32px;
+	font-size: 48px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-hero__sub {
+	max-width: 700px;
+	margin-top: 24px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.skl-hero .skl-checks {
+	max-width: 856px;
+	margin-top: 32px;
+}
+
+.skl-btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	margin-top: 49px;
+}
+
+/* ---------- Цифры ---------- */
+.skl-stats .sk-stats {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+	width: auto;
+}
+
+.sk-scope .skl-stats .sk-stat,
+.sk-scope .skl-stats .sk-stat:nth-child(odd),
+.sk-scope .skl-stats .sk-stat:nth-child(-n + 2) {
+	border-width: 0 0 0 1px;
+}
+
+.skl-stats .sk-stat__text {
+	max-width: 285px;
+}
+
+/* ---------- Две карточки (выбор / профи) ---------- */
+.sk-section.skl-duo {
+	padding: 60px 0;
+}
+
+.skl-duo + .skl-series {
+	padding-top: 0;
+}
+
+.skl-duo__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+}
+
+.skl-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 33px;
+	padding: 36px;
+	background: #fff;
+}
+
+.skl-card--blue {
+	background: linear-gradient(135deg, #99d5fd 0%, #ecf2f6 55%);
+}
+
+.skl-card__body {
+	display: flex;
+	flex-direction: column;
+}
+
+.sk-scope .skl-card__label {
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-card__title {
+	max-width: 620px;
+	margin-top: 10px;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-card__text {
+	margin-top: 24px;
+	font-size: 20px;
+	line-height: 1.6;
+}
+
+/* ---------- Бесплатное хранение ---------- */
+.skl-store {
+	position: relative;
+	display: block;
+	padding: 60px 0;
+	background: #1d1d1d;
+	color: #fff;
+	overflow: hidden;
+}
+
+.skl-store::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 70%), rgba(0, 0, 0, 0.3);
+}
+
+.skl-store__inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.skl-store .skl-title {
+	max-width: 1053px;
+	margin-top: 32px;
+}
+
+.sk-scope .skl-store__text {
+	max-width: 1053px;
+	margin-top: 24px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.skl-steps {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 40px;
+	width: 100%;
+	margin-top: 48px;
+	counter-reset: none;
+}
+
+.skl-step__head {
+	display: flex;
+	align-items: center;
+	gap: 35px;
+}
+
+.skl-step__head .skl-bar {
+	flex: 1 1 auto;
+}
+
+.skl-step__num {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 56px;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--sk-orange);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.sk-scope .skl-step__title {
+	margin-top: 30px;
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.sk-scope .skl-step__text {
+	margin-top: 24px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.skl-plus {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	width: 100%;
+	margin-top: 60px;
+}
+
+.skl-plus__item {
+	padding: 36px;
+	background: linear-gradient(135deg, #99d5fd 0%, #ecf2f6 55%);
+	color: var(--sk-dark);
+}
+
+.sk-scope .skl-plus__title {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-plus__text {
+	margin-top: 24px;
+	font-size: 20px;
+	line-height: 1.6;
+}
+
+.sk-scope .skl-store__btn {
+	margin-top: 36px;
+	min-height: 62px;
+}
+
+/* ---------- Почему натуральная ---------- */
+.skl-why {
+	position: relative;
+}
+
+.sk-scope .skl-why__img {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 906px;
+	max-width: 47%;
+	height: auto;
+	pointer-events: none;
+}
+
+.skl-why .sk-container {
+	position: relative;
+}
+
+.skl-why__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 49px 24px;
+	margin-top: 40px;
+}
+
+.skl-why__item {
+	position: relative;
+	padding: 48px;
+	border-left: 1px solid var(--sk-line);
+}
+
+/* линия между рядами — во всю ширину, через промежутки */
+.skl-why__item:nth-child(n + 4)::before {
+	content: "";
+	position: absolute;
+	top: -25px;
+	left: -1px;
+	right: -24px;
+	height: 1px;
+	background: var(--sk-line);
+}
+
+.skl-why__item:nth-child(3n)::before {
+	right: 0;
+}
+
+.sk-scope .skl-why__icon {
+	width: 82px;
+	height: 82px;
+}
+
+.sk-scope .skl-why__title {
+	margin-top: 32px;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.sk-scope .skl-why__text {
+	max-width: 420px;
+	margin-top: 32px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+/* ---------- Минеральная или керамическая ---------- */
+.skl-cmp__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+	margin-top: 40px;
+}
+
+.skl-cmp__col {
+	padding: 30px 36px;
+	background: #fff;
+}
+
+.sk-scope .skl-cmp__name {
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.sk-scope .skl-cmp__img {
+	width: 100%;
+	height: 217px;
+	margin-top: 10px;
+	object-fit: cover;
+}
+
+.skl-cmp__rows {
+	margin-top: 20px;
+}
+
+.skl-cmp__row {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--sk-line);
+}
+
+.sk-scope .skl-cmp__row dt {
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.sk-scope .skl-cmp__row dd {
+	font-size: 20px;
+	line-height: 1.4;
+}
+
+.skl-cmp__common {
+	margin-top: 24px;
+	padding: 16px;
+	background: #fff;
+	text-align: center;
+	font-size: 20px;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-cmp__common p {
+	text-align: center;
+}
+
+.sk-scope .skl-cmp__common-title {
+	margin-bottom: 6px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.skl-cmp .skl-center {
+	margin-top: 24px;
+}
+
+/* ---------- Почему у нас ---------- */
+.sk-section.skl-us {
+	padding: 60px 0 90px;
+}
+
+.skl-us__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 36px 32px;
+	margin-top: 40px;
+}
+
+.skl-us__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 32px;
+}
+
+.skl-us__pic {
+	display: block;
+	flex: 0 0 207px;
+	width: 207px;
+	height: 207px;
+	border: 1px solid #727271;
+	border-radius: 50%;
+	background: var(--sk-dark-2);
+	overflow: hidden;
+}
+
+.sk-scope .skl-us__pic img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.skl-us__body {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+.sk-scope .skl-us__title {
+	min-height: 58px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.sk-scope .skl-us__text {
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+/* ---------- Серии из каталога ---------- */
+.skl-series__list {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 24px;
+	margin-top: 40px;
+}
+
+.sk-scope .skl-series__link {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	height: 100%;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--sk-line);
+	color: var(--sk-dark);
+}
+
+.skl-series__pic {
+	display: block;
+	aspect-ratio: 382 / 380;
+	margin-bottom: 6px;
+	background: #fff;
+	overflow: hidden;
+}
+
+.sk-scope .skl-series__pic img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.3s;
+}
+
+.skl-series__link:hover .skl-series__pic img {
+	transform: scale(1.04);
+}
+
+.skl-series__tag {
+	align-self: flex-start;
+	padding: 4px 6px;
+	border-radius: 3px;
+	background: #ecf2f6;
+	color: var(--sk-gray);
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.skl-series__name {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.skl-series__colors {
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.skl-series__price {
+	margin-top: 6px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--sk-line-2);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.skl-series__more {
+	margin-top: auto;
+	padding-top: 6px;
+	color: var(--sk-orange);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.skl-series .skl-center {
+	margin-top: 40px;
+}
+
+/* ---------- Что входит в расчёт ---------- */
+.sk-section.skl-est {
+	padding: 90px 0 60px;
+}
+
+.skl-est__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	margin: 40px 0;
+}
+
+.skl-est__item {
+	padding: 32px 32px 32px 40px;
+	border-left: 3px solid var(--sk-red);
+	background: var(--sk-bg);
+}
+
+.sk-scope .skl-est__title {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.sk-scope .skl-est__text {
+	margin-top: 12px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+/* ---------- Объекты ---------- */
+.skl-obj__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+	margin-top: 40px;
+}
+
+.skl-obj__item {
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--sk-line);
+}
+
+.sk-scope .skl-obj__img {
+	width: 100%;
+	aspect-ratio: 517 / 380;
+	object-fit: cover;
+}
+
+.sk-scope .skl-obj__title {
+	margin-top: 16px;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.sk-scope .skl-obj__text {
+	margin-top: 10px;
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.6;
+}
+
+.sk-scope .skl-obj__text b,
+.sk-scope .skl-obj__text strong {
+	font-weight: 700;
+}
+
+/* ---------- Частые вопросы ---------- */
+.sk-section.skl-faq {
+	padding: 80px 0 90px;
+}
+
+.skl-faq__list {
+	margin-top: 32px;
+}
+
+.skl-faq__item {
+	border-bottom: 1px solid rgba(175, 175, 175, 0.55);
+	background: #ecf2f6;
+}
+
+.sk-scope .skl-faq__q {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 12px 20px;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.6;
+	list-style: none;
+	cursor: pointer;
+}
+
+.skl-faq__q::-webkit-details-marker {
+	display: none;
+}
+
+.skl-faq__icon {
+	position: relative;
+	flex: 0 0 44px;
+	width: 44px;
+	height: 44px;
+}
+
+.skl-faq__icon::before,
+.skl-faq__icon::after {
+	content: "";
+	position: absolute;
+	top: 21px;
+	left: 14px;
+	width: 16px;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--sk-dark);
+	transition: transform 0.2s;
+}
+
+.skl-faq__icon::after {
+	transform: rotate(90deg);
+}
+
+.skl-faq__item[open] .skl-faq__icon::after {
+	transform: rotate(0);
+}
+
+.sk-scope .skl-faq__a {
+	max-width: 1088px;
+	padding: 0 68px 24px 20px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+/* ---------- Форма расчёта ---------- */
+.skl-calc {
+	position: relative;
+	display: block;
+	margin-bottom: 60px;
+	padding: 60px 0;
+	background: #6d7480;
+	color: #fff;
+	scroll-margin-top: 0;
+}
+
+.skl-calc::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.3);
+}
+
+.skl-calc__inner {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	justify-content: space-between;
+	gap: 48px;
+}
+
+.skl-calc__info {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	max-width: 933px;
+}
+
+.skl-calc .skl-title {
+	max-width: 640px; /* три строки, как в макете */
+	margin-top: 32px;
+}
+
+.sk-scope .skl-calc__sub {
+	margin-top: 24px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.skl-calc .skl-checks {
+	margin-top: 24px;
+}
+
+.sk-scope .skl-calc__tel {
+	margin-top: 32px;
+	font-size: 36px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.skl-calc__form {
+	flex: 0 0 619px;
+	width: 619px;
+	align-self: flex-end;
+	scroll-margin-top: 20px;
+}
+
+.skl-form__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 14px;
+}
+
+.skl-select {
+	position: relative;
+	display: block;
+}
+
+.skl-select::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 22px;
+	width: 7px;
+	height: 7px;
+	margin-top: -6px;
+	border: solid var(--sk-dark);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	pointer-events: none;
+}
+
+.sk-form select.sk-form__input {
+	padding-right: 44px;
+	cursor: pointer;
+}
+
+.skl-file {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 52px;
+	padding: 0 16px;
+	border: 1px dashed var(--sk-bg);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: border-color 0.2s;
+}
+
+.skl-file:hover,
+.skl-file:focus-within {
+	border-color: var(--sk-orange);
+}
+
+.sk-scope .skl-file__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.skl-file__name {
+	overflow: hidden;
+	color: #afafaf;
+	font-size: 14px;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Адаптив (desktop-first, как sk.css)
+   ========================================================================== */
+@media (max-width: 1799px) {
+	.sk-scope .skl-why .skl-title {
+		max-width: 50%;
+	} /* не залезать под картинку крыши справа */
+	.skl-us__pic {
+		flex-basis: 160px;
+		width: 160px;
+		height: 160px;
+	}
+	.skl-us__item {
+		gap: 24px;
+	}
+	.skl-why__item {
+		padding: 40px;
+	}
+	.skl-calc__form {
+		flex-basis: 560px;
+		width: 560px;
+	}
+}
+
+@media (max-width: 1399px) {
+	.sk-scope .skl-title {
+		font-size: 36px;
+	}
+	.sk-scope .skl-title--big,
+	.sk-scope .skl-hero__title {
+		font-size: 42px;
+	}
+	.sk-scope .skl-hero__sub,
+	.sk-scope .skl-store__text,
+	.sk-scope .skl-calc__sub {
+		font-size: 22px;
+	}
+
+	.skl-hero {
+		min-height: 860px;
+	}
+	.skl-hero__inner {
+		padding-top: 160px;
+		padding-bottom: 120px;
+	}
+
+	.sk-scope .skl-stats .sk-stat {
+		padding: 36px;
+	}
+
+	.sk-scope .skl-step__title {
+		font-size: 26px;
+	}
+	.skl-steps {
+		gap: 32px;
+	}
+	.skl-step__head {
+		gap: 20px;
+	}
+
+	.skl-why__item {
+		padding: 32px;
+	}
+	.sk-scope .skl-why__title {
+		font-size: 26px;
+		line-height: 1.15;
+	}
+	.sk-scope .skl-cmp__name {
+		font-size: 26px;
+	}
+
+	.skl-us__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.skl-calc__form {
+		flex-basis: 520px;
+		width: 520px;
+	}
+	.sk-scope .skl-calc__tel {
+		font-size: 30px;
+	}
+}
+
+@media (max-width: 1199px) {
+	.skl-stats .sk-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 0;
+	}
+	.sk-scope .skl-stats .sk-stat__num {
+		font-size: 48px;
+	}
+
+	.skl-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: 40px;
+	}
+	.sk-scope .skl-plus__item {
+		padding: 28px;
+	}
+	.sk-scope .skl-plus__text,
+	.sk-scope .skl-card__text {
+		font-size: 18px;
+	}
+	.sk-scope .skl-card__title {
+		font-size: 26px;
+	}
+
+	.skl-why__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.skl-why__item:nth-child(n + 3)::before {
+		content: "";
+		position: absolute;
+		top: -25px;
+		left: -1px;
+		right: -24px;
+		height: 1px;
+		background: var(--sk-line);
+	}
+	.skl-why__item:nth-child(3n)::before {
+		right: -24px;
+	}
+	.skl-why__item:nth-child(2n)::before {
+		right: 0;
+	}
+
+	.skl-est__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* серии — горизонтальная лента со свайпом */
+	.skl-series__list {
+		display: flex;
+		gap: 16px;
+		margin-right: calc(var(--sk-pad) * -1);
+		padding-right: var(--sk-pad);
+		padding-bottom: 8px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+	}
+	.skl-series__item {
+		flex: 0 0 300px;
+		scroll-snap-align: start;
+	}
+
+	.skl-calc__inner {
+		flex-direction: column;
+	}
+	.skl-calc__form {
+		flex-basis: auto;
+		width: 100%;
+		max-width: 640px;
+		align-self: flex-start;
+	}
+}
+
+@media (max-width: 991px) {
+	.skl-duo__grid,
+	.skl-cmp__grid,
+	.skl-plus {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.skl-plus {
+		margin-top: 40px;
+		gap: 16px;
+	}
+
+	.sk-scope .skl-why__img {
+		max-width: 60%;
+		opacity: 0.5;
+	}
+
+	.skl-us__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.skl-us__pic {
+		flex-basis: 140px;
+		width: 140px;
+		height: 140px;
+	}
+	.sk-scope .skl-us__title {
+		min-height: 0;
+	}
+
+	.skl-obj__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.sk-scope .skl-title {
+		font-size: 28px;
+		line-height: 1.25;
+	}
+	.sk-scope .skl-title--big,
+	.sk-scope .skl-hero__title {
+		font-size: 32px;
+		line-height: 1.25;
+	}
+	.sk-scope .skl-hero__sub,
+	.sk-scope .skl-store__text,
+	.sk-scope .skl-calc__sub {
+		font-size: 18px;
+	}
+	.sk-scope .skl-lead,
+	.sk-scope .skl-checks {
+		font-size: 16px;
+	}
+	.sk-scope .skl-badge {
+		gap: 10px;
+		padding: 8px 12px;
+		font-size: 12px;
+	}
+
+	.skl-hero {
+		min-height: 0;
+	}
+	.skl-hero::after {
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 30%, rgba(0, 0, 0, 0.55) 100%);
+	}
+	.skl-hero__inner {
+		padding-top: 130px;
+		padding-bottom: 60px;
+	}
+	.skl-hero__title {
+		margin-top: 24px;
+	}
+	.skl-btns {
+		flex-direction: column;
+		align-self: stretch;
+		gap: 12px;
+		margin-top: 32px;
+	}
+	.skl-btns .sk-btn {
+		width: 100%;
+		white-space: normal;
+	}
+
+	.skl-stats .sk-stats {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+	.sk-scope .skl-stats .sk-stat {
+		padding: 24px 24px 24px 20px;
+		gap: 16px;
+	}
+	.sk-scope .skl-stats .sk-stat__num {
+		font-size: 40px;
+	}
+	.sk-scope .skl-stats .sk-stat:not(:first-child) {
+		border-top-width: 0;
+	}
+
+	.sk-section.skl-duo,
+	.skl-store {
+		padding: 48px 0;
+	}
+	.skl-card {
+		padding: 24px;
+		gap: 24px;
+	}
+	.sk-scope .skl-card__title {
+		font-size: 22px;
+	}
+	.sk-scope .skl-card__text,
+	.sk-scope .skl-plus__text {
+		font-size: 16px;
+	}
+	.sk-scope .skl-card__btn {
+		width: 100%;
+		white-space: normal;
+	}
+
+	.skl-steps {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+		margin-top: 32px;
+	}
+	.sk-scope .skl-step__title {
+		margin-top: 20px;
+		font-size: 22px;
+	}
+	.sk-scope .skl-step__text {
+		margin-top: 12px;
+		font-size: 16px;
+	}
+	.sk-scope .skl-plus__item {
+		padding: 20px;
+	}
+	.sk-scope .skl-plus__title {
+		font-size: 20px;
+	}
+	.sk-scope .skl-plus__text {
+		margin-top: 12px;
+	}
+	.sk-scope .skl-store__btn {
+		width: 100%;
+		white-space: normal;
+	}
+
+	.sk-scope .skl-why__img {
+		display: none;
+	}
+	.sk-scope .skl-why .skl-title {
+		max-width: none;
+	}
+	.skl-why__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		margin-top: 24px;
+	}
+	.skl-why__item {
+		padding: 24px 0 24px 20px;
+	}
+	.skl-why__item:nth-child(n)::before {
+		content: none;
+	}
+	.skl-why__item + .skl-why__item {
+		margin-top: 16px;
+	}
+	.sk-scope .skl-why__icon {
+		width: 64px;
+		height: 64px;
+	}
+	.sk-scope .skl-why__title {
+		margin-top: 20px;
+		font-size: 22px;
+	}
+	.sk-scope .skl-why__text {
+		margin-top: 12px;
+		font-size: 16px;
+	}
+
+	.skl-cmp__col {
+		padding: 20px;
+	}
+	.sk-scope .skl-cmp__name {
+		font-size: 22px;
+	}
+	.sk-scope .skl-cmp__img {
+		height: 160px;
+	}
+	.sk-scope .skl-cmp__row dt,
+	.sk-scope .skl-cmp__row dd,
+	.skl-cmp__common {
+		font-size: 16px;
+	}
+	.skl-cmp .skl-center .sk-btn,
+	.skl-series .skl-center .sk-btn,
+	.skl-est .sk-btn {
+		width: 100%;
+		white-space: normal;
+	}
+
+	.sk-section.skl-us {
+		padding: 48px 0;
+	}
+	.skl-us__grid {
+		gap: 28px;
+		margin-top: 28px;
+	}
+	.skl-us__item {
+		gap: 16px;
+	}
+	.skl-us__pic {
+		flex-basis: 96px;
+		width: 96px;
+		height: 96px;
+	}
+	.skl-us__body {
+		gap: 12px;
+	}
+	.sk-scope .skl-us__title {
+		font-size: 20px;
+	}
+	.sk-scope .skl-us__text {
+		font-size: 16px;
+	}
+
+	.skl-series__item {
+		flex-basis: 78%;
+	}
+	.sk-scope .skl-series__price {
+		font-size: 22px;
+	}
+	.sk-scope .skl-series__more {
+		font-size: 18px;
+	}
+
+	.sk-section.skl-est {
+		padding: 48px 0;
+	}
+	.skl-est__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+		margin: 28px 0;
+	}
+	.skl-est__item {
+		padding: 20px 20px 20px 24px;
+	}
+	.sk-scope .skl-est__title {
+		font-size: 20px;
+	}
+	.sk-scope .skl-est__text {
+		font-size: 16px;
+	}
+
+	.skl-obj__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+		margin-top: 28px;
+	}
+	.sk-scope .skl-obj__text {
+		font-size: 16px;
+	}
+
+	.sk-section.skl-faq {
+		padding: 48px 0;
+	}
+	.skl-faq__list {
+		margin-top: 24px;
+	}
+	.sk-scope .skl-faq__q {
+		gap: 12px;
+		padding: 12px 8px 12px 16px;
+		font-size: 17px;
+		line-height: 1.4;
+	}
+	.sk-scope .skl-faq__a {
+		padding: 0 16px 20px;
+		font-size: 16px;
+	}
+
+	.skl-calc {
+		margin-bottom: 40px;
+		padding: 48px 0;
+	}
+	.sk-scope .skl-calc__tel {
+		font-size: 26px;
+	}
+	.skl-form__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+}
+
+@media (max-width: 575px) {
+	.sk-section.skl-duo,
+	.skl-store,
+	.sk-section.skl-us,
+	.sk-section.skl-est,
+	.sk-section.skl-faq,
+	.skl-calc {
+		padding: 40px 0;
+	}
+	.sk-scope .skl-title--big,
+	.sk-scope .skl-hero__title {
+		font-size: 28px;
+	}
+	.skl-hero__inner {
+		padding-top: 110px;
+		padding-bottom: 48px;
+	}
+}

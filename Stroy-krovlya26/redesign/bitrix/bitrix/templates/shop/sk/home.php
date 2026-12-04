@@ -114,7 +114,7 @@ $tabNames = array('sale' => 'Акции', 'recommend' => 'Рекомендуем
 				<p class="sk-lead"><?= sk_home('STEPS_TEXT', '') ?></p>
 			</div>
 			<?php $skList(18, 'stages', 4, array('FIELD_CODE' => array('DETAIL_PICTURE'))); ?>
-			<a class="sk-btn sk-btn--wide" data-fancybox data-type="ajax" data-src="/include/order-call.php" href="javascript:;" onclick="if(window.ym)ym(38770565,'reachGoal','Poluchit_konsultaciyu');"><?= sk_home('STEPS_BTN', 'Получить консультацию') ?></a>
+			<a class="sk-btn sk-btn--wide" data-fancybox data-type="ajax" data-src="/include/order-call.php" href="javascript:;"><?= sk_home('STEPS_BTN', 'Получить консультацию') ?></a>
 		</div>
 	</section>
 
@@ -155,7 +155,7 @@ $tabNames = array('sale' => 'Акции', 'recommend' => 'Рекомендуем
 				</div>
 				<div class="sk-seo__btns">
 					<a class="sk-btn sk-btn--wide sk-js-scroll" href="#sk-calc"><?= sk_home('SEO_BTN_CALC', 'Получить расчет кровли') ?></a>
-					<a class="sk-btn sk-btn--dark" href="<?= sk_home('SEO_PRICE_LINK', '/prays-listy/') ?>"><?= sk_home('SEO_BTN_PRICE', 'Скачать прайс') ?> <img src="<?= SK_PATH ?>/img/ic-arrow-down.svg" alt="" width="24" height="24"></a>
+					<a class="sk-btn sk-btn--dark" href="<?= sk_home('SEO_PRICE_LINK', '/prays-listy/') ?>"><?= sk_home('SEO_BTN_PRICE', 'Скачать прайс') ?><img src="<?= SK_PATH ?>/img/ic-arrow-down.svg" alt="" width="24" height="24"></a>
 				</div>
 			</div>
 			<?php $GLOBALS['skPromoFilter'] = array('PROPERTY_TYPE_VALUE' => 'Акция'); // акции = статьи с типом «Акция», как на старой главной

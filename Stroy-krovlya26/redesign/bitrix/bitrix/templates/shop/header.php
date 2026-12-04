@@ -43,19 +43,24 @@ if (!headers_sent()) {
 	<link href="<?=SK_PATH?>/css/sk.css?v=<?=SK_V?>" rel="stylesheet" type="text/css">
 	<link href="<?=SK_PATH?>/css/sk-bx.css?v=<?=SK_V?>" rel="stylesheet" type="text/css">
 	<link href="<?=SK_PATH?>/css/sk-inner.css?v=<?=SK_V?>" rel="stylesheet" type="text/css">
+	<?if (defined("SK_LANDING")):?><link href="<?=SK_PATH?>/css/sk-landing.css?v=<?=filemtime(__DIR__ . "/sk/css/sk-landing.css")?>" rel="stylesheet" type="text/css"><?endif;?>
 	<?endif;?>
 	<meta name="google-site-verification" content="-mSbv4-bI-MQ3P5hdPgv1RmB_NBeu3-mJfiC--3E2xc">
 	<meta name="yandex-verification" content="258f6b5fedd4c3ff" />
 
+	<?if (defined("SK_LANDING")):?>
+	<script>/* посадочные: чат и reCAPTCHA — после первого действия посетителя (скорость PageSpeed) */(function(){var done=false,ev=["scroll","touchstart","mousemove","keydown"];function add(src){var s=document.createElement("script");s.src=src;s.async=true;document.head.appendChild(s);}function go(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,go);});add("//code-ya.jivosite.com/widget/yfmu4jTwc2");if(!window.grecaptcha&&window.SK_RECAPTCHA_KEY)add("https://www.google.com/recaptcha/api.js?render="+encodeURIComponent(window.SK_RECAPTCHA_KEY));}ev.forEach(function(e){addEventListener(e,go,{passive:true});});})();</script>
+	<?else:?>
 	<script src="//code-ya.jivosite.com/widget/yfmu4jTwc2" async></script>
+	<?endif;?>
 	<script type="application/ld+json">
 	{
 	 "@context": "https://schema.org",
 	 "@type": "LocalBusiness",
 	 "name": "\u0421\u0442\u0440\u043e\u0439-\u041a\u0440\u043e\u0432\u043b\u044f",
 	 "url": "https://stroy-krovlya26.ru/",
-	 "logo": "https://stroy-krovlya26.ru/bitrix/templates/shop/images/logo.png",
-	 "image": "https://stroy-krovlya26.ru/bitrix/templates/shop/images/logo.png",
+	 "logo": "https://stroy-krovlya26.ru/bitrix/templates/shop/sk/img/logo.png",
+	 "image": "https://stroy-krovlya26.ru/bitrix/templates/shop/sk/img/logo.png",
 	 "telephone": "+7 (8652) 33-40-41",
 	 "email": "info@stroy-krovlya26.ru",
 	 "priceRange": "RUB",
@@ -88,7 +93,7 @@ if (!headers_sent()) {
 </head> 
 <body>
 <div id="panel"><?$APPLICATION->ShowPanel();?></div>
-<div class="Holder<?=SK_NEW ? ' sk-on' : ''?> <?if ($GLOBALS["APPLICATION"]->GetCurPage() != "/"):?> Cont<?if(CSite::InDir('/catalog/')):?> CatalogPage<?endif;?><?endif;?>">
+<div class="Holder<?=SK_NEW ? ' sk-on' : ''?><?if ($GLOBALS["APPLICATION"]->GetCurPage() != "/" && !defined("SK_LANDING")):?> Cont<?if(CSite::InDir('/catalog/')):?> CatalogPage<?endif;?><?endif;?>">
  <div id="Blocks<?if ($GLOBALS["APPLICATION"]->GetCurPage() == "/kontakty/"):?>Contacts<?endif;?>">
  	<div class="SiteHolder">
 			<div class="Block">
@@ -452,11 +457,11 @@ if (!headers_sent()) {
 					</div>
 				</div>
 			</div>
-			<?if ($GLOBALS["APPLICATION"]->GetCurPage() != "/"):?>
+			<?if ($GLOBALS["APPLICATION"]->GetCurPage() != "/" && !defined("SK_LANDING")):?>
 			<?if (SK_NEW):?>
 			<div class="sk-scope sk-pagehead"><div class="sk-container">
 				<?$APPLICATION->IncludeComponent("bitrix:breadcrumb", "sk", array("START_FROM" => "1", "PATH" => "", "SITE_ID" => "s1"), false, array("HIDE_ICONS" => "Y"));?>
-				<?$skH = $APPLICATION->GetCurPage() == "/404.php" ? "p" : "h1"; // на 404 свой h1 в контенте ?>
+				<?$skH = ($APPLICATION->GetCurPage() == "/404.php" || defined("SK_404_INPLACE")) ? "p" : "h1"; // на 404 свой h1 в контенте ?>
 				<<?=$skH?> class="sk-page__title"><?$APPLICATION->ShowTitle(false);?></<?=$skH?>>
 			</div></div>
 			<?else:?>

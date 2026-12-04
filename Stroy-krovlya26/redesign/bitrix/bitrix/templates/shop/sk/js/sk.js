@@ -103,11 +103,13 @@
 			if (!this.checked) ok = false;
 		});
 		if (!ok) { e.preventDefault(); return; }
-		// Формы Битрикса: токен reCAPTCHA и отправка — SubmittingForm из шаблона (jquery.validateform.js)
+		// Цель — только на /include/spasibo.php, не на клик «отправить».
+		var goal = $(this).attr('data-goal') || $(this).data('goal');
+		if (goal) {
+			try { sessionStorage.setItem('sk_metrika_goal', String(goal)); } catch (err) {}
+		}
 		if ($(this).hasClass('sk-js-bxform') && window.SubmittingForm) {
 			e.preventDefault();
-			var goal = $(this).data('goal');
-			if (goal && window.ym) ym(38770565, 'reachGoal', goal);
 			window.SubmittingForm(this);
 		}
 	});

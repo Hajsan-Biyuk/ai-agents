@@ -1,7 +1,7 @@
 <?php if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** Форма «Быстрый расчёт» на новой главной (редизайн 2026). Логика как в order-form: успех → «Спасибо». */
 if (!empty($arResult['MESSAGE'])) {
-	LocalRedirect('/include/spasibo.php');
+	LocalRedirect('/include/spasibo.php?g=poluchit_bistrii_raschet');
 }
 $val = function ($code) use ($arResult) {
 	return isset($_POST['PROPERTY'][$code][0]) && !empty($arResult['ERRORS']) ? htmlspecialcharsbx($_POST['PROPERTY'][$code][0]) : '';

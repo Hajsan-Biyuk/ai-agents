@@ -1,7 +1,7 @@
 <?php if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 /** Новая шапка (редизайн 2026). Подключается из header.php при SK_NEW. */
 global $APPLICATION;
-$skHome = $APPLICATION->GetCurPage() === '/';
+$skHome = $APPLICATION->GetCurPage() === '/' || defined('SK_LANDING'); // посадочные — как главная: шапка поверх первого экрана
 ob_start();
 include $_SERVER['DOCUMENT_ROOT'] . '/include/tel-open.php'; // там же запуск заявок в Telegram — не убирать
 $skTel = trim(strip_tags(ob_get_clean()));

@@ -2,10 +2,22 @@
 
  IncludeTemplateLangFile(__FILE__);
 
- if(defined("ERROR_404") && ERROR_404 == "Y" && $APPLICATION->GetCurPage(true) !='/404.php') LocalRedirect('/404.php');
+ // 404 без редиректа (24.11.2026): статус 404 и страница ошибки на исходном URL. Раньше: LocalRedirect('/404.php') → 302.
+ if (defined("ERROR_404") && ERROR_404 == "Y" && $APPLICATION->GetCurPage(true) != '/404.php' && !defined('SK_404_INPLACE')) {
+	define('SK_404_INPLACE', true);
+	$APPLICATION->RestartBuffer();
+	CHTTP::SetStatus('404 Not Found');
+	$APPLICATION->arAdditionalChain = array();
+	$APPLICATION->SetTitle('404 Not Found');
+	$APPLICATION->SetPageProperty('title', '404 Not Found');
+	$APPLICATION->SetPageProperty('description', '');
+	$APPLICATION->SetPageProperty('robots', 'noindex, nofollow');
+	include __DIR__ . '/header.php';
+	include $_SERVER['DOCUMENT_ROOT'] . '/include/sk_404_body.php';
+ }
 
  ?>
- <?if ($GLOBALS["APPLICATION"]->GetCurPage() != "/"):?> 
+ <?if ($GLOBALS["APPLICATION"]->GetCurPage() != "/" && !defined("SK_LANDING")):?> 
 					<?if ($GLOBALS["APPLICATION"]->GetCurPage() == "/catalog/" || $GLOBALS["APPLICATION"]->GetCurPage() == "/cart/" || $GLOBALS["APPLICATION"]->GetCurPage() == "/order.php" || $GLOBALS["APPLICATION"]->GetCurPage() == "/brends/" || $GLOBALS["APPLICATION"]->GetCurPage() == "/kontakty/" || $GLOBALS["APPLICATION"]->GetCurPage() == "/stati/" || $GLOBALS["APPLICATION"]->GetCurPage() == "/nashi-obekty/" || $GLOBALS["APPLICATION"]->GetCurPage() == "/aktsii/"):?> 
 					<?else:?> 
 							</div>
