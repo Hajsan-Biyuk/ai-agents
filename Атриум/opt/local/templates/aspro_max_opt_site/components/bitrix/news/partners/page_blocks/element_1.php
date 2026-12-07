@@ -1,5 +1,6 @@
 <? // link goods?>
 <?$arParams['DETAIL_LINKED_GOODS_SLIDER'] = 'N'; // 03.12 п.3 правок: товары бренда сеткой как в каталоге (с «Загрузить ещё»), а не слайдером — независимо от настройки в /info/brands/index.php?>
+<?$arParams['DEPTH_LEVEL_BRAND'] = 3; // 07.12 п.23: вкладки разделов и для 3-го уровня (Унитазы → Подвесные/Напольные, Сифоны), в /info/brands/index.php стоит 2?>
 <?if($arParams["SHOW_LINKED_PRODUCTS"] == "Y" && strlen($arParams["LINKED_PRODUCTS_PROPERTY"])):?>
 	<?
 	
