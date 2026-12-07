@@ -3844,3 +3844,7 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 .swiper--catalog .item_info > .item_info--bottom_block {display: flex; flex: 1 1 auto; flex-direction: column;}
 .swiper--catalog .item_info--bottom_block > .product_id_wrapper {margin-bottom: 12px;}
 .swiper--catalog .item_info--bottom_block > .cost {margin-top: auto !important;}
+
+/* 07.12 страница бренда: товары сразу под крошками — без пустого блока «похожие» (65px) и большого отступа над «Товары … в нашем магазине» */
+.detail.partners .card-related:not(:has(.card-tab-related > *)) {margin-top: 0;}
+.detail.partners .ordered-block.goods {margin-top: 30px;}
