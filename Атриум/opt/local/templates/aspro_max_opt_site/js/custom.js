@@ -540,6 +540,9 @@ $(document).on('click', '.opt-cat--all', function(e){
 	if(!$td.length || !$td.is(':visible')) return; // телефон: обычная ссылка на /catalog/
 	e.preventDefault();
 	window.scrollTo(0, 0);
+	optMenuPin($td);
+});
+function optMenuPin($td){
 	$td.trigger('mouseenter'); // штатное открытие темы (анимация, затемнение) — до закрепления, иначе тема не запускает подменю
 	$('body').addClass('opt-menu-pinned');
 	if(typeof InitMenuNavigationAim === 'function') InitMenuNavigationAim(); // наведение на раздел слева → подразделы справа
@@ -550,7 +553,7 @@ $(document).on('click', '.opt-cat--all', function(e){
 		$first.find('> a').addClass('colored_theme_text').removeClass('dark_link');
 		$content.find('.parent-items').hide().eq(0).show();
 	}
-});
+}
 function optMenuUnpin(){
 	if(!$('body').hasClass('opt-menu-pinned')) return;
 	$('body').removeClass('opt-menu-pinned menu-hovered');
@@ -598,10 +601,22 @@ $(function(){
 	});
 });
 
-// п.8 правок 03.12: клик по «Каталогу» в шапке открывает мега-меню (как наведение), а не уводит на /catalog/
+// Каталог в шапке открывается только кликом (07.12): клик открывает и закрепляет мега-меню, повторный клик / крестик / Esc / затемнение — закрывают.
+// Наведение мыши на «Каталог» до обработчика темы (mouseenter, делегирован с document) не доходит; внутри открытого меню наведение на разделы работает как раньше.
 $(document).on('click', '.menu-row .mega-menu td.catalog.wide_menu > .wrap > a.dropdown-toggle', function (e) {
 	e.preventDefault();
-	$(this).closest('td').trigger('mouseenter');
+	if ($('body').hasClass('opt-menu-pinned')) {
+		optMenuUnpin();
+	} else {
+		optMenuPin($(this).closest('td'));
+	}
+});
+$(function () {
+	$('.menu-row .mega-menu td.catalog.wide_menu').on('mouseover mouseout', function (e) {
+		if (!e.isTrigger && !$(e.target).closest('.dropdown-menu').length) {
+			e.stopPropagation();
+		}
+	});
 });
 
 // Ссылка с #props/#desc на карточку: Аспро (main.js) считает позицию вкладок до того, как карточка дорисуется
