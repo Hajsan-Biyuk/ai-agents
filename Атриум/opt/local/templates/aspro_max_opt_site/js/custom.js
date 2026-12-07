@@ -603,3 +603,16 @@ $(document).on('click', '.menu-row .mega-menu td.catalog.wide_menu > .wrap > a.d
 	e.preventDefault();
 	$(this).closest('td').trigger('mouseenter');
 });
+
+// Ссылка с #props/#desc на карточку: Аспро (main.js) считает позицию вкладок до того, как карточка дорисуется
+// (высота падает ~на 1000px) — прокрутка уезжала в футер. Перехватываем его анимацию и пересчитываем цель на каждом шаге.
+$(window).on('hashchange', function () {
+	var hash = location.hash;
+	var $tabs = $('.ordered-block .tabs');
+	var hasTab = $tabs.find('.nav a').filter(function () { return this.getAttribute('href') === hash; }).length;
+	if (!hash || !hasTab) {
+		return;
+	}
+	var target = function () { return $tabs.offset().top - 90; };
+	$('html, body').stop().animate({scrollTop: target()}, {duration: 400, step: function (now, fx) { fx.end = target(); }});
+});
