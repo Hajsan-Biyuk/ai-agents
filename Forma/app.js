@@ -19,6 +19,7 @@ import {
   dose,
   e1rm,
   isBar,
+  isDb,
   metrics,
   phase,
   suggest,
@@ -465,7 +466,7 @@ function card(it, i) {
           (s, k) => `<div class="set ${s.ok ? 'ok' : ''}">
           <button class="chk" data-act="set" data-k="${it.key}" data-i="${k}" aria-pressed="${!!s.ok}" aria-label="Подход ${k + 1}">${s.ok ? '✓' : k + 1}</button>
           <label><input data-k="${it.key}" data-i="${k}" data-f="w" type="number" inputmode="decimal" step="0.5" min="0" max="500"
-            value="${s.w ?? ''}" placeholder="${sg.w ?? '—'}" aria-label="Вес, подход ${k + 1}"><span>кг</span></label>
+            value="${s.w ?? ''}" placeholder="${sg.w ?? '—'}" aria-label="Вес${isDb(it.id) ? ' одной гантели' : ''}, подход ${k + 1}"><span>кг</span></label>
           <label><input data-k="${it.key}" data-i="${k}" data-f="r" type="number" inputmode="numeric" min="0" max="100"
             value="${s.r ?? ''}" placeholder="${topOf(ds)}" aria-label="Повторы, подход ${k + 1}"><span>повт</span></label>
         </div>`,
@@ -498,6 +499,7 @@ function card(it, i) {
           : ''
       }
       ${tech ? `<details class="tech"><summary>Техника</summary><ol>${tech.map((t) => `<li>${t}</li>`).join('')}</ol></details>` : ''}
+      ${isDb(it.id) ? '<p class="sets-cap">Вес — одной гантели</p>' : ''}
       <div class="sets">${rows}</div>
     </div>
   </article>`;

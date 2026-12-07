@@ -362,6 +362,26 @@ const BAR = new Set([
   'Barbell_Glute_Bridge',
 ]);
 export const isBar = (id) => BAR.has(id);
+// Упражнения с гантелями: вес вводится за одну гантель (шаг прогрессии рассчитан на неё).
+const DB = new Set([
+  'Stiff-Legged_Dumbbell_Deadlift',
+  'Dumbbell_Lunges',
+  'Split_Squat_with_Dumbbells',
+  'Dumbbell_Bench_Press',
+  'Incline_Dumbbell_Press',
+  'Dumbbell_Shoulder_Press',
+  'Arnold_Dumbbell_Press',
+  'Dumbbell_Flyes',
+  'Incline_Dumbbell_Flyes',
+  'One-Arm_Dumbbell_Row',
+  'Side_Lateral_Raise',
+  'One-Arm_Incline_Lateral_Raise',
+  'Seated_Bent-Over_Rear_Delt_Raise',
+  'Dumbbell_Alternate_Bicep_Curl',
+  'Hammer_Curls',
+  'Seated_Triceps_Press',
+]);
+export const isDb = (id) => DB.has(id);
 
 export const e1rm = (w, r) => Math.round(w * (1 + r / 30) * 10) / 10; // формула Эпли
 

@@ -571,6 +571,12 @@ input::-webkit-inner-spin-button {
   margin-top: 4px;
 }
 
+.sets-cap {
+  margin: 4px 0 -2px;
+  color: var(--mu);
+  font-size: 12px;
+}
+
 .set {
   display: grid;
   grid-template-columns: 44px 1fr 1fr;
