@@ -3833,3 +3833,9 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 @media (max-width:1399px) {body .opt-novinki .catalog_block.items {grid-template-columns: repeat(4, minmax(0, 1fr));}}
 @media (max-width:991px) {body .opt-novinki .catalog_block.items {grid-template-columns: repeat(3, minmax(0, 1fr));}}
 @media (max-width:767px) {body .opt-novinki .catalog_block.items {grid-template-columns: repeat(2, minmax(0, 1fr));}}
+
+/* Карточки в слайдерах каталога («Новинки» и др.): цена и «В корзину» на одной линии при разной длине названия (07.12) */
+.swiper--catalog .swiper-slide {display: flex; height: auto;}
+.swiper--catalog .swiper-slide > .catalog_item_wrapp {display: flex; flex-direction: column; width: 100%;}
+.swiper--catalog .catalog_item_wrapp > .inner_wrap {display: flex; flex: 1 1 auto; flex-direction: column;}
+.swiper--catalog .inner_wrap > .item_info {flex: 1 1 auto; justify-content: space-between;}
