@@ -3838,4 +3838,9 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 .swiper--catalog .swiper-slide {display: flex; height: auto;}
 .swiper--catalog .swiper-slide > .catalog_item_wrapp {display: flex; flex-direction: column; width: 100%;}
 .swiper--catalog .catalog_item_wrapp > .inner_wrap {display: flex; flex: 1 1 auto; flex-direction: column;}
-.swiper--catalog .inner_wrap > .item_info {flex: 1 1 auto; justify-content: space-between;}
+/* 07.12 п.32 «уменьшить пропуски»: описание сразу под названием (название всегда в 3 строки), вниз прижаты только цена и кнопка */
+.swiper--catalog .inner_wrap > .item_info {flex: 1 1 auto; gap: 8px;}
+.swiper--catalog .item_info .item-title {height: 4.2em !important; margin: 0 !important;}
+.swiper--catalog .item_info > .item_info--bottom_block {display: flex; flex: 1 1 auto; flex-direction: column;}
+.swiper--catalog .item_info--bottom_block > .product_id_wrapper {margin-bottom: 12px;}
+.swiper--catalog .item_info--bottom_block > .cost {margin-top: auto !important;}
