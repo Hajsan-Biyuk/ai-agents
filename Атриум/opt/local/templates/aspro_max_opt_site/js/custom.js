@@ -616,3 +616,12 @@ $(window).on('hashchange', function () {
 	var target = function () { return $tabs.offset().top - 90; };
 	$('html, body').stop().animate({scrollTop: target()}, {duration: 400, step: function (now, fx) { fx.end = target(); }});
 });
+
+// Заход по ссылке с #props (так ведёт большинство внешних ссылок): страница открывается сверху, вкладка «Характеристики» открыта.
+// custom.js грузится в <head> — убираем хеш до того, как браузер прыгнет к блоку, вкладку включаем после загрузки.
+if (location.hash === '#props' && window.history && history.replaceState) {
+	history.replaceState(history.state, '', location.pathname + location.search);
+	$(function () {
+		$('.ordered-block .tabs .nav a').filter(function () { return this.getAttribute('href') === '#props'; }).trigger('click');
+	});
+}
