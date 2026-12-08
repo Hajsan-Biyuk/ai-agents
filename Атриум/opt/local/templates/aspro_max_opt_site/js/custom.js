@@ -266,6 +266,14 @@ navigation: {
       }
     }
   });
+  // стрелки только если товаров больше, чем видно в ряд (08.12: «Новинки» раздела, 8 в ряд на ПК)
+  const toggleNav = function() {
+    const hide = swiper.slides.length <= swiper.params.slidesPerView;
+    wrapper.querySelectorAll('.btn-swipe').forEach(function(b) { b.classList.toggle('opt-nav-hidden', hide); });
+  };
+  toggleNav();
+  swiper.on('breakpoint', toggleNav);
+  swiper.on('resize', toggleNav);
 });
 
 document.querySelectorAll('.swiper--vertical').forEach(function(element) {

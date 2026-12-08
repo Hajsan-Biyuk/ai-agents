@@ -3869,3 +3869,4 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 	.section-catalog.opt-section--new .image_wrapper_block img {max-height: 170px;}
 	.section-catalog.opt-section--new .title-section {font-size: 20px;}
 }
+.swiper-catalog-wrapper .btn-swipe.opt-nav-hidden {display: none !important;}
