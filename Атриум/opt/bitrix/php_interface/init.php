@@ -120,6 +120,11 @@ class CSendOrderTable {
     $arFields["FULL_ADDRESS"] = $full_address;   
 
     $arFields["PHONE"] =  $phone;
+    if (empty($buyer["INN"])) { // ИНН не ввели при оформлении — берём из регистрации
+        $orderUser = CUser::GetList("id", "asc", array("ID" => (int) $arOrder["USER_ID"]), array("SELECT" => array("UF_INN"), "FIELDS" => array("ID")))->Fetch();
+        $inn = $orderUser ? trim((string) $orderUser["UF_INN"]) : "";
+        $buyer["INN"] = "ИНН: " . ($inn !== "" ? htmlspecialchars($inn) : "не указан");
+    }
     $arFields["BUYER_INFO"] = implode("<br>", array_filter(array($buyer["COMPANY"] ?? "", $buyer["INN"] ?? "", $buyer["PHONE"] ?? "")));
 
     //-- получаем название платежной системы   
