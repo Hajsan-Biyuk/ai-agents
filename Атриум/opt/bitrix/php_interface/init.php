@@ -65,9 +65,14 @@ class CSendOrderTable {
     $address = "";
     $rz = '';
     $p = '';
-    $u = '';        
+    $u = '';
+    $buyer = array(); // опт, п.43: данные покупателя в письме — только заполненные
     while ($arProps = $order_props->Fetch())
     {
+      if (in_array($arProps["CODE"], array("COMPANY", "INN", "PHONE"), true) && trim($arProps["VALUE"]) !== "")
+      {
+         $buyer[$arProps["CODE"]] = $arProps["NAME"] . ": " . htmlspecialchars(trim($arProps["VALUE"]));
+      }
       if ($arProps["CODE"] == "PHONE")
       {
          $phone = htmlspecialchars($arProps["VALUE"]);
@@ -115,6 +120,7 @@ class CSendOrderTable {
     $arFields["FULL_ADDRESS"] = $full_address;   
 
     $arFields["PHONE"] =  $phone;
+    $arFields["BUYER_INFO"] = implode("<br>", array_filter(array($buyer["COMPANY"] ?? "", $buyer["INN"] ?? "", $buyer["PHONE"] ?? "")));
 
     //-- получаем название платежной системы   
     $arPaySystem = CSalePaySystem::GetByID($arOrder["PAY_SYSTEM_ID"]);
@@ -146,25 +152,21 @@ class CSendOrderTable {
             if ($arBasket['MODULE'] == 'catalog') {
                if ($arProduct = CIBlockElement::GetByID($arBasket['PRODUCT_ID'])->GetNext()) {
                    $url = $arProduct['DETAIL_PAGE_URL'];
-                  if ($arProduct['PREVIEW_PICTURE'] > 0) {
-                     $fileID = $arProduct['PREVIEW_PICTURE'];
-                  } elseif ($arProduct['DETAIL_PICTURE'] > 0) {
-                     $fileID = $arProduct['DETAIL_PICTURE'];
-                  } else {
-                     $fileID = 0;
+                  // опт, п.43 (08.12.2026): анонс → детальная → первое доп. фото, нет ни одной — заглушка «Нет фото»
+                  $fileID = (int) ($arProduct['PREVIEW_PICTURE'] ?: $arProduct['DETAIL_PICTURE']);
+                  if (!$fileID) {
+                     $more = CIBlockElement::GetProperty($arProduct['IBLOCK_ID'], $arProduct['ID'], 'sort', 'asc', array('CODE' => 'MORE_PHOTO'))->Fetch();
+                     $fileID = $more ? (int) $more['VALUE'] : 0;
                   }
-                  $arPicture = CFile::ResizeImageGet($fileID, array('width' => 90, 'height' => 110));
-                  $arPicture['SIZE'] = getimagesize($_SERVER['DOCUMENT_ROOT'].$arPicture['src']);
-                  
-                  $resRation = CCatalogMeasureRatio::getList(Array(), array('IBLOCK_ID'=>$arProduct['IBLOCK_ID'], 'PRODUCT_ID' => $arBasket['PRODUCT_ID']), false, false, array());
-                  $ar_fields_ration = $resRation->Fetch();
-                  $ratio = $ar_fields['RATIO']; 
-
+                  $arPicture = $fileID ? CFile::ResizeImageGet($fileID, array('width' => 90, 'height' => 110)) : false;
+                  if ($arPicture && is_file($_SERVER['DOCUMENT_ROOT'].$arPicture['src'])) {
+                     $arPicture['SIZE'] = getimagesize($_SERVER['DOCUMENT_ROOT'].$arPicture['src']);
+                  } else {
+                     $arPicture = array('src' => '/local/templates/aspro_max_opt_site/images/no_photo_medium.png', 'SIZE' => array(90, 90));
+                  }
                }
-
-
-
             }
+            $ratio = $arBasket['MEASURE_NAME'] ?: 'шт'; // единица из корзины, раньше было пусто: «1 .»
             $arFields['ORDER_LIST'] .= '<tr valign="top">'
                                  . '<td>'.($arPicture ? '<img src="https://'.$GLOBALS['SERVER_NAME'].(str_replace(array('+', ' '), '%20', $arPicture['src'])).'" width="'.$arPicture['SIZE'][0].'" height="'.$arPicture['SIZE'][1].'" alt="">' : '').'</td>'
                                  . '<td><a href="https://'.$GLOBALS['SERVER_NAME'].$url.'">'.$arBasket['NAME'].'</a></td>'

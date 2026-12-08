@@ -17,6 +17,7 @@ if(removeChild){
     this.totalInfoBlockNode.appendChild(BX.create("div",{props:{className:"total-delivery-info font_xs"},text:curDeliveryTotal}))}},
     
     showTotalPaymentInfo:function(){
+        return; // опт, п.43 (08.12.2026): способ оплаты в итоге не показываем — один «Счет», выбирать нечего
         const currentPaySystem=this.getSelectedPaySystem();
         currentPaySystem&&this.totalInfoBlockNode.appendChild(
             this.createTotalScrollInfo(
