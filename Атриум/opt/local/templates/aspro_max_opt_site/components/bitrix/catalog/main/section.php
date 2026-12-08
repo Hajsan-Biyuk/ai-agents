@@ -430,8 +430,8 @@ $APPLICATION->IncludeComponent(
 );
 ?>
 <?if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();?>
-<?// ТЗ п.12: вверху раздела вместо товаров со скидкой — «Новинки»: последние добавленные товары раздела, от новых к старым.
-// Флажок раздела «Скрыть блок «Новинки» (опт)» (UF_OPT_HIDE_NEW) — действует на раздел и все вложенные.
+<?// ТЗ п.12 + правки 27.11 п.14: блок NEW вверху раздела. Товары, выбранные у раздела в поле «Товары в блоке NEW (опт)» (UF_OPT_NEW_ITEMS);
+// не выбраны — последние добавленные товары раздела с фото. Флажок «Скрыть блок «Новинки» (опт)» (UF_OPT_HIDE_NEW) — на раздел и все вложенные.
 $bOptHideNew = false;
 if ($arResult['VARIABLES']['SECTION_ID'] > 0) {
 	$arChainIds = [];
@@ -441,14 +441,16 @@ if ($arResult['VARIABLES']['SECTION_ID'] > 0) {
 }
 if ($arResult['VARIABLES']['SECTION_ID'] > 0 && !$bOptHideNew && !CMax::checkAjaxRequest()) {
 	include $_SERVER["DOCUMENT_ROOT"]."/catalog/_catalog_param.php";
-	$GLOBALS['arOptNewFilter'] = [['LOGIC' => 'OR', '!PREVIEW_PICTURE' => false, '!DETAIL_PICTURE' => false]];
-	$APPLICATION->IncludeComponent("bitrix:catalog.section", "opt-new-mini", array_merge($_catalog_param, [
-		"SECTION_ID" => $arResult['VARIABLES']['SECTION_ID'],
-		"SHOW_ALL_WO_SECTION" => "N",
+	$arOptNewSect = CIBlockSection::GetList([], ['IBLOCK_ID' => $arParams['IBLOCK_ID'], 'ID' => $arResult['VARIABLES']['SECTION_ID']], false, ['ID', 'UF_OPT_NEW_ITEMS'])->Fetch();
+	$arOptNewIds = array_values(array_filter(array_map('intval', (array)($arOptNewSect['UF_OPT_NEW_ITEMS'] ?? []))));
+	$GLOBALS['arOptNewFilter'] = $arOptNewIds ? ['ID' => $arOptNewIds] : [['LOGIC' => 'OR', '!PREVIEW_PICTURE' => false, '!DETAIL_PICTURE' => false]];
+	$APPLICATION->IncludeComponent("bitrix:catalog.section", "opt-new-cards", array_merge($_catalog_param, [
+		"SECTION_ID" => $arOptNewIds ? "" : $arResult['VARIABLES']['SECTION_ID'],
+		"SHOW_ALL_WO_SECTION" => $arOptNewIds ? "Y" : "N",
 		"FILTER_NAME" => "arOptNewFilter",
-		"PAGE_ELEMENT_COUNT" => 6,
+		"PAGE_ELEMENT_COUNT" => $arOptNewIds ? 20 : 12,
 		"PROPERTY_CODE" => [],
-	]), false, ['HIDE_ICONS' => 'Y']);
+	] + ($arOptNewIds ? ["ELEMENT_SORT_FIELD" => "SORT", "ELEMENT_SORT_ORDER" => "ASC"] : [])), false, ['HIDE_ICONS' => 'Y']);
 }?>
 	<?if($arResult['VARIABLES']['SECTION_ID'] == 256 || $arResult['VARIABLES']['SECTION_ID'] == 548 || $arResult['VARIABLES']['SECTION_ID'] == 544):?>
 		<div class="section-top-catalog-control iq-catalog-head j-cat-center">
