@@ -47,6 +47,9 @@ if($arResult){
 			}
 			if ($bShowCatalogSubsections) {
 				$arSubSections = CMax::getChainNeighbors($NextSectionID, $arItem['LINK']);
+				require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/opt_empty_sections.php';
+				$optEmptyUrls = atriumOptEmptySectionUrls(); // пустые разделы в выпадашке не показываем (аудит 08.12)
+				$arSubSections = array_filter($arSubSections, fn($s) => !isset($optEmptyUrls[$s['LINK']]));
 			}
 		}
 

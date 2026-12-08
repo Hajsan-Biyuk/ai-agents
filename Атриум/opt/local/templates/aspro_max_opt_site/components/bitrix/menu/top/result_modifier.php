@@ -17,7 +17,9 @@ if (!function_exists('atriumOptCatalogMenu')) {
 		$cache = \Bitrix\Main\Data\Cache::createInstance();
 		// на опте управляемый кеш выключен — тег iblock_id_80 не сбрасывается; ключ меняется при любом сохранении раздела
 		$changed = (string)\Bitrix\Main\Application::getConnection()->queryScalar('SELECT MAX(TIMESTAMP_X) FROM b_iblock_section WHERE IBLOCK_ID = 80');
-		if ($cache->initCache(3600, 'atrium_opt_catalog_menu_v5_' . md5($changed), '/atrium_opt_menu')) {
+		require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/opt_empty_sections.php';
+		$emptyIds = atriumOptEmptySectionIds(80); // разделы без активных товаров в меню не показываем (аудит 08.12)
+		if ($cache->initCache(3600, 'atrium_opt_catalog_menu_v6_' . md5($changed . implode(',', $emptyIds)), '/atrium_opt_menu')) {
 			return $cache->getVars();
 		}
 		$cache->startDataCache();
@@ -41,7 +43,7 @@ if (!function_exists('atriumOptCatalogMenu')) {
 		$tree = [];
 		$rs = CIBlockSection::GetList(
 			['LEFT_MARGIN' => 'ASC'],
-			['IBLOCK_ID' => 80, 'ACTIVE' => 'Y', 'GLOBAL_ACTIVE' => 'Y', '<=DEPTH_LEVEL' => 3],
+			['IBLOCK_ID' => 80, 'ACTIVE' => 'Y', 'GLOBAL_ACTIVE' => 'Y', '<=DEPTH_LEVEL' => 3] + ($emptyIds ? ['!ID' => $emptyIds] : []),
 			false,
 			['ID', 'NAME', 'CODE', 'PICTURE', 'UF_MENU_PICTURE', 'DEPTH_LEVEL', 'IBLOCK_SECTION_ID', 'SECTION_PAGE_URL']
 		);

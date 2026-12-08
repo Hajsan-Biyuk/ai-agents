@@ -1,6 +1,7 @@
 <?
 if(!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 $aMenuLinksExt = array();
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/opt_empty_sections.php'; // пустые разделы не показывать в меню (аудит 08.12)
 
 if($arMenuParametrs = CMax::GetDirMenuParametrs(__DIR__))
 {
@@ -9,7 +10,7 @@ if($arMenuParametrs = CMax::GetDirMenuParametrs(__DIR__))
 	$arExtParams = array(
 		'IBLOCK_ID' => $iblock_id,
 		'MENU_PARAMS' => $arMenuParametrs,
-		'SECTION_FILTER' => array(),	// custom filter for sections (through array_merge)
+		'SECTION_FILTER' => ($emptyIds = atriumOptEmptySectionIds($iblock_id)) ? array('!ID' => $emptyIds) : array(),	// custom filter for sections (through array_merge)
 		'SECTION_SELECT' => array(),	// custom select for sections (through array_merge)
 		'ELEMENT_FILTER' => array(),	// custom filter for elements (through array_merge)
 		'ELEMENT_SELECT' => array(),	// custom select for elements (through array_merge)

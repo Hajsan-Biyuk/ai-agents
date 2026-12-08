@@ -1,4 +1,8 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
+require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/php_interface/opt_empty_sections.php';
+// разделы без активных товаров не показываем (аудит 08.12)
+$optEmpty = array_flip(atriumOptEmptySectionIds((int)$arParams['IBLOCK_ID']));
+$arResult['SECTIONS'] = array_values(array_filter($arResult['SECTIONS'], fn($s) => !isset($optEmpty[(int)$s['ID']])));
 // Картинка плашки: картинка раздела, а если её нет — фото первого товара раздела (у разделов опта картинок нет).
 foreach ($arResult['SECTIONS'] as &$arSection) {
 	$fileId = (int)($arSection['PICTURE']['ID'] ?? $arSection['PICTURE'] ?? 0);
