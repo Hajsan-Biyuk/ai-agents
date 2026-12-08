@@ -285,6 +285,15 @@ foreach ($this->basketItems as $row)
 		$hideDetailPicture = true;
 		$rowData['IMAGE_URL'] = $row['DETAIL_PICTURE_SRC'];
 	}
+	elseif (function_exists('atriumOptExtraPictureId')) // опт: фото только в доп. фото или «Файлах» — как в карточке
+	{
+		$extraPictureId = atriumOptExtraPictureId(CIBlockElement::GetIBlockByID($row['PRODUCT_ID']), $row['PRODUCT_ID']);
+		if ($extraPictureId)
+		{
+			$extraPicture = CFile::ResizeImageGet($extraPictureId, array('width' => 220, 'height' => 220));
+			$rowData['IMAGE_URL'] = $extraPicture['src'];
+		}
+	}
 
 	if (!empty($row['SKU_DATA']))
 	{

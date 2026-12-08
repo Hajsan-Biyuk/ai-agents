@@ -152,11 +152,10 @@ class CSendOrderTable {
             if ($arBasket['MODULE'] == 'catalog') {
                if ($arProduct = CIBlockElement::GetByID($arBasket['PRODUCT_ID'])->GetNext()) {
                    $url = $arProduct['DETAIL_PAGE_URL'];
-                  // опт, п.43 (08.12.2026): анонс → детальная → первое доп. фото, нет ни одной — заглушка «Нет фото»
+                  // опт, п.43 (08.12.2026): анонс → детальная → доп. фото / «Файлы», нет ни одной — заглушка «Нет фото»
                   $fileID = (int) ($arProduct['PREVIEW_PICTURE'] ?: $arProduct['DETAIL_PICTURE']);
                   if (!$fileID) {
-                     $more = CIBlockElement::GetProperty($arProduct['IBLOCK_ID'], $arProduct['ID'], 'sort', 'asc', array('CODE' => 'MORE_PHOTO'))->Fetch();
-                     $fileID = $more ? (int) $more['VALUE'] : 0;
+                     $fileID = atriumOptExtraPictureId($arProduct['IBLOCK_ID'], $arProduct['ID']);
                   }
                   $arPicture = $fileID ? CFile::ResizeImageGet($fileID, array('width' => 90, 'height' => 110)) : false;
                   if ($arPicture && is_file($_SERVER['DOCUMENT_ROOT'].$arPicture['src'])) {

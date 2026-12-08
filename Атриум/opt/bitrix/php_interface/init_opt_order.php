@@ -43,3 +43,19 @@ function atriumOptFillOrderProps(&$arUserResult, $request, &$arParams, &$arResul
         }
     }
 }
+
+// Опт (08.12.2026): фото товара для корзины и письма о заказе, когда нет анонса и детальной —
+// доп. фото, затем первая картинка из «Файлов» (их же показывает карточка, см. init_files_to_more_photo.php).
+function atriumOptExtraPictureId($iblockId, $productId)
+{
+    foreach (["MORE_PHOTO", "FILES"] as $code) {
+        $res = CIBlockElement::GetProperty($iblockId, $productId, ["sort" => "asc"], ["CODE" => $code]);
+        while ($p = $res->Fetch()) {
+            $file = (int) $p["VALUE"] > 0 ? CFile::GetFileArray($p["VALUE"]) : false;
+            if ($file && strpos($file["CONTENT_TYPE"], "image/") === 0) {
+                return (int) $p["VALUE"];
+            }
+        }
+    }
+    return 0;
+}
