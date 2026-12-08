@@ -3848,3 +3848,24 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 /* 07.12 страница бренда: товары сразу под крошками — без пустого блока «похожие» (65px) и большого отступа над «Товары … в нашем магазине» */
 .detail.partners .card-related:not(:has(.card-tab-related > *)) {margin-top: 0;}
 .detail.partners .ordered-block.goods {margin-top: 30px;}
+
+/* 08.12 п.40: «Новинки» в разделе — как на главной, но компактнее: по макету 8 в ряд (≥1400) */
+.section-catalog.opt-section--new {padding: 0 0 30px;}
+.section-catalog.opt-section--new .head-section {margin-bottom: 16px;}
+.section-catalog.opt-section--new .title-section {font-size: 24px;}
+.section-catalog.opt-section--new .image_wrapper_block, .section-catalog.opt-section--new .image_wrapper_block .thumb, .section-catalog.opt-section--new .image_wrapper_block .section-gallery-wrapper {height: 240px !important;}
+.section-catalog.opt-section--new .image_wrapper_block {margin: 0 10px !important;}
+.section-catalog.opt-section--new .image_wrapper_block img {max-height: 240px;}
+.section-catalog.opt-section--new .item_info {padding: 8px 10px 10px !important; gap: 8px;}
+.section-catalog.opt-section--new .item-title, .section-catalog.opt-section--new .item-title a, .section-catalog.opt-section--new .item-title span {font-size: 14px !important;}
+.section-catalog.opt-section--new .product_id_wrapper {font-size: 12px; margin-bottom: 8px;}
+.section-catalog.opt-section--new .price {font-size: 20px !important;}
+.section-catalog.opt-section--new .price .price_currency {font-size: 15px;}
+.section-catalog.opt-section--new .price_matrix_wrapper, .section-catalog.opt-section--new .cost {margin-bottom: 10px !important;}
+.section-catalog.opt-section--new .button_block .btn, .section-catalog.opt-section--new .icons-basket-wrapper .btn {padding: 8px 10px !important; font-size: 13px !important;}
+.section-catalog.opt-section--new .image_wrapper_block {padding-top: 0 !important;}
+@media (max-width: 767px) {
+	.section-catalog.opt-section--new .image_wrapper_block, .section-catalog.opt-section--new .image_wrapper_block .thumb, .section-catalog.opt-section--new .image_wrapper_block .section-gallery-wrapper {height: 170px !important;}
+	.section-catalog.opt-section--new .image_wrapper_block img {max-height: 170px;}
+	.section-catalog.opt-section--new .title-section {font-size: 20px;}
+}

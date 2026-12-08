@@ -444,13 +444,19 @@ if ($arResult['VARIABLES']['SECTION_ID'] > 0 && !$bOptHideNew && !CMax::checkAja
 	$arOptNewSect = CIBlockSection::GetList([], ['IBLOCK_ID' => $arParams['IBLOCK_ID'], 'ID' => $arResult['VARIABLES']['SECTION_ID']], false, ['ID', 'UF_OPT_NEW_ITEMS'])->Fetch();
 	$arOptNewIds = array_values(array_filter(array_map('intval', (array)($arOptNewSect['UF_OPT_NEW_ITEMS'] ?? []))));
 	$GLOBALS['arOptNewFilter'] = $arOptNewIds ? ['ID' => $arOptNewIds] : [['LOGIC' => 'OR', '!PREVIEW_PICTURE' => false, '!DETAIL_PICTURE' => false]];
-	$APPLICATION->IncludeComponent("bitrix:catalog.section", "opt-new-cards", array_merge($_catalog_param, [
+	// 08.12 п.40: вид как «Новинки» на главной (заголовок + слайдер swiper-slide-product), было — зелёная плашка opt-new-cards
+	\Bitrix\Main\Page\Asset::getInstance()->addCss(SITE_TEMPLATE_PATH."/vendor/css/carousel/swiper/swiper-bundle.min.css"); // как в /index.php
+	\Bitrix\Main\Page\Asset::getInstance()->addJs(SITE_TEMPLATE_PATH."/vendor/js/carousel/swiper/swiper-bundle.min.js");
+	ob_start();
+	$APPLICATION->IncludeComponent("bitrix:catalog.section", "swiper-slide-product", array_merge($_catalog_param, [
 		"SECTION_ID" => $arOptNewIds ? "" : $arResult['VARIABLES']['SECTION_ID'],
 		"SHOW_ALL_WO_SECTION" => $arOptNewIds ? "Y" : "N",
 		"FILTER_NAME" => "arOptNewFilter",
 		"PAGE_ELEMENT_COUNT" => $arOptNewIds ? 20 : 12,
 		"PROPERTY_CODE" => [],
 	] + ($arOptNewIds ? ["ELEMENT_SORT_FIELD" => "SORT", "ELEMENT_SORT_ORDER" => "ASC"] : [])), false, ['HIDE_ICONS' => 'Y']);
+	$sOptNewHtml = ob_get_clean();
+	if (strpos($sOptNewHtml, 'swiper-slide') !== false && strpos($sOptNewHtml, 'catalog_item') !== false) {?><section class="section-catalog opt-section opt-section--new"><div class="head-section"><div class="head-section__left"><h2 class="title-section">Новинки</h2></div></div><?=$sOptNewHtml?></section><?}
 }?>
 	<?if($arResult['VARIABLES']['SECTION_ID'] == 256 || $arResult['VARIABLES']['SECTION_ID'] == 548 || $arResult['VARIABLES']['SECTION_ID'] == 544):?>
 		<div class="section-top-catalog-control iq-catalog-head j-cat-center">

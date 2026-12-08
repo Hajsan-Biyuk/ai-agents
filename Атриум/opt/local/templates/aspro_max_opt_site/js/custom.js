@@ -241,6 +241,7 @@ navigation: {
 
   document.querySelectorAll('.swiper--catalog').forEach(function(element) {
   const wrapper = element.closest('.swiper-catalog-wrapper');
+  const optNew = !!element.closest('.opt-section--new'); // «Новинки» в разделе (п.40, 08.12): по макету 8 в ряд
 
   var swiper = new Swiper(element, {
     slidesPerView: 6,
@@ -251,17 +252,17 @@ navigation: {
     },
     breakpoints: {
       0: {
-        slidesPerView: 1,
+        slidesPerView: optNew ? 2 : 1,
       },
 	  768: {
-        slidesPerView: 3,
+        slidesPerView: optNew ? 4 : 3,
       },
       993: {
-        slidesPerView: 5,
+        slidesPerView: optNew ? 6 : 5,
       },
 	  1400: {
-        slidesPerView: 6,
-        spaceBetween: 22, // макет: карточки 257, зазор 22
+        slidesPerView: optNew ? 8 : 6,
+        spaceBetween: optNew ? 14 : 22, // макет: карточки 257, зазор 22
       }
     }
   });
