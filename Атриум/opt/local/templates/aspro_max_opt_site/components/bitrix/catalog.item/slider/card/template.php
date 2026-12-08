@@ -48,9 +48,7 @@ use \Bitrix\Main\Localization\Loc;
 			</div>
 		</div>
 		<div class="item_info--bottom_block">
-			<div class="product_id_wrapper">
-				<span><?=$item['PREVIEW_TEXT']?></span>
-			</div>
+			<?// 08.12 п.41: анонс из 1С (полное наименование) дублировал название — не выводим?>
 			<div class="cost prices clearfix prices--with_icons_block<?if(!empty($item['PROPERTIES']['STARAYA_CENA']['VALUE'])):?> show_old_price__i<?endif;?>">
 				<?// нет цены — не показываем цену, кнопка «Под заказ» ведёт в карточку товара
 				$bOptNoPrice = empty($item['ATRIUM_NOT_FOR_SALE']) && (float)($price['RATIO_PRICE'] ?? 0) <= 0;?>
