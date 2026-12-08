@@ -38,3 +38,5 @@ if($USER->IsAdmin())
 	//echo "<pre style='color:#02f702; background:#414354;'>";print_r($arResult['BASKET_ITEMS']);echo "</pre>";
 	//echo "<pre style='color:#02f702; background:#414354;'>";print_r($arResult['ITEMS_DIMENSIONS']);echo "</pre>";
 }
+// опт, п.43 (08.12.2026): строку НДС в итоге заказа не показываем
+$arResult['JS_DATA']['TOTAL']['TAX_LIST'] = [];

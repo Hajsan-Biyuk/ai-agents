@@ -2,6 +2,11 @@
 
 require_once __DIR__ . '/init_files_to_more_photo.php';
 //require_once __DIR__ . '/init_hide_empty_sections.php';
+require_once __DIR__ . '/init_filter_split.php';
+require_once __DIR__ . '/init_opt_lock1c.php'; // товары RGW с сайта: обмен 1С не выключает
+require_once __DIR__ . '/init_opt_admin.php';
+require_once __DIR__ . '/init_opt_price_switch.php'; // корзина по переключателю РРЦ/В2В
+require_once __DIR__ . '/init_opt_order.php'; // оформление заказа: карточка покупателя из регистрации
 
 function pre ($c){
    global $USER;
