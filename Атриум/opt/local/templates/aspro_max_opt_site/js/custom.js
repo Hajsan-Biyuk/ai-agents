@@ -649,3 +649,40 @@ if (location.hash === '#props' && window.history && history.replaceState) {
 		$('.ordered-block .tabs .nav a').filter(function () { return this.getAttribute('href') === '#props'; }).trigger('click');
 	});
 }
+
+// Опт, п.43 (08.12.2026): у товара в корзине счётчик не прячем — он показывает и меняет количество в корзине
+(function ($) {
+  if (!$) return;
+  var url = "/include/opt_basket_qty.php", timers = {};
+  var counters = function (id) { return $('.counter_block[data-item="' + id + '"]').not(".basket"); };
+  var inBasket = function (id) { return !!(window.arBasketAspro && arBasketAspro.BASKET && arBasketAspro.BASKET[id]); };
+  var load = function (ids) {
+    if (!ids.length) return;
+    $.getJSON(url, { ids: ids.join(",") }, function (q) {
+      $.each(q, function (id, v) {
+        counters(id).show().closest(".counter_block_inner").show().end().find("input[type=text]").val(v);
+      });
+    });
+  };
+  $(function () {
+    if (typeof window.markProductAddBasket === "function") {
+      var orig = window.markProductAddBasket;
+      window.markProductAddBasket = function (id) {
+        orig.apply(this, arguments);
+        if (counters(id).length) load([id]);
+      };
+    }
+    load(Object.keys((window.arBasketAspro && arBasketAspro.BASKET) || {}).filter(function (id) { return counters(id).length; }));
+  });
+  $(document).on("change", ".counter_block:not(.basket) input[type=text]", function () {
+    var input = $(this), id = input.closest(".counter_block").data("item");
+    if (!id || !inBasket(id)) return;
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(function () {
+      $.post(url, { id: id, quantity: input.val(), sessid: BX.bitrix_sessid() }, function (r) {
+        if (r && r.quantity) counters(id).find("input[type=text]").val(r.quantity);
+        if (typeof window.getActualBasket === "function") window.getActualBasket(80);
+      }, "json");
+    }, 500);
+  });
+})(window.jQuery);
