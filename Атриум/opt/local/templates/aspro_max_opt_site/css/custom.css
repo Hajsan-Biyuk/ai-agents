@@ -3870,3 +3870,8 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 	.section-catalog.opt-section--new .title-section {font-size: 20px;}
 }
 .swiper-catalog-wrapper .btn-swipe.opt-nav-hidden {display: none !important;}
+
+/* 10.12 вкладка «Наличие» на телефоне: template_styles.css прячет все .item-stock до 991px — во вкладке складов остатки показываем */
+@media (max-width: 991px) {
+	.stores_tab .stores_block .item-stock {display: block !important;}
+}
