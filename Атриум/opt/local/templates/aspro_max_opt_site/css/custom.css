@@ -3863,7 +3863,8 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 .section-catalog.opt-section--new .price .price_currency {font-size: 15px;}
 .section-catalog.opt-section--new .price_matrix_wrapper, .section-catalog.opt-section--new .cost {margin-bottom: 10px !important;}
 .section-catalog.opt-section--new .button_block .btn, .section-catalog.opt-section--new .icons-basket-wrapper .btn {padding: 8px 10px !important; font-size: 13px !important;}
-.section-catalog.opt-section--new .image_wrapper_block {padding-top: 0 !important;}
+/* 10.12 Аспро даёт фото padding-top:100% — на телефоне 450px при высоте 325px, пустота под фото */
+.section-catalog.opt-section .image_wrapper_block {padding-top: 0 !important;}
 @media (max-width: 767px) {
 	.section-catalog.opt-section--new .image_wrapper_block, .section-catalog.opt-section--new .image_wrapper_block .thumb, .section-catalog.opt-section--new .image_wrapper_block .section-gallery-wrapper {height: 170px !important;}
 	.section-catalog.opt-section--new .image_wrapper_block img {max-height: 170px;}
