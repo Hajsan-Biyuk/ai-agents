@@ -28,7 +28,8 @@ function sectionId(array $path)
             $parent = (int) $row["ID"];
             continue;
         }
-        $id = new CIBlockSection()->Add([
+        $bs = new CIBlockSection();
+        $id = $bs->Add([
             "IBLOCK_ID" => IB,
             "IBLOCK_SECTION_ID" => $parent ?: false,
             "NAME" => $s["name"],
