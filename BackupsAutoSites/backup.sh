@@ -77,6 +77,9 @@ remote() {
     SSHPASS=$pass sshpass -e ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$DIR/known_hosts" \
       -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
       -o LogLevel=ERROR -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "$user@$host" 'bash -s'
+  local rc=$?
+  [ "$rc" -eq 5 ] && echo "SSH: пароль не подходит ($user@$host)" >&2
+  return "$rc"
 }
 
 # stdin → <путь>.part на Диске. Архивы (.gz) Яндекс через API принимает на ~150 КБ/с, .part — на полной скорости.
@@ -104,10 +107,10 @@ finalize() {
   done
   size=$(jq -r '.size // 0' <<<"${info:-null}")
   [ -n "$md5" ] && [ "$rmd5" = "$md5" ] || {
-    log "  md5 не совпал: ${dst##*/}"; return 1
+    echo "md5 не совпал: ${dst##*/}" >>"$TMP/err"; return 1
   }
   [ "$size" -ge "$min" ] || {
-    log "  слишком маленький файл ${dst##*/}: $size Б"; return 1
+    echo "слишком маленький файл ${dst##*/}: $size Б" >>"$TMP/err"; return 1
   }
   move "$dst.part" "$dst" || return 1
   log "  ${dst##*/}: $((size / 1048576)) МБ, md5 сверен"
@@ -122,6 +125,16 @@ tg() {
     --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$1" || log "не удалось отправить отчёт в Telegram"
 }
 
+# Ошибка сайта: тип + последняя содержательная строка stderr (её же видно в Telegram); неудачную версию удаляем.
+site_fail() {
+  local reason
+  reason=$(grep -vE '^\*\*|^Warning: Permanently added|^Welcome to|^[[:space:]]*$' "$TMP/err" 2>/dev/null | tail -1 | cut -c1-200)
+  note="$1${reason:+: $reason}"
+  log "  $note"
+  sed 's/^/    | /' "$TMP/err" 2>/dev/null
+  remove "$part"
+}
+
 backup_site() {
   local name=$1 pfx=$2 root=$3 cms=$4 host user pass
   local site="$BASE/$name" part="$BASE/$name/$DATE.part"
@@ -134,17 +147,13 @@ backup_site() {
   remove "$part" 2>/dev/null
   mkdir_disk "$part"
   if [ "$cms" != static ]; then
-    if ! { remote db | stream "$part/db.sql.gz"; } || ! finalize "$part/db.sql.gz" 1024; then
-      note="ошибка дампа БД"
-      log "  $note"
-      remove "$part"
+    if ! { remote db | stream "$part/db.sql.gz"; } 2>"$TMP/err" || ! finalize "$part/db.sql.gz" 1024; then
+      site_fail "ошибка дампа БД"
       return 1
     fi
   fi
-  if ! { remote files | stream "$part/files.tar.gz"; } || ! finalize "$part/files.tar.gz" 102400; then
-    note="ошибка архива файлов"
-    log "  $note"
-    remove "$part"
+  if ! { remote files | stream "$part/files.tar.gz"; } 2>"$TMP/err" || ! finalize "$part/files.tar.gz" 102400; then
+    site_fail "ошибка архива файлов"
     return 1
   fi
   move "$part" "$site/$DATE" || {
@@ -173,7 +182,7 @@ while IFS='|' read -r -u 3 name pfx root cms; do
     report+=("❌ $name — $note")
     failed=$((failed + 1))
   fi
-done 3<"$DIR/sites.conf"
+done 3<"${SITES_CONF:-$DIR/sites.conf}" # SITES_CONF — другой список для проверки
 
 if [ "$failed" -eq 0 ]; then head="✅ Бэкап сайтов $DATE: все $total ок"; else head="⚠️ Бэкап сайтов $DATE: ошибок $failed из $total"; fi
 summary=$(printf '%s\n' "$head" "" "${report[@]}")

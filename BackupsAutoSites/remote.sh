@@ -1,4 +1,5 @@
 # Выполняется на хостинге через `ssh … bash -s`. Перед текстом приходят MODE (db|files), ROOT, CMS.
+# Код 5 не использовать: так sshpass сообщает о неверном пароле.
 # Пишет в stdout gzip-поток: дамп БД или архив файлов сайта. PHP-часть совместима со старым CLI (5.4+).
 set -o pipefail
 cd "$ROOT" || {
@@ -52,8 +53,7 @@ if ($cms === 'wp') {
     }
 }
 if ($d === '') {
-    fwrite(STDERR, "не нашёл настройки БД ($cms)\n");
-    exit(1);
+    exit(1); // текст ошибки пишет bash: STDERR есть не во всех PHP на хостингах
 }
 $cnf = "[client]\nuser=\"" . addcslashes($u, "\\\"") . "\"\npassword=\"" . addcslashes($p, "\\\"") . "\"\n";
 // host бывает «host:порт» или «host:/путь/к/сокету»
@@ -67,9 +67,9 @@ if (preg_match('~^(.*?):(\d+)$~', $h, $m)) {
 file_put_contents(getenv('CNF'), $cnf);
 echo $d;
 PHP
-) || exit 5
+) || DB=
 [ -n "$DB" ] || {
-  echo "пустое имя БД" >&2; exit 5
+  echo "не нашёл настройки БД ($CMS) в $ROOT" >&2; exit 7
 }
 
 EXTRA=
