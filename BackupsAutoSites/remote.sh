@@ -28,17 +28,36 @@ DB=$(CMS="$CMS" CNF="$CNF" php <<'PHP'
 <?php
 $cms = getenv('CMS');
 $h = $u = $p = $d = '';
+// Значение строкового литерала PHP: '…' или "…", внутри возможны экранированные кавычки.
+$val = '([\'"])((?:\\\\.|(?!\1).)*)\1';
 function rx($file, $re) {
     $t = @file_get_contents($file);
-    return ($t !== false && preg_match($re, $t, $m)) ? $m[2] : '';
+    return ($t !== false && preg_match($re, $t, $m)) ? unq($m[1], $m[2]) : '';
+}
+// Раскрыть экранирование как PHP: в "…" \$ → $, \\ → \ и т. п.
+// shortcut: переменные $x / {$x} внутри "…" не подставляем — в паролях $ экранируют, иначе PHP сам бы их сломал.
+function unq($q, $s) {
+    if ($q === "'") {
+        return strtr($s, array('\\\\' => '\\', "\\'" => "'"));
+    }
+    return preg_replace_callback('/\\\\(?:([\\\\"$nrtvef])|([0-7]{1,3})|x([0-9A-Fa-f]{1,2}))/', function ($m) {
+        if (isset($m[3]) && $m[3] !== '') {
+            return chr(hexdec($m[3]));
+        }
+        if (isset($m[2]) && $m[2] !== '') {
+            return chr(octdec($m[2]) & 255);
+        }
+        $map = array('n' => "\n", 't' => "\t", 'r' => "\r", 'v' => "\v", 'e' => "\x1b", 'f' => "\f");
+        return isset($map[$m[1]]) ? $map[$m[1]] : $m[1];
+    }, $s);
 }
 if ($cms === 'wp') {
     foreach (array('h' => 'DB_HOST', 'u' => 'DB_USER', 'p' => 'DB_PASSWORD', 'd' => 'DB_NAME') as $v => $k) {
-        $$v = rx('wp-config.php', "/define\\(\\s*['\"]{$k}['\"]\\s*,\\s*(['\"])(.*?)\\1\\s*\\)/s");
+        $$v = rx('wp-config.php', '/define\(\s*[\'"]' . $k . '[\'"]\s*,\s*' . $val . '\s*\)/s');
     }
 } elseif ($cms === 'modx') {
     foreach (array('h' => 'database_server', 'u' => 'database_user', 'p' => 'database_password', 'd' => 'dbase') as $v => $k) {
-        $$v = rx('manager/includes/config.inc.php', "/\\\${$k}\\s*=\\s*(['\"])(.*?)\\1\\s*;/s");
+        $$v = rx('manager/includes/config.inc.php', '/\$' . $k . '\s*=\s*' . $val . '\s*;/s');
     }
     $d = trim($d, '`');
 } elseif ($cms === 'bitrix') {
@@ -48,7 +67,7 @@ if ($cms === 'wp') {
         $h = $c['host']; $u = $c['login']; $p = $c['password']; $d = $c['database'];
     } else {
         foreach (array('h' => 'DBHost', 'u' => 'DBLogin', 'p' => 'DBPassword', 'd' => 'DBName') as $v => $k) {
-            $$v = rx('bitrix/php_interface/dbconn.php', "/\\\${$k}\\s*=\\s*(['\"])(.*?)\\1\\s*;/s");
+            $$v = rx('bitrix/php_interface/dbconn.php', '/\$' . $k . '\s*=\s*' . $val . '\s*;/s');
         }
     }
 }
