@@ -23,7 +23,7 @@ global $USER;
 	<div itemprop="address" itemscope itemtype="http://schema.org/PostalAddress">
 		<span itemprop="addressCountry">Россия</span>
 		<span itemprop="addressLocality">Симферополь</span>
-		<span itemprop="streetAddress">ул. Вилара, 47</span>
+		<span itemprop="streetAddress">ул. Вилар, 47</span>
 	</div>
 </div>
 

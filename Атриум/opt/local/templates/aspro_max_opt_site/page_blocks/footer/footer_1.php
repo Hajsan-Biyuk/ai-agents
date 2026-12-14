@@ -72,7 +72,7 @@ if($obCache->InitCache(3600, 'opt_footer_sections_main', '/opt_footer')){
 						<a href="https://t.me/atriumceramic" target="_blank" rel="nofollow noopener" title="Telegram"><img src="/images/messengers/icon-tg.svg" alt="Telegram" width="32" height="32"></a>
 					</div>
 					<div class="opt-footer__text">
-						<p><b>Адрес:</b><br>Республика Крым, г. Симферополь, ул. Вилара, 47</p>
+						<p><b>Адрес:</b><br>Республика Крым, г. Симферополь, ул. Вилар, 47</p>
 						<p><b>Почта:</b><br><a href="mailto:aquada.da@yandex.ru">aquada.da@yandex.ru</a><br><a href="mailto:optplitka-crimea@yandex.ru">optplitka-crimea@yandex.ru</a></p>
 						<p><b>Режим работы:</b><br>Пн–Пт 9:00–19:00<br>Дежурный менеджер: Сб–Вс 9:00–17:00</p>
 					</div>

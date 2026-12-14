@@ -762,7 +762,7 @@ if($bPartnersMode && !strlen(trim(strip_tags(($arResult['FIELDS']['DETAIL_TEXT']
 				<link itemprop="url" href="https://atriumceramic.ru">
 				<meta itemprop="name" content="АТРИУМ">
 				<meta itemprop="description" content="Предлагаем широкий выбор керамической плитки, сантехники и аксессуаров для ванной комнаты от лучших производителей.">
-				<meta itemprop="address" content="Республика Крым, г. Симферополь, ул. Вилара, 47">
+				<meta itemprop="address" content="Республика Крым, г. Симферополь, ул. Вилар, 47">
 				<meta itemprop="telephone" content="+7 (978) 080-33-08">
 				<div itemprop="logo" itemscope itemtype="https://www.schema.org/ImageObject">
 					<link itemprop="url" href="https://atriumceramic.ru/upload/CMax/576/a3ct5wwthm2r4las3hnfz22yxjvq6uid.svg">
