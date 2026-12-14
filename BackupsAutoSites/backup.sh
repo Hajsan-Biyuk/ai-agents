@@ -113,9 +113,11 @@ finalize() {
     echo "слишком маленький файл ${dst##*/}: $size Б" >>"$TMP/err"; return 1
   }
   move "$dst.part" "$dst" || return 1
-  log "  ${dst##*/}: $((size / 1048576)) МБ, md5 сверен"
+  local hs="$((size / 1048576)) МБ"
+  [ "$size" -lt 1048576 ] && hs="$((size / 1024)) КБ"
+  log "  ${dst##*/}: $hs, md5 сверен"
   [[ $dst == *db.sql.gz ]] && note+="БД " || note+="файлы "
-  note+="$((size / 1048576)) МБ, "
+  note+="$hs, "
 }
 
 # Отчёт в группу Telegram (без parse_mode — имена сайтов не экранируем).

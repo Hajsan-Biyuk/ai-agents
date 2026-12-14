@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/init_opt_perf.php'; // журнал скорости до 16.12.2026, потом убрать
 
 require_once __DIR__ . '/init_files_to_more_photo.php';
 //require_once __DIR__ . '/init_hide_empty_sections.php';
