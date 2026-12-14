@@ -68,17 +68,20 @@ env_get() {
   eval "printf '%s' ${line#*=}"
 }
 
-# remote db|files — поток с хостинга. Переменные host/user/pass/root/cms берутся из backup_site.
+# remote db|files — поток с хостинга. Переменные host/port/user/pass/key/root/cms берутся из backup_site.
+# KEY в .env.backups — путь к ключу на VPS (Hostland: пароль FTP по SSH не пускает), иначе вход по паролю.
 remote() {
+  local run=(env SSHPASS="$pass" sshpass -e) auth=(-o PubkeyAuthentication=no -o "PreferredAuthentications=password,keyboard-interactive")
+  [ -n "$key" ] && run=() auth=(-i "$key" -o IdentitiesOnly=yes -o PreferredAuthentications=publickey)
   {
     printf 'MODE=%q ROOT=%q CMS=%q\n' "$1" "$root" "$cms"
     cat "$DIR/remote.sh"
   } |
-    SSHPASS=$pass sshpass -e ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$DIR/known_hosts" \
-      -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
+    "${run[@]}" ssh -p "$port" "${auth[@]}" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$DIR/known_hosts" \
       -o LogLevel=ERROR -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=10 "$user@$host" 'bash -s'
   local rc=$?
-  [ "$rc" -eq 5 ] && echo "SSH: пароль не подходит ($user@$host)" >&2
+  [ "$rc" -eq 5 ] && [ -z "$key" ] && echo "SSH: пароль не подходит ($user@$host)" >&2
+  [ "$rc" -eq 255 ] && [ -n "$key" ] && echo "SSH: ключ не принят или нет связи ($user@$host:$port)" >&2
   return "$rc"
 }
 
@@ -138,9 +141,13 @@ site_fail() {
 }
 
 backup_site() {
-  local name=$1 pfx=$2 root=$3 cms=$4 host user pass
+  local name=$1 pfx=$2 root=$3 cms=$4 host user pass key port
   local site="$BASE/$name" part="$BASE/$name/$DATE.part"
-  if ! host=$(env_get "$pfx" HOST) || ! user=$(env_get "$pfx" USER) || ! pass=$(env_get "$pfx" PASS); then
+  port=$(env_get "$pfx" PORT) || port=
+  port=${port:-22} # у старых записей PORT пустой (это был порт FTP), SSH там на 22
+  key=$(env_get "$pfx" KEY) || key=
+  pass=$(env_get "$pfx" PASS) || pass=
+  if ! host=$(env_get "$pfx" HOST) || ! user=$(env_get "$pfx" USER) || [ -z "$pass$key" ]; then
     note="нет доступа $pfx в .env.backups"
     log "  $note"
     return 1
