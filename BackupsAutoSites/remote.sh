@@ -92,6 +92,7 @@ PHP
 }
 
 EXTRA=
-mysqldump --help 2>/dev/null | grep -q column-statistics && EXTRA=--column-statistics=0
+# Без конвейера: при pipefail grep -q обрывает --help (SIGPIPE, код 141), и флаг терялся (u-seal.ru: клиент 8.0, сервер 5.7).
+case "$(mysqldump --help 2>/dev/null)" in *column-statistics*) EXTRA=--column-statistics=0 ;; esac
 nice -n 19 mysqldump --defaults-extra-file="$CNF" --single-transaction --quick --no-tablespaces \
   --default-character-set=utf8mb4 $EXTRA "$DB" </dev/null | gzip -6
