@@ -1,0 +1,9 @@
+[Unit]
+Description=Бэкап сайтов на Яндекс.Диск
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sheer-backup/backup.sh
+Nice=10

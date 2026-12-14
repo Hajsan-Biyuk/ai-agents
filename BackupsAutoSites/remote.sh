@@ -1,0 +1,78 @@
+# Выполняется на хостинге через `ssh … bash -s`. Перед текстом приходят MODE (db|files), ROOT, CMS.
+# Пишет в stdout gzip-поток: дамп БД или архив файлов сайта. PHP-часть совместима со старым CLI (5.4+).
+set -o pipefail
+cd "$ROOT" || {
+  echo "нет папки $ROOT" >&2; exit 3
+}
+
+if [ "$MODE" = files ]; then
+  # Кеши и чужие бэкапы не нужны при восстановлении. tar: код 1 = файл менялся во время чтения, не ошибка.
+  {
+    nice -n 19 tar -cf - --warning=no-file-changed --warning=no-file-removed --ignore-failed-read \
+      --exclude=./bitrix/cache --exclude=./bitrix/managed_cache --exclude=./bitrix/stack_cache \
+      --exclude=./bitrix/html_pages --exclude=./bitrix/backup --exclude=./upload/resize_cache \
+      --exclude=./upload/tmp --exclude=./wp-content/cache --exclude=./wp-content/ai1wm-backups \
+      --exclude=./wp-content/updraft --exclude=./assets/cache . </dev/null
+    rc=$?
+    [ "$rc" -le 1 ] || exit "$rc"
+  } | nice -n 19 gzip -1
+  exit
+fi
+
+umask 077
+CNF=$(mktemp) || exit 4
+trap 'rm -f "$CNF"' EXIT
+
+DB=$(CMS="$CMS" CNF="$CNF" php <<'PHP'
+<?php
+$cms = getenv('CMS');
+$h = $u = $p = $d = '';
+function rx($file, $re) {
+    $t = @file_get_contents($file);
+    return ($t !== false && preg_match($re, $t, $m)) ? $m[2] : '';
+}
+if ($cms === 'wp') {
+    foreach (array('h' => 'DB_HOST', 'u' => 'DB_USER', 'p' => 'DB_PASSWORD', 'd' => 'DB_NAME') as $v => $k) {
+        $$v = rx('wp-config.php', "/define\\(\\s*['\"]{$k}['\"]\\s*,\\s*(['\"])(.*?)\\1\\s*\\)/s");
+    }
+} elseif ($cms === 'modx') {
+    foreach (array('h' => 'database_server', 'u' => 'database_user', 'p' => 'database_password', 'd' => 'dbase') as $v => $k) {
+        $$v = rx('manager/includes/config.inc.php', "/\\\${$k}\\s*=\\s*(['\"])(.*?)\\1\\s*;/s");
+    }
+    $d = trim($d, '`');
+} elseif ($cms === 'bitrix') {
+    $s = @include 'bitrix/.settings.php';
+    $c = (is_array($s) && isset($s['connections']['value']['default'])) ? $s['connections']['value']['default'] : null;
+    if ($c) {
+        $h = $c['host']; $u = $c['login']; $p = $c['password']; $d = $c['database'];
+    } else {
+        foreach (array('h' => 'DBHost', 'u' => 'DBLogin', 'p' => 'DBPassword', 'd' => 'DBName') as $v => $k) {
+            $$v = rx('bitrix/php_interface/dbconn.php', "/\\\${$k}\\s*=\\s*(['\"])(.*?)\\1\\s*;/s");
+        }
+    }
+}
+if ($d === '') {
+    fwrite(STDERR, "не нашёл настройки БД ($cms)\n");
+    exit(1);
+}
+$cnf = "[client]\nuser=\"" . addcslashes($u, "\\\"") . "\"\npassword=\"" . addcslashes($p, "\\\"") . "\"\n";
+// host бывает «host:порт» или «host:/путь/к/сокету»
+if (preg_match('~^(.*?):(\d+)$~', $h, $m)) {
+    $cnf .= "host={$m[1]}\nport={$m[2]}\n";
+} elseif (preg_match('~^(.*?):(/.+)$~', $h, $m)) {
+    $cnf .= "host={$m[1]}\nsocket={$m[2]}\n";
+} elseif ($h !== '') {
+    $cnf .= "host=$h\n";
+}
+file_put_contents(getenv('CNF'), $cnf);
+echo $d;
+PHP
+) || exit 5
+[ -n "$DB" ] || {
+  echo "пустое имя БД" >&2; exit 5
+}
+
+EXTRA=
+mysqldump --help 2>/dev/null | grep -q column-statistics && EXTRA=--column-statistics=0
+nice -n 19 mysqldump --defaults-extra-file="$CNF" --single-transaction --quick --no-tablespaces \
+  --default-character-set=utf8mb4 $EXTRA "$DB" </dev/null | gzip -6
