@@ -1,0 +1,490 @@
+[
+ {
+  "ID": "345",
+  "NAME": "Государственное унитарное предприятие Севастополь",
+  "CODE": "dom-kultury-pgt-dzhubga-4",
+  "SORT": "1",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "916",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-3",
+  "SORT": "2",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "917",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-4",
+  "SORT": "3",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1059",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-5",
+  "SORT": "4",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1060",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-6",
+  "SORT": "5",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1068",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-14",
+  "SORT": "6",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1073",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-19",
+  "SORT": "7",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1074",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-20",
+  "SORT": "8",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1075",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-21",
+  "SORT": "9",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1077",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-23",
+  "SORT": "10",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1078",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-24",
+  "SORT": "11",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1079",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-25",
+  "SORT": "12",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1082",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-28",
+  "SORT": "13",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1083",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-29",
+  "SORT": "14",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1084",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-30",
+  "SORT": "15",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1085",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-31",
+  "SORT": "16",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1087",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-33",
+  "SORT": "17",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1086",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-32",
+  "SORT": "18",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1091",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-37",
+  "SORT": "19",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1098",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-44",
+  "SORT": "20",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1099",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-45",
+  "SORT": "21",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1100",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-46",
+  "SORT": "22",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1103",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-49",
+  "SORT": "23",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1105",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-51",
+  "SORT": "24",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1107",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-53",
+  "SORT": "25",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1111",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-57",
+  "SORT": "26",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1114",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-60",
+  "SORT": "27",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1119",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-65",
+  "SORT": "28",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1124",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-70",
+  "SORT": "29",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1144",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-90",
+  "SORT": "30",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1147",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-93",
+  "SORT": "31",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1153",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-99",
+  "SORT": "32",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1167",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-113",
+  "SORT": "33",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1189",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-135",
+  "SORT": "34",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1203",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-150",
+  "SORT": "35",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1215",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-162",
+  "SORT": "36",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1226",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-173",
+  "SORT": "37",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1227",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-174",
+  "SORT": "38",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1244",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-191",
+  "SORT": "39",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1246",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-193",
+  "SORT": "40",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1251",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-198",
+  "SORT": "41",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1252",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-199",
+  "SORT": "42",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1253",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-200",
+  "SORT": "43",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1258",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-205",
+  "SORT": "44",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1271",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-218",
+  "SORT": "45",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1266",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-213",
+  "SORT": "46",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1284",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-231",
+  "SORT": "47",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1289",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-236",
+  "SORT": "48",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1311",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-258",
+  "SORT": "49",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1314",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-261",
+  "SORT": "50",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1332",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-279",
+  "SORT": "51",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1348",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-296",
+  "SORT": "52",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1350",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-298",
+  "SORT": "53",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1363",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-311",
+  "SORT": "54",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1365",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-313",
+  "SORT": "55",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1367",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-315",
+  "SORT": "56",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1371",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-319",
+  "SORT": "57",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1381",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-329",
+  "SORT": "58",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1385",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-333",
+  "SORT": "59",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1395",
+  "NAME": "Кафе, рестораны, отели",
+  "CODE": "kafe-restorany-oteli-343",
+  "SORT": "60",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ },
+ {
+  "ID": "1749",
+  "NAME": "Санаторий Белое Солнце. Спб.",
+  "CODE": "sanatoriy-beloe-solntse-spb",
+  "SORT": "500",
+  "ACTIVE": "Y",
+  "SEC": "16"
+ }
+]

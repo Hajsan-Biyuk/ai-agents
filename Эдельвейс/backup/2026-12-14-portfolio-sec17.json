@@ -1,0 +1,754 @@
+[
+ {
+  "ID": "790",
+  "NAME": "Комитет по культуре Курской области МКУК",
+  "CODE": "1-komitet-po-kulture-kurskoy-oblasti-mkuk",
+  "SORT": "1",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "792",
+  "NAME": "Рыльский район, МКУК Ивановский СДК",
+  "CODE": "3-rylskiy-rayon-mkuk-ivanovskiy-sdk",
+  "SORT": "2",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "794",
+  "NAME": "Государственное бюджетное учреждение здравоохранения",
+  "CODE": "5-gosudarstvennoe-byudzhetnoe-uchrezhdenie-zdravookhraneniya",
+  "SORT": "3",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "797",
+  "NAME": "Государственное бюджетное общеобразовательное учреждение",
+  "CODE": "8-gosudarstvennoe-byudzhetnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "4",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "803",
+  "NAME": "Федеративное государственное бюджетное общеобразовательное учреждение",
+  "CODE": "14-federativnoe-gosudarstvennoe-byudzhetnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "5",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "804",
+  "NAME": "ФКУ ЗДП Русичи МВД России",
+  "CODE": "15-fku-zdp-rusichi-mvd-rossii",
+  "SORT": "6",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "805",
+  "NAME": "Государственное казенное учреждение города Москва",
+  "CODE": "16-gosudarstvennoe-kazennoe-uchrezhdenie-goroda-moskva",
+  "SORT": "7",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "806",
+  "NAME": "Муниципальное казенное учреждение культуры",
+  "CODE": "17-munitsipalnoe-kazennoe-uchrezhdenie-kultury",
+  "SORT": "8",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "808",
+  "NAME": "Дом Культуры пгт. Джубга",
+  "CODE": "19-dom-kultury-pgt-dzhubga",
+  "SORT": "9",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "809",
+  "NAME": "ГБУ ЦССВ Каховские ромашки г. Москва",
+  "CODE": "20-gbu-tsssv-kakhovskie-romashki-g-moskva",
+  "SORT": "10",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "811",
+  "NAME": "Муниципальное бюджетное учреждение социально-культурный центр",
+  "CODE": "22-munitsipalnoe-byudzhetnoe-uchrezhdenie-sotsialno-kulturnyy-tsentr",
+  "SORT": "11",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "813",
+  "NAME": "Главное управление Министерства внутренних дел Российской Федерации",
+  "CODE": "24-glavnoe-upravlenie-ministerstva-vnutrennikh-del-rossiyskoy-federatsii",
+  "SORT": "12",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "814",
+  "NAME": "ГАУК Сахалинский театр кукол",
+  "CODE": "25-gauk-sakhalinskiy-teatr-kukol",
+  "SORT": "13",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "815",
+  "NAME": "Муниципальное учреждение культуры Костровски",
+  "CODE": "26-munitsipalnoe-uchrezhdenie-kultury-kostrovski",
+  "SORT": "14",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "816",
+  "NAME": "Одежда сцены",
+  "CODE": "27-odezhda-stseny",
+  "SORT": "15",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "819",
+  "NAME": "Арбитражный суд Смоленской области",
+  "CODE": "30-arbitrazhnyy-sud-smolenskoy-oblasti",
+  "SORT": "16",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "820",
+  "NAME": "Государственное автономное образовательное учреждение",
+  "CODE": "31-gosudarstvennoe-avtonomnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "17",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "824",
+  "NAME": "Администрация Ивановского сельского поселения",
+  "CODE": "35-administratsiya-ivanovskogo-selskogo-poseleniya",
+  "SORT": "18",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "825",
+  "NAME": "Радченская средняя общеобразовательная школа",
+  "CODE": "36-radchenskaya-srednyaya-obshcheobrazovatelnaya-shkola",
+  "SORT": "19",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "828",
+  "NAME": "Федеральное государственное автономное образовательное учреждение",
+  "CODE": "39-federalnoe-gosudarstvennoe-avtonomnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "20",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "829",
+  "NAME": "Муниципальное государственное автономное общеобразовательное учреждение",
+  "CODE": "40-munitsipalnoe-gosudarstvennoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "21",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "831",
+  "NAME": "Государственное казенное учреждение культуры",
+  "CODE": "42-gosudarstvennoe-kazennoe-uchrezhdenie-kultury",
+  "SORT": "22",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "832",
+  "NAME": "Муниципальное учреждение Дом культуры",
+  "CODE": "43-munitsipalnoe-uchrezhdenie-dom-kultury",
+  "SORT": "23",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "834",
+  "NAME": "Муниципальное бюджетное учреждение «Сабинская централизованная сельская клубная система»",
+  "CODE": "45-munitsipalnoe-byudzhetnoe-uchrezhdenie-sabinskaya-tsentralizovannaya-selskaya-klubnaya-sistema",
+  "SORT": "24",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "837",
+  "NAME": "Бигенеевский сельский дом культуры",
+  "CODE": "48-bigeneevskiy-selskiy-dom-kultury",
+  "SORT": "25",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "838",
+  "NAME": "Туктарский сельский клуб Сабинского муниципального района",
+  "CODE": "49-tuktarskiy-selskiy-klub-sabinskogo-munitsipalnogo-rayona",
+  "SORT": "26",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "840",
+  "NAME": "Муниципальное казенное учреждение",
+  "CODE": "51-munitsipalnoe-kazennoe-uchrezhdenie",
+  "SORT": "27",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "843",
+  "NAME": "Детский сад г. Санкт-Петербург",
+  "CODE": "54-detskiy-sad-g-sankt-peterburg",
+  "SORT": "28",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "847",
+  "NAME": "Муниципальное бюджетное учреждение дополнительного образования",
+  "CODE": "58-munitsipalnoe-byudzhetnoe-uchrezhdenie-dopolnitelnogo-obrazovaniya",
+  "SORT": "29",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "856",
+  "NAME": "Дом культуры г. Петергоф",
+  "CODE": "60-dom-kultury-g-petergof",
+  "SORT": "30",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "870",
+  "NAME": "Телерадиокомпания Брест РУП РТЦ",
+  "CODE": "61-teleradiokompaniya-brest-rup-rtts",
+  "SORT": "31",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "872",
+  "NAME": "Средняя общеобразовательная школа г. Рогачев",
+  "CODE": "63-srednyaya-obshcheobrazovatelnaya-shkola-g-rogachev",
+  "SORT": "32",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "874",
+  "NAME": "Федеральное государственное казенное образовательное учреждение",
+  "CODE": "65-federalnoe-gosudarstvennoe-kazennoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "33",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "875",
+  "NAME": "Муниципальное бюджетное учреждение культуры",
+  "CODE": "66-munitsipalnoe-byudzhetnoe-uchrezhdenie-kultury",
+  "SORT": "34",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "880",
+  "NAME": "Федеральное государственное бюджетное образовательное учреждение",
+  "CODE": "71-federalnoe-gosudarstvennoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "35",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "882",
+  "NAME": "МУК СДК Центральный",
+  "CODE": "73-muk-sdk-tsentralnyy",
+  "SORT": "36",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "883",
+  "NAME": "Администрация муниципального образования Люберцы",
+  "CODE": "74-administratsiya-munitsipalnogo-obrazovaniya-lyubertsy",
+  "SORT": "37",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "888",
+  "NAME": "Муниципальное общеобразовательное учреждение",
+  "CODE": "79-munitsipalnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "38",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "889",
+  "NAME": "Государственное бюджетное учреждение",
+  "CODE": "80-gosudarstvennoe-byudzhetnoe-uchrezhdenie",
+  "SORT": "39",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "890",
+  "NAME": "Гимназия г.Минск",
+  "CODE": "81-gimnaziya-g-minsk",
+  "SORT": "40",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "891",
+  "NAME": "Средняя общеобразовательная школа г.Минск",
+  "CODE": "82-srednyaya-obshcheobrazovatelnaya-shkola-g-minsk",
+  "SORT": "41",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "892",
+  "NAME": "Лицей Держава, Обнинск",
+  "CODE": "83-litsey-derzhava-obninsk",
+  "SORT": "42",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "894",
+  "NAME": "Сельский клуб г. Мозырь",
+  "CODE": "85-selskiy-klub-g-mozyr",
+  "SORT": "43",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "896",
+  "NAME": "Средняя школа г. Орша",
+  "CODE": "87-srednyaya-shkola-g-orsha",
+  "SORT": "44",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "898",
+  "NAME": "ГУО Мозырский детский дом",
+  "CODE": "89-guo-mozyrskiy-detskiy-dom",
+  "SORT": "45",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "899",
+  "NAME": "Санкт-Петербургский технический колледж управления и коммерции",
+  "CODE": "90-sankt-peterburgskiy-tekhnicheskiy-kolledzh-upravleniya-i-kommertsii",
+  "SORT": "47",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "903",
+  "NAME": "ГУО «Средняя школа № 2 г.Верхнедвинска»",
+  "CODE": "94-guo-srednyaya-shkola-2-g-verkhnedvinska",
+  "SORT": "48",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "905",
+  "NAME": "Учреждения дополнительного образования",
+  "CODE": "96-uchrezhdeniya-dopolnitelnogo-obrazovaniya",
+  "SORT": "49",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "906",
+  "NAME": "Государственное автономное профессиональное образовательное учреждение",
+  "CODE": "97-gosudarstvennoe-avtonomnoe-professionalnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "50",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "907",
+  "NAME": "Центр Национальных Культур «Истоки» г.Сочи",
+  "CODE": "98-tsentr-natsionalnykh-kultur-istoki-g-sochi",
+  "SORT": "51",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "908",
+  "NAME": "Школа номер 59 город Брянск",
+  "CODE": "99-shkola-nomer-59-gorod-bryansk",
+  "SORT": "52",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1407",
+  "NAME": "Школа N498 г.Москва",
+  "CODE": "101-shkola-n498-g-moskva",
+  "SORT": "53",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1410",
+  "NAME": "Школа №1558 г.Москва",
+  "CODE": "104-shkola-1558-g-moskva",
+  "SORT": "54",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1411",
+  "NAME": "Государственное учреждение образования",
+  "CODE": "105-gosudarstvennoe-uchrezhdenie-obrazovaniya",
+  "SORT": "55",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1414",
+  "NAME": "Средняя общеобразовательная школа города Серпухов",
+  "CODE": "108-srednyaya-obshcheobrazovatelnaya-shkola-goroda-serpukhov",
+  "SORT": "56",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1415",
+  "NAME": "ГБОУ Школа №1955",
+  "CODE": "109-gbou-shkola-1955",
+  "SORT": "57",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1417",
+  "NAME": "ГБОУ Школа №763",
+  "CODE": "111-gbou-shkola-763",
+  "SORT": "58",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1418",
+  "NAME": "Дом культуры и народного творчества «Каскад»",
+  "CODE": "112-dom-kultury-i-narodnogo-tvorchestva-kaskad",
+  "SORT": "59",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1419",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "113-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "60",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1421",
+  "NAME": "ГБОУ Школа «Свиблово»",
+  "CODE": "115-gbou-shkola-sviblovo",
+  "SORT": "61",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1422",
+  "NAME": "Государственное бюджетное учреждение культуры",
+  "CODE": "116-gosudarstvennoe-byudzhetnoe-uchrezhdenie-kultury",
+  "SORT": "62",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1423",
+  "NAME": "Муниципальное бюджетное учреждение",
+  "CODE": "117-munitsipalnoe-byudzhetnoe-uchrezhdenie",
+  "SORT": "63",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1424",
+  "NAME": "Клубное муниципальное бюджетное учреждение",
+  "CODE": "118-klubnoe-munitsipalnoe-byudzhetnoe-uchrezhdenie",
+  "SORT": "64",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1426",
+  "NAME": "Муниципальное бюджетное учреждение Сабинска",
+  "CODE": "120-munitsipalnoe-byudzhetnoe-uchrezhdenie-sabinska",
+  "SORT": "65",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1428",
+  "NAME": "ГБОУ Школа № 1347 г. Москва",
+  "CODE": "122-gbou-shkola-1347-g-moskva",
+  "SORT": "66",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1429",
+  "NAME": "БОУ ВО «ЧГИКИ» г. Чебоксары",
+  "CODE": "123-bou-vo-chgiki-g-cheboksary",
+  "SORT": "67",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1430",
+  "NAME": "Дворец культуры им. Чкалова",
+  "CODE": "124-dvorets-kultury-im-chkalova",
+  "SORT": "68",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1432",
+  "NAME": "Лицей №35 г.Челябинск",
+  "CODE": "126-litsey-35-g-chelyabinsk",
+  "SORT": "69",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1433",
+  "NAME": "П. Старая Полтавка ДК",
+  "CODE": "127-p-staraya-poltavka-dk",
+  "SORT": "70",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1434",
+  "NAME": "Школа 1748 «Вертикаль», г.Москва",
+  "CODE": "128-shkola-1748-vertikal-g-moskva",
+  "SORT": "78",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1435",
+  "NAME": "Детский сад «Семицветик», г. Семилуки.",
+  "CODE": "129-detskiy-sad-semitsvetik-g-semiluki",
+  "SORT": "79",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1438",
+  "NAME": "Детская школа искусств, р.п. Фряново",
+  "CODE": "132-detskaya-shkola-iskusstv-r-p-fryanovo",
+  "SORT": "80",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1440",
+  "NAME": "Школа 1436, г. Москва",
+  "CODE": "134-shkola-1436-g-moskva",
+  "SORT": "81",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1441",
+  "NAME": "Детский сад «Теремок», р п.Шаховская",
+  "CODE": "135-detskiy-sad-teremok-r-p-shakhovskaya",
+  "SORT": "82",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1442",
+  "NAME": "Специализированный лицей МВД РБ г.Минск",
+  "CODE": "136-spetsializirovannyy-litsey-mvd-rb-g-minsk",
+  "SORT": "83",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1448",
+  "NAME": "МОУ «Краснояружская СОШ №2»",
+  "CODE": "142-mou-krasnoyaruzhskaya-sosh-2",
+  "SORT": "84",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1450",
+  "NAME": "Московская обл. ПГТ Столбовая, ДК «Ровестник»",
+  "CODE": "144-moskovskaya-obl-pgt-stolbovaya-dk-rovestnik",
+  "SORT": "85",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1454",
+  "NAME": "Тульская обл. ДК п. Красногвардеец",
+  "CODE": "148-tulskaya-obl-dk-p-krasnogvardeets",
+  "SORT": "86",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1707",
+  "NAME": "Гимназия № 21 г. Минск",
+  "CODE": "152-gimnaziya-21-g-minsk",
+  "SORT": "87",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1708",
+  "NAME": "УВД г. Брест",
+  "CODE": "153-uvd-g-brest-",
+  "SORT": "88",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1709",
+  "NAME": "Дом Культуры  с.Петровское",
+  "CODE": "154-dom-kultury-s-petrovskoe",
+  "SORT": "89",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1710",
+  "NAME": "Школа №26, г. Сочи",
+  "CODE": "155-shkola-26-g-sochi",
+  "SORT": "90",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1711",
+  "NAME": "Центр культуры «Ритм», г. Галич",
+  "CODE": "156-tsentr-kultury-ritm-g-galich",
+  "SORT": "91",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1712",
+  "NAME": "Смиловичский государственный колледж",
+  "CODE": "157-smilovichskiy-gosudarstvennyy-kolledzh",
+  "SORT": "92",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1713",
+  "NAME": "Детский сад «Акварелька», г. Краснодар",
+  "CODE": "158-detskiy-sad-akvarelka-g-krasnodar",
+  "SORT": "93",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1716",
+  "NAME": "ДК Пасековского сельского поселения",
+  "CODE": "159-dk-pasekovskogo-selskogo-poseleniya",
+  "SORT": "94",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1717",
+  "NAME": "Финансовый университет, г. Самара",
+  "CODE": "160-finansovyy-universitet-g-samara",
+  "SORT": "95",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1718",
+  "NAME": "Гимназия в г. Сертолово",
+  "CODE": "161-gimnaziya-g-sertolovo",
+  "SORT": "96",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1720",
+  "NAME": "СОШ  № 49, г. Белгород",
+  "CODE": "162-sosh-49-g-belgorod",
+  "SORT": "97",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1721",
+  "NAME": "Турналинский ДК, Башкирия",
+  "CODE": "163-turnalinskiy-dk-bashkiriya",
+  "SORT": "98",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1722",
+  "NAME": "ДК Долгоруково",
+  "CODE": "164-dk-dolgorukovo",
+  "SORT": "99",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1723",
+  "NAME": "Школа № 285, г. Москва",
+  "CODE": "165-shkola-285-g-moskva",
+  "SORT": "100",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1724",
+  "NAME": "Школа № 1288, г. Москва",
+  "CODE": "166-shkola-1288-g-moskva",
+  "SORT": "101",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ },
+ {
+  "ID": "1731",
+  "NAME": "Университет Просвещения, г. Мытищи",
+  "CODE": "167-universitet-prosveshcheniya-g-mytishchi",
+  "SORT": "102",
+  "ACTIVE": "Y",
+  "SEC": "17"
+ }
+]

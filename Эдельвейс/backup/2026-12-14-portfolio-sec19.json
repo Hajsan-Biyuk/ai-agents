@@ -1,0 +1,498 @@
+[
+ {
+  "ID": "927",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "1",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "928",
+  "NAME": "Муниципальное учреждение культуры Московской области",
+  "CODE": "munitsipalnoe-uchrezhdenie-kultury-moskovskoy-oblasti",
+  "SORT": "2",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "930",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "3",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "931",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "5-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "4",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "932",
+  "NAME": "Главное управление Министерства внутренних дел",
+  "CODE": "6-glavnoe-upravlenie-ministerstva-vnutrennikh-del",
+  "SORT": "5",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "933",
+  "NAME": "«Вепсский центр фольклора и ремесел»",
+  "CODE": "7-vepsskiy-tsentr-folklora-i-remesel",
+  "SORT": "6",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "934",
+  "NAME": "ФГБ ПОУ Центральная музыкальная школа",
+  "CODE": "8-fgb-pou-tsentralnaya-muzykalnaya-shkola",
+  "SORT": "7",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "935",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "9-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "8",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "936",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "10-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "9",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "937",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "11-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "10",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "938",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "12-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "11",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "939",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "13-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "12",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "940",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "14-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "13",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "941",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "15-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "14",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "942",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "16-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "15",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "944",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "18-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "16",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "945",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "19-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "17",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "946",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "20-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "18",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "947",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "21-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "19",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "948",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "22-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "20",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "949",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "23-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "21",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "950",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "24-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "22",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "951",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "25-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "23",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "952",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "26-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "24",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "954",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "28-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "25",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "956",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "30-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "26",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "957",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "31-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "27",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "958",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "32-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "28",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "959",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "33-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "29",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "960",
+  "NAME": "Муниципальное автономное общеобразовательное учреждение",
+  "CODE": "34-munitsipalnoe-avtonomnoe-obshcheobrazovatelnoe-uchrezhdenie",
+  "SORT": "30",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "962",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "36-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "31",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "963",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "37-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "32",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "964",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "38-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "33",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "965",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "39-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "34",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "966",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "40-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "35",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "967",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "41-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "36",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "968",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "42-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "37",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "970",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "44-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "38",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "972",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "46-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "39",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "974",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "48-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "40",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "980",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "54-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "41",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "983",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "57-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "42",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "986",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "60-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "43",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "991",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "65-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "44",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1005",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "79-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "45",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1006",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "80-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "46",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1007",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "81-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "47",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1008",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "82-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "48",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1009",
+  "NAME": "Муниципальное бюджетное образовательное учреждение",
+  "CODE": "83-munitsipalnoe-byudzhetnoe-obrazovatelnoe-uchrezhdenie",
+  "SORT": "49",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1030",
+  "NAME": "Образовательное учреждение",
+  "CODE": "104-obrazovatelnoe-uchrezhdenie",
+  "SORT": "50",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1034",
+  "NAME": "Образовательное учреждение",
+  "CODE": "108-obrazovatelnoe-uchrezhdenie",
+  "SORT": "51",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1035",
+  "NAME": "Образовательное учреждение",
+  "CODE": "109-obrazovatelnoe-uchrezhdenie",
+  "SORT": "52",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1039",
+  "NAME": "Образовательное учреждение",
+  "CODE": "113-obrazovatelnoe-uchrezhdenie",
+  "SORT": "53",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1041",
+  "NAME": "Образовательное учреждение",
+  "CODE": "115-obrazovatelnoe-uchrezhdenie",
+  "SORT": "54",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1047",
+  "NAME": "Образовательное учреждение",
+  "CODE": "121-obrazovatelnoe-uchrezhdenie",
+  "SORT": "55",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1055",
+  "NAME": "Образовательное учреждение",
+  "CODE": "129-obrazovatelnoe-uchrezhdenie",
+  "SORT": "56",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1715",
+  "NAME": "УВД г. Брест",
+  "CODE": "133-uvd-g-brest",
+  "SORT": "57",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1719",
+  "NAME": "Гимназия г. Сертолово",
+  "CODE": "134-gimnaziya-g-sertolovo1",
+  "SORT": "58",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1725",
+  "NAME": "Школа № 1288, г.Москва",
+  "CODE": "135-shkola-N1288-g-moskva",
+  "SORT": "59",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1726",
+  "NAME": "Центральная библиотека, г. Зарайск",
+  "CODE": "tsentralnaya-biblioteka-g-zaraysk",
+  "SORT": "60",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1727",
+  "NAME": "ЗАГС, г. Волгоград",
+  "CODE": "zags-g-volgograd",
+  "SORT": "61",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ },
+ {
+  "ID": "1748",
+  "NAME": "Иркутск  Дом офицеров Малый зал",
+  "CODE": "irkutsk-dom-ofitserov-malyy-zal",
+  "SORT": "500",
+  "ACTIVE": "Y",
+  "SEC": "19"
+ }
+]
