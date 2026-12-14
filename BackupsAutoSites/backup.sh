@@ -19,6 +19,8 @@ flock -n 9 || {
 exec > >(tee -a "$LOG_DIR/$DATE.log") 2>&1
 # shellcheck source=/dev/null
 . "$DIR/.env.yandex"
+# shellcheck source=/dev/null
+[ -f "$DIR/.env.telegram" ] && . "$DIR/.env.telegram" # TG_BOT_TOKEN, TG_CHAT_ID
 AUTH="Authorization: OAuth $YADISK_TOKEN"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
@@ -109,13 +111,23 @@ finalize() {
   }
   move "$dst.part" "$dst" || return 1
   log "  ${dst##*/}: $((size / 1048576)) МБ, md5 сверен"
+  [[ $dst == *db.sql.gz ]] && note+="БД " || note+="файлы "
+  note+="$((size / 1048576)) МБ, "
+}
+
+# Отчёт в группу Telegram (без parse_mode — имена сайтов не экранируем).
+tg() {
+  [ -n "${TG_BOT_TOKEN:-}" ] && [ -n "${TG_CHAT_ID:-}" ] || return 0
+  curl -sS --fail -o /dev/null --retry 3 "https://api.telegram.org/bot$TG_BOT_TOKEN/sendMessage" \
+    --data-urlencode "chat_id=$TG_CHAT_ID" --data-urlencode "text=$1" || log "не удалось отправить отчёт в Telegram"
 }
 
 backup_site() {
   local name=$1 pfx=$2 root=$3 cms=$4 host user pass
   local site="$BASE/$name" part="$BASE/$name/$DATE.part"
   if ! host=$(env_get "$pfx" HOST) || ! user=$(env_get "$pfx" USER) || ! pass=$(env_get "$pfx" PASS); then
-    log "  нет доступа $pfx в .env.backups"
+    note="нет доступа $pfx в .env.backups"
+    log "  $note"
     return 1
   fi
   mkdir_disk "$site"
@@ -123,18 +135,21 @@ backup_site() {
   mkdir_disk "$part"
   if [ "$cms" != static ]; then
     if ! { remote db | stream "$part/db.sql.gz"; } || ! finalize "$part/db.sql.gz" 1024; then
-      log "  ошибка дампа БД"
+      note="ошибка дампа БД"
+      log "  $note"
       remove "$part"
       return 1
     fi
   fi
   if ! { remote files | stream "$part/files.tar.gz"; } || ! finalize "$part/files.tar.gz" 102400; then
-    log "  ошибка архива файлов"
+    note="ошибка архива файлов"
+    log "  $note"
     remove "$part"
     return 1
   fi
   move "$part" "$site/$DATE" || {
-    log "  не удалось переименовать $DATE.part"; return 1
+    note="не удалось переименовать $DATE.part"
+    log "  $note"; return 1
   }
   # Новая версия на месте — удаляем лишние старые и хвосты упавших запусков.
   list_names "$site" | sort -r | awk -v k="$KEEP" '/^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/ { if (++n > k) print; next } /\.part$/ { print }' |
@@ -144,22 +159,28 @@ backup_site() {
 log "Старт бэкапа $DATE"
 report=()
 failed=0
+total=0
 while IFS='|' read -r -u 3 name pfx root cms; do
   [[ -z $name || $name == \#* ]] && continue
   [ $# -gt 0 ] && [[ " $* " != *" $name "* ]] && continue
   log "== $name ($cms)"
   t0=$SECONDS
+  note=""
+  total=$((total + 1))
   if backup_site "$name" "$pfx" "$root" "$cms"; then
-    report+=("OK      $name — $(((SECONDS - t0) / 60)) мин")
+    report+=("✅ $name — $note$(((SECONDS - t0) / 60)) мин")
   else
-    report+=("ОШИБКА  $name — см. /var/log/sheer-backup/$DATE.log на VPS")
-    failed=1
+    report+=("❌ $name — $note")
+    failed=$((failed + 1))
   fi
 done 3<"$DIR/sites.conf"
 
-summary=$(printf '%s\n' "Бэкап $DATE" "${report[@]}")
+if [ "$failed" -eq 0 ]; then head="✅ Бэкап сайтов $DATE: все $total ок"; else head="⚠️ Бэкап сайтов $DATE: ошибок $failed из $total"; fi
+summary=$(printf '%s\n' "$head" "" "${report[@]}")
+[ "$failed" -gt 0 ] && summary+=$'\n\n'"Подробности: /var/log/sheer-backup/$DATE.log на VPS"
 log "Итог:"$'\n'"$summary"
 # Отчёт последнего запуска — рядом с папками сайтов (txt Яндекс принимает без ограничения скорости).
 href=$(api GET /resources/upload --data-urlencode "path=$BASE/_отчёт.txt" --data-urlencode overwrite=true | jq -r .href) &&
   curl -sS --fail -o /dev/null -T - "$href" <<<"$summary"
-exit "$failed"
+tg "$summary"
+[ "$failed" -eq 0 ]
