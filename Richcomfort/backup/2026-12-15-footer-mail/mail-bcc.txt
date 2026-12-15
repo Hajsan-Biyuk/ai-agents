@@ -1,0 +1,8 @@
+Шаблоны писем владельцу до/после (BCC):
+56 | ASPRO_SEND_FORM_ADMIN_155 | было=[] | стало=[p.mail@sheer82.ru] | to=rich.comfort@bk.ru
+58 | ASPRO_SEND_FORM_ADMIN_151 | было=[] | стало=[p.mail@sheer82.ru] | to=rich.comfort@bk.ru
+60 | ASPRO_SEND_FORM_ADMIN_159 | было=[rich.comfort@bk.ru] | стало=[rich.comfort@bk.ru,p.mail@sheer82.ru] | to=rich.comfort@bk.ru
+62 | ASPRO_SEND_FORM_ADMIN_154 | было=[rich.comfort@bk.ru] | стало=[rich.comfort@bk.ru,p.mail@sheer82.ru] | to=#DEFAULT_EMAIL_FROM#
+64 | ASPRO_SEND_FORM_ADMIN_156 | было=[rich.comfort@bk.ru] | стало=[rich.comfort@bk.ru,p.mail@sheer82.ru] | to=#DEFAULT_EMAIL_FROM#
+66 | ASPRO_SEND_FORM_ADMIN_152 | было=[rich.comfort@bk.ru] | стало=[rich.comfort@bk.ru,p.mail@sheer82.ru] | to=#DEFAULT_EMAIL_FROM#
+68 | ASPRO_SEND_FORM_ADMIN_157 | было=[] | стало=[p.mail@sheer82.ru] | to=#DEFAULT_EMAIL_FROM#
