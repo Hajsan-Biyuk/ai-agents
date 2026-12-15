@@ -13,6 +13,9 @@ if (!defined('ABSPATH')) {
  * Запросы к Bot API без записи токена в журнал.
  */
 class TZ_Telegram {
+	const IP_OPTION = 'telegram_zayavki_api_ip';
+	const IPS = array('149.154.167.220', '149.154.166.110');
+
 	/**
 	 * Токен бота.
 	 *
@@ -270,12 +273,34 @@ class TZ_Telegram {
 			}
 		}
 
+		// Хостинг (Hostland) может резолвить api.telegram.org в заблокированный у него IP:
+		// 1-я попытка — сработавший раньше IP или DNS, 2-я и 3-я — известные IP Bot API. Сертификат и SNI те же.
+		$saved_ip = (string) get_option(self::IP_OPTION, '');
+		$ip = $attempt === 1 ? $saved_ip : (self::IPS[$attempt - 2] ?? '');
+		$pin = static function ($handle, $r, $url) use ($ip) {
+			if (strpos($url, 'https://api.telegram.org/') !== 0) {
+				return;
+			}
+			curl_setopt($handle, CURLOPT_CONNECTTIMEOUT, 5);
+			if ($ip !== '') {
+				curl_setopt($handle, CURLOPT_RESOLVE, array('api.telegram.org:443:' . $ip));
+			}
+		};
+		add_action('http_api_curl', $pin, 10, 3);
 		$response = wp_remote_post(
 			'https://api.telegram.org/bot' . $this->token . '/' . rawurlencode($method),
 			$args
 		);
+		remove_action('http_api_curl', $pin, 10);
+
+		if (!is_wp_error($response) && $attempt > 1 && $ip !== '' && $ip !== $saved_ip) {
+			update_option(self::IP_OPTION, $ip, false);
+		}
 
 		if (is_wp_error($response)) {
+			if ($attempt === 1 && $saved_ip !== '') {
+				delete_option(self::IP_OPTION);
+			}
 			if ($attempt < 3 && $method !== 'getUpdates') {
 				return $this->request($method, $params, $http, $attempt + 1);
 			}

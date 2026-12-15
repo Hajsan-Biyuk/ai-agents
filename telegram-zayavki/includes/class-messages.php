@@ -174,8 +174,10 @@ class TZ_Messages {
 			$rest[$key] = $value;
 		}
 		ksort($rest);
-		foreach ($rest as $key => $value) {
-			$line = self::field_line($key, $value);
+		// Поля формы — в порядке формы и с подписью вместо имени вроде tel-328, остальное после.
+		$tag_labels = self::cf7_tag_labels($form);
+		foreach (array_keys(array_intersect_key($tag_labels, $rest) + $rest) as $key) {
+			$line = self::field_line($tag_labels[$key] ?? $key, $rest[$key]);
 			if ($line !== '') {
 				$lines[] = $line;
 			}
@@ -301,6 +303,7 @@ class TZ_Messages {
 			'checkbox-mail' => true,
 			'your-ip' => true,
 			'alt_s' => true,
+			'g-recaptcha-response' => true,
 		);
 
 		$honeypot = '';
@@ -333,6 +336,29 @@ class TZ_Messages {
 		}
 
 		return $skip;
+	}
+
+	/**
+	 * Подписи полей формы в порядке формы: tel — «Телефон», email — «E-mail», иначе placeholder.
+	 *
+	 * @param WPCF7_ContactForm $form Форма.
+	 * @return array<string, string>
+	 */
+	private static function cf7_tag_labels($form) {
+		$labels = array();
+		if (!is_object($form) || !method_exists($form, 'scan_form_tags')) {
+			return $labels;
+		}
+		foreach ($form->scan_form_tags() as $tag) {
+			$name = is_object($tag) && isset($tag->name) ? (string) $tag->name : '';
+			if ($name === '') {
+				continue;
+			}
+			$base = (string) ($tag->basetype ?? '');
+			$placeholder = method_exists($tag, 'has_option') && $tag->has_option('placeholder') && !empty($tag->values[0]) ? (string) $tag->values[0] : '';
+			$labels[$name] = $base === 'tel' ? 'Телефон' : ($base === 'email' ? 'E-mail' : ($placeholder !== '' ? $placeholder : $name));
+		}
+		return $labels;
 	}
 
 	/**

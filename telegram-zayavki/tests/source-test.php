@@ -1,5 +1,5 @@
 <?php
-// Самопроверка TZ_Source::describe/lines без WordPress: php tests/source-test.php
+// Самопроверка TZ_Source и TZ_Messages без WordPress: php tests/source-test.php
 define('ABSPATH', __DIR__);
 function wp_parse_url($u, $c = -1) { return parse_url($u, $c); }
 function wp_unslash($v) { return $v; }
@@ -48,4 +48,20 @@ foreach (array(
 ) as $in => $want) {
 	assert(TZ_Messages::page_url($in) === $want, TZ_Messages::page_url($in));
 }
+// Заявка CF7: поля без стандартных имён — подпись по типу/placeholder, порядок формы, токен капчи скрыт.
+function get_option($k, $d = false) { return $d; }
+class TZ_Test_Tag {
+	public $basetype; public $name; public $values; private $opts;
+	public function __construct($b, $n, $o = array(), $v = array()) { $this->basetype = $b; $this->name = $n; $this->opts = $o; $this->values = $v; }
+	public function has_option($o) { return in_array($o, $this->opts, true); }
+}
+class TZ_Test_Form {
+	public function title() { return 'Запись'; }
+	public function scan_form_tags() {
+		return array(new TZ_Test_Tag('text', 'text-179', array('class:x', 'placeholder', 'akismet:author'), array('Ваше имя')), new TZ_Test_Tag('tel', 'tel-141', array('placeholder'), array('Номер телефона')), new TZ_Test_Tag('acceptance', 'acceptance-197'));
+	}
+}
+$msg = TZ_Messages::cf7(new TZ_Test_Form(), array('tel-141' => '+7 978 000-00-00', 'text-179' => 'Иван', 'acceptance-197' => '1', 'g-recaptcha-response' => 'tok', 'extra' => 'x'), '');
+assert(strpos($msg, "<b>Ваше имя:</b> Иван\n<b>Телефон:</b> +7 978 000-00-00\n<b>extra:</b> x") !== false, $msg);
+assert(strpos($msg, 'tok') === false && strpos($msg, 'acceptance') === false, $msg);
 echo "OK\n";
