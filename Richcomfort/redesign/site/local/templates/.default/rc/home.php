@@ -326,7 +326,7 @@ $rcPhones = rc_phones();
 </section>
 
 <section class="rc-lead" style="--rc-img:url('<?= RC_DIR ?>/img/bg-form.webp')">
-    <div class="rc-wrap rc-lead__inner">
+    <div class="rc-wrap"><div class="rc-lead__inner">
         <div class="rc-lead__info">
             <?= rc_head("форма связи", "Оставьте заявку") ?>
             <div class="rc-lead__text"><?php rc_inc("include/mainpage/text-under-title/form-list.php"); ?></div>
@@ -370,7 +370,7 @@ $rcPhones = rc_phones();
                 false,
             ); ?>
         </div>
-    </div>
+    </div></div>
 </section>
 
 </div>

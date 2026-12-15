@@ -240,12 +240,37 @@
     }
   }
 
+  // Форма Аспро в блоке «Оставьте заявку»: подписи полей — в подсказки внутри полей, как в макете.
+  // Наблюдатель — потому что Аспро перерисовывает форму по AJAX.
+  function initLeadForm() {
+    var box = document.querySelector(".rc-lead__form");
+    if (!box) return;
+    var fill = function () {
+      box.querySelectorAll(".form-group > label").forEach(function (l) {
+        var f = l.parentNode.querySelector(
+          "input:not([type=hidden]):not([type=checkbox]), textarea",
+        );
+        if (f && !f.getAttribute("placeholder"))
+          f.setAttribute(
+            "placeholder",
+            l.textContent.replace(/[\s:*]+$/, "").trim(),
+          );
+      });
+    };
+    fill();
+    if (window.MutationObserver)
+      new MutationObserver(fill).observe(box, {
+        childList: true,
+        subtree: true,
+      });
+  }
   function init() {
     initHeader();
     initCart();
     initTabs();
     initSlider();
     initThanks();
+    initLeadForm();
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init);

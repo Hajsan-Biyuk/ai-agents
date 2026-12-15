@@ -178,11 +178,13 @@
   color: var(--rc-green);
 }
 /* Блик по прототипу Figma: полоса 15px под 30°, вправо 1,2 с, назад 1,5 с, по кругу. В шапке — без блика, как в макете */
-.rc-on .rc-btn:not(.rc-btn--ghost) {
+.rc-on .rc-btn:not(.rc-btn--ghost),
+.rc-on .rc-lead__form .form-footer__btn .btn {
   position: relative;
   overflow: hidden;
 }
-.rc-on .rc-btn:not(.rc-btn--ghost)::after {
+.rc-on .rc-btn:not(.rc-btn--ghost)::after,
+.rc-on .rc-lead__form .form-footer__btn .btn::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -200,7 +202,8 @@
   animation: rc-shine-even 3s infinite; /* «Заказать» в макете: 1,5 + 1,5 с */
 }
 .rc-on .rc-header .rc-btn::after,
-.rc-on .rc-btn.loadings::after {
+.rc-on .rc-btn.loadings::after,
+.rc-on .rc-lead__form .form-footer__btn .btn.loadings::after {
   content: none;
 }
 @keyframes rc-shine {
@@ -430,7 +433,7 @@
 .rc-on .rc-soc {
   display: flex;
   align-items: center;
-  gap: calc(10px * var(--rc-k));
+  gap: 12px;
 }
 .rc-on .rc-soc__item {
   display: block;
@@ -440,8 +443,12 @@
     transform 0.2s;
 }
 .rc-on .rc-soc__item .rc-ic {
-  width: calc(28px * var(--rc-k));
-  height: calc(28px * var(--rc-k));
+  width: 36px; /* крупнее по просьбе 15.12, без --rc-k */
+  height: 36px;
+}
+.rc-on .rc-footer__soc .rc-ic {
+  width: 40px;
+  height: 40px;
 }
 .rc-on .rc-soc__item:hover {
   color: var(--rc-green);
@@ -884,6 +891,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 38%;
 }
 .rc-on .rc-hero__slide::after {
   content: "";
@@ -1188,11 +1196,11 @@
   content: "";
   position: absolute;
   inset: 0;
+  /* в макете затемнения нет — левая часть фото тёмная; лёгкая подложка под текст на случай другого фото */
   background: linear-gradient(
     90deg,
-    rgba(10, 9, 8, 0.92) 0%,
-    rgba(10, 9, 8, 0.7) 35%,
-    rgba(10, 9, 8, 0) 65%
+    rgba(10, 9, 8, 0.55) 0%,
+    rgba(10, 9, 8, 0) 45%
   );
 }
 .rc-on .rc-promo__content {
@@ -1278,45 +1286,59 @@
 }
 
 /* ---------- форма заявки ---------- */
+/* Блок формы по макету: карточка с рамкой, фото без затемнения (тёмная левая часть — в самом фото) */
 .rc-on .rc-lead {
   position: relative;
-  padding: calc(100px * var(--rc-k)) 0;
-  background-color: var(--rc-bg);
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(22, 20, 19, 0.92) 0%,
-      rgba(22, 20, 19, 0.75) 50%,
-      rgba(22, 20, 19, 0.55) 100%
-    ),
-    var(--rc-img, none);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  padding: calc(60px * var(--rc-k)) 0;
 }
 .rc-on .rc-lead__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, calc(560px * var(--rc-k)));
+  grid-template-columns:
+    minmax(0, calc(672px * var(--rc-k)))
+    minmax(0, calc(588px * var(--rc-k)));
+  justify-content: space-between;
   gap: calc(48px * var(--rc-k));
   align-items: center;
+  padding: calc(48px * var(--rc-k));
+  border: 1px solid var(--rc-line);
+  border-radius: calc(8px * var(--rc-k));
+  background: var(--rc-bg) var(--rc-img, none) 50% 45% / cover no-repeat;
+}
+.rc-on .rc-lead .rc-head {
+  margin-bottom: calc(20px * var(--rc-k));
+}
+.rc-on .rc-lead .rc-head__sub {
+  color: var(--rc-green);
+}
+.rc-on .rc-lead .rc-head__title {
+  font: 700 max(14px, calc(72px * var(--rc-k)))/1.2 var(--rc-font);
+  text-transform: none;
 }
 .rc-on .rc-lead__text {
-  max-width: calc(560px * var(--rc-k));
   color: #fff;
-  font: 500 max(14px, calc(18px * var(--rc-k)))/1.4 var(--rc-font);
+  font: 500 max(14px, calc(20px * var(--rc-k)))/1.4 var(--rc-font);
 }
 .rc-on .rc-lead__text p {
   margin: 0;
 }
 .rc-on .rc-lead .rc-features {
-  max-width: calc(660px * var(--rc-k));
+  gap: calc(24px * var(--rc-k));
+  margin-top: calc(43px * var(--rc-k));
+}
+.rc-on .rc-lead .rc-feature {
+  min-height: calc(154px * var(--rc-k));
+  background: none;
+  backdrop-filter: none;
+  font-size: max(14px, calc(20px * var(--rc-k)));
+}
+.rc-on .rc-lead .rc-feature .rc-ic {
+  width: calc(48px * var(--rc-k));
+  height: calc(48px * var(--rc-k));
 }
 .rc-on .rc-lead__form {
-  padding: calc(40px * var(--rc-k));
-  border: 1px solid var(--rc-line);
-  border-radius: calc(8px * var(--rc-k));
-  background: rgba(25, 28, 26, 0.92);
-  backdrop-filter: blur(6px);
+  padding: calc(36px * var(--rc-k));
+  border-radius: calc(12px * var(--rc-k));
+  background: #161413;
   font-family: var(--rc-font);
 }
 .rc-on .rc-lead__form .form-list,
@@ -1338,7 +1360,17 @@
   display: none !important;
 }
 .rc-on .rc-lead__form .form-group {
-  margin-bottom: calc(14px * var(--rc-k));
+  position: relative;
+  margin-bottom: calc(12px * var(--rc-k));
+}
+/* подписи полей — в подсказках внутри полей (rc.js), сами подписи остаются для экранных читалок */
+.rc-on .rc-lead__form .form-group > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .rc-on .rc-lead__form .form-control,
 .rc-on .rc-lead__form input[type="text"],
@@ -1356,7 +1388,8 @@
   box-shadow: none;
 }
 .rc-on .rc-lead__form .form-control::placeholder {
-  color: rgba(25, 28, 32, 0.6);
+  color: rgba(25, 28, 26, 0.75);
+  opacity: 1;
 }
 .rc-on .rc-lead__form .form-control.error {
   box-shadow: inset 0 0 0 2px #f45151;
@@ -1368,8 +1401,9 @@
 .rc-on .rc-lead__form .form-footer {
   display: flex;
   flex-direction: column-reverse;
-  gap: calc(20px * var(--rc-k));
-  margin-top: calc(6px * var(--rc-k));
+  gap: calc(24px * var(--rc-k));
+  margin-top: calc(12px * var(--rc-k));
+  padding-top: 0; /* у Аспро 20px — в макете от поля до кнопки 24 */
 }
 .rc-on .rc-lead__form .userconsent-wrap {
   margin: 0;
@@ -1392,8 +1426,8 @@
 .rc-on .rc-lead__form .form-checkbox__label,
 .rc-on .rc-lead__form .form-checkbox__label span,
 .rc-on .rc-lead__form .licence_block label {
-  color: rgba(232, 222, 202, 0.75);
-  font: 500 12px/1.4 var(--rc-font);
+  color: rgba(232, 222, 202, 0.65);
+  font: 400 14px/1.43 var(--rc-font);
 }
 .rc-on .rc-lead__form .licence_block a {
   color: var(--rc-beige);
@@ -2014,6 +2048,10 @@
   }
   .rc-on .rc-lead__inner {
     grid-template-columns: minmax(0, 1fr);
+    /* одна колонка — под текстом светлая часть фото, нужна подложка */
+    background-image:
+      linear-gradient(rgba(22, 20, 19, 0.72), rgba(22, 20, 19, 0.85)),
+      var(--rc-img, none);
   }
   .rc-on .rc-footer__main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2130,7 +2168,17 @@
     min-height: 360px;
   }
   .rc-on .rc-lead {
-    padding: 64px 0;
+    padding: 40px 0;
+  }
+  .rc-on .rc-lead__inner {
+    padding: 32px 24px;
+  }
+  .rc-on .rc-lead .rc-head__title {
+    font-size: 44px;
+  }
+  .rc-on .rc-lead__text,
+  .rc-on .rc-lead .rc-feature {
+    font-size: 18px;
   }
   .rc-on .rc-shero {
     min-height: 520px;
@@ -2181,6 +2229,13 @@
     flex-direction: row;
     text-align: left;
   }
+  .rc-on .rc-lead .rc-feature {
+    min-height: 0;
+  }
+  .rc-on .rc-lead .rc-feature .rc-ic {
+    width: 36px;
+    height: 36px;
+  }
   .rc-on .rc-points {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2209,6 +2264,16 @@
 @media (max-width: 575px) {
   .rc-on .rc-wrap {
     padding: 0 16px;
+  }
+  .rc-on .rc-lead__inner {
+    padding: 24px 16px;
+  }
+  .rc-on .rc-lead .rc-head__title {
+    font-size: 32px;
+  }
+  .rc-on .rc-lead__text,
+  .rc-on .rc-lead .rc-feature {
+    font-size: 16px;
   }
   .rc-on .rc-head__title {
     font-size: 26px;
