@@ -205,11 +205,47 @@
     sync();
   }
 
+  // Успешная отправка формы Аспро → /spasibo/. Корзина (/cart/) не трогаем: у заказа своя страница подтверждения.
+  function initThanks() {
+    if (!window.BX || /^\/(cart|spasibo)\//.test(location.pathname)) return;
+    var formName = "";
+    var sent = false;
+    var go = function () {
+      if (sent) return;
+      sent = true;
+      // цель Метрики Аспро шлёт в том же onCounterGoals — даём запросу уйти
+      window.setTimeout(function () {
+        location.href =
+          "/spasibo/" + (/_feedback$/.test(formName) ? "?f=review" : "");
+      }, 800);
+    };
+    BX.addCustomEvent("onSubmitForm", function (e) {
+      if (e && e.form_name) formName = e.form_name;
+    });
+    BX.addCustomEvent("onCounterGoals", function (e) {
+      if (e && /^goal_webform_success/.test(e.goal || "")) go();
+    });
+    // запасной путь: цели форм можно выключить в настройках Аспро — тогда ловим блок успеха
+    var done = ".form.success, .form.form--success";
+    if (document.querySelector(done)) go();
+    if (window.MutationObserver) {
+      new MutationObserver(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].addedNodes.length && document.querySelector(done)) {
+            go();
+            return;
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   function init() {
     initHeader();
     initCart();
     initTabs();
     initSlider();
+    initThanks();
   }
   if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", init);

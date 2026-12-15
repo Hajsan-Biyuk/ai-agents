@@ -63,6 +63,13 @@ CHECKS = [
     },
     {"path": "/product/" + NEW, "has": ['id="rc-header"', 'id="rc-footer"']},
     {"path": "/sales/" + NEW, "has": ['id="rc-header"', 'id="pagetitle"']},
+    # страница «Спасибо»: свой h1, заголовок Аспро скрыт, noindex
+    {
+        "path": "/spasibo/" + NEW,
+        "has": ['class="rc-thanks"', "noindex", 'id="rc-footer"'],
+        "not": ['id="pagetitle"'],
+        "h1": 1,
+    },
 ]
 
 
