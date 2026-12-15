@@ -177,6 +177,58 @@
   background: rgba(132, 200, 0, 0.12);
   color: var(--rc-green);
 }
+/* Блик по прототипу Figma: полоса 15px под 30°, вправо 1,2 с, назад 1,5 с, по кругу. В шапке — без блика, как в макете */
+.rc-on .rc-btn:not(.rc-btn--ghost) {
+  position: relative;
+  overflow: hidden;
+}
+.rc-on .rc-btn:not(.rc-btn--ghost)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    150deg,
+    transparent calc(50% - 7.5px * var(--rc-k)),
+    rgba(255, 255, 255, 0.6) 0 calc(50% + 7.5px * var(--rc-k)),
+    transparent 0
+  );
+  transform: translateX(calc(-50% - 80px));
+  animation: rc-shine 2.7s infinite;
+  pointer-events: none;
+}
+.rc-on .rc-card .rc-btn::after {
+  animation: rc-shine-even 3s infinite; /* «Заказать» в макете: 1,5 + 1,5 с */
+}
+.rc-on .rc-header .rc-btn::after,
+.rc-on .rc-btn.loadings::after {
+  content: none;
+}
+@keyframes rc-shine {
+  0% {
+    transform: translateX(calc(-50% - 80px));
+    animation-timing-function: ease-out;
+  }
+  44.4% {
+    transform: translateX(calc(50% + 80px));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translateX(calc(-50% - 80px));
+  }
+}
+@keyframes rc-shine-even {
+  0% {
+    transform: translateX(calc(-50% - 80px));
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateX(calc(50% + 80px));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translateX(calc(-50% - 80px));
+  }
+}
 .rc-on .rc-more {
   display: flex;
   align-items: center;
@@ -598,12 +650,17 @@
   color: #fff;
   font: 600 14px/1.2 var(--rc-font);
   cursor: pointer;
+  /* заливка при наведении — внутренней тенью: градиентный фон не анимируется */
+  box-shadow: inset 0 0 0 100px rgba(132, 200, 0, 0);
   transition:
-    background 0.2s,
-    color 0.2s;
+    box-shadow 0.3s ease-out,
+    color 0.3s ease-out;
 }
-.rc-on .rc-tab:hover {
-  color: var(--rc-green);
+@media (hover: hover) {
+  .rc-on .rc-tab:hover {
+    box-shadow: inset 0 0 0 100px var(--rc-green);
+    color: var(--rc-dark);
+  }
 }
 .rc-on .rc-tab.is-active {
   background:
@@ -894,15 +951,21 @@
   padding: calc(26px * var(--rc-k)) calc(26px * var(--rc-k))
     calc(26px * var(--rc-k)) calc(32px * var(--rc-k));
   border-radius: calc(24px * var(--rc-k));
+  /* Градиенты по Figma. Картинка 200%: правая нижняя половина — обычный вид, левая верхняя — наведение
+     (свет перетекает из правого нижнего угла в левый верхний за 1 с, как smart animate в прототипе) */
   background: linear-gradient(
-    151deg,
-    rgba(0, 0, 0, 0.55) 21%,
-    rgba(25, 28, 32, 0.55) 100%
-  );
+      to bottom right,
+      rgba(255, 255, 255, 0.3) -5%,
+      rgba(78, 80, 83, 0.53) 22%,
+      rgba(25, 28, 32, 0.6) 39%,
+      rgba(12, 13, 15, 0.76) 69%,
+      rgba(133, 130, 127, 0.76) 100%
+    )
+    100% 100% / 200% 200%;
   backdrop-filter: blur(8px);
   color: #fff;
   text-decoration: none;
-  transition: transform 0.2s;
+  transition: background-position 1s ease-out;
 }
 .rc-on .rc-badge::before {
   content: "";
@@ -910,7 +973,14 @@
   inset: 0;
   padding: 2px;
   border-radius: inherit;
-  background: linear-gradient(-55deg, #e8deca 0%, #84c800 95%);
+  background: linear-gradient(
+      to bottom right,
+      #e8deca 2.5%,
+      #84c800 48% 52.5%,
+      #e8deca 97.5%
+    )
+    100% 100% / 200% 200%;
+  transition: background-position 1s ease-out;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -918,8 +988,11 @@
   mask-composite: exclude;
   pointer-events: none;
 }
-.rc-on a.rc-badge:hover {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .rc-on .rc-badge:hover,
+  .rc-on .rc-badge:hover::before {
+    background-position: 0 0;
+  }
 }
 .rc-on .rc-badge__num {
   color: var(--rc-green);
@@ -985,11 +1058,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(10, 9, 8, 0.85) 0%,
-    rgba(10, 9, 8, 0) 45%
-  );
+  background: linear-gradient(180deg, rgba(25, 28, 32, 0) 61%, #191c20 97.5%);
 }
 .rc-on .rc-tile:hover img {
   transform: scale(1.05);
@@ -1555,7 +1624,8 @@
       rgba(8, 7, 6, 0.45) 50%,
       rgba(8, 7, 6, 0.1) 80%
     ),
-    linear-gradient(0deg, rgba(22, 20, 19, 1) 0%, rgba(22, 20, 19, 0) 30%);
+    linear-gradient(0deg, rgba(22, 20, 19, 1) 0%, rgba(22, 20, 19, 0) 30%),
+    linear-gradient(180deg, rgba(25, 28, 32, 0.93) 0%, rgba(25, 28, 32, 0) 50%);
 }
 .rc-on .rc-shero__inner {
   position: relative;
@@ -1610,9 +1680,19 @@
   min-height: calc(204px * var(--rc-k));
   justify-content: center;
   background: linear-gradient(
-    138deg,
-    rgba(132, 200, 0, 0) 31%,
-    rgba(132, 200, 0, 0.3) 100%
+      to bottom right,
+      rgba(132, 200, 0, 0.3) 0%,
+      rgba(132, 200, 0, 0) 27.5% 67%,
+      rgba(132, 200, 0, 0.27) 100%
+    )
+    100% 100% / 200% 200%;
+}
+.rc-on .rc-badge--box::before {
+  background-image: linear-gradient(
+    to bottom right,
+    #84c800 2.5%,
+    #e8deca 48% 52.5%,
+    #84c800 97.5%
   );
 }
 .rc-on .rc-sale__h {
