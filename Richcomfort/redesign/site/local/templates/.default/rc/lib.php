@@ -345,8 +345,7 @@ function rc_card(array $it)
         $p = rc_num(rc_prop($it, "PRICE"));
         $o = rc_num(rc_prop($it, "PRICEOLD"));
         if ($p !== null && $o !== null && $o > $p) {
-            $eco = number_format($o - $p, 0, ",", " ") . " " .
-                trim(html_entity_decode($cur, ENT_QUOTES, "UTF-8"));
+            $eco = rc_price(number_format($o - $p, 0, ",", " "), $cur);
         }
     }
     $pic = (int) ($it["PREVIEW_PICTURE"] ?: $it["DETAIL_PICTURE"]);
