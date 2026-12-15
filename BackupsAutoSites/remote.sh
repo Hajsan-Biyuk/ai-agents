@@ -20,6 +20,18 @@ if [ "$MODE" = files ]; then
   exit
 fi
 
+# CMS=sqlite:<путь от ROOT> — SQLite без PHP (zavod-doorhan.ru). .dump читает в одной транзакции:
+# согласованный снимок, а живой файл с WAL в tar может попасть посреди записи.
+if [ "${CMS#sqlite:}" != "$CMS" ]; then
+  f=${CMS#sqlite:}
+  # Без проверки sqlite3 молча создаст пустую базу и «успешно» её выгрузит.
+  [ -f "$f" ] || {
+    echo "нет файла SQLite $ROOT/$f" >&2; exit 7
+  }
+  nice -n 19 sqlite3 -bail -readonly "$f" .dump | nice -n 19 gzip -1
+  exit
+fi
+
 umask 077
 CNF=$(mktemp) || exit 4
 trap 'rm -f "$CNF"' EXIT
