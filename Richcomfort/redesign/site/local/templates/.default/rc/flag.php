@@ -4,9 +4,9 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 }
 
 // Редизайн richcomfort.ru по Figma (исходник: Cursor-sheer/Richcomfort/redesign).
-// Для всех включается только по команде: RC_DEFAULT_ON = true. Откат — false.
+// Для всех включён 15.12.2026 по команде. Откат — RC_DEFAULT_ON = false.
 if (!defined("RC_DEFAULT_ON")) {
-    define("RC_DEFAULT_ON", false);
+    define("RC_DEFAULT_ON", true);
 }
 
 // ?rc_preview=1 — новая версия себе (cookie 30 дней), ?rc_preview=0 — старая.
