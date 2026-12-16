@@ -3,7 +3,7 @@
 // Откат: CIBlock INDEX_ELEMENT/INDEX_SECTION = Y и переиндексация.
 CModule::IncludeModule('search'); CModule::IncludeModule('iblock');
 global $DB;
-$ib = CIBlock::GetByID(8)->Fetch();
+$ib = CIBlock::GetList([], ['ID' => 8, 'CHECK_PERMISSIONS' => 'N'])->Fetch();
 echo 'ИБ 8: ', $ib['NAME'], ' ACTIVE=', $ib['ACTIVE'], ' INDEX_ELEMENT=', $ib['INDEX_ELEMENT'], ' INDEX_SECTION=', $ib['INDEX_SECTION'], "\n";
 if ($ib['ACTIVE'] !== 'N') exit("СТОП: ИБ 8 активен, не трогаю\n");
 $ob = new CIBlock;
