@@ -3882,10 +3882,15 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 	input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select {font-size: 16px !important;}
 }
 
-/* 16.12 «Бренды» на телефоне: 2 логотипа в ряд по центру (custom.js), стрелки внутри ряда — были за краем экрана */
+/* 16.12 телефон: «Бренды» 2 логотипа в ряд по центру (custom.js); стрелки «Брендов» и «Новинок» внутри экрана — были за краем */
 @media (max-width: 767px) {
 	.section-brands .swiper-catalog-wrapper {padding: 0 45px;}
 	.section-brands .swiper--catalog .swiper-slide {justify-content: center;}
 	.opt-section.section-brands .swiper-catalog-wrapper .btn-swipe.swiper-button-prev {left: 0;}
 	.opt-section.section-brands .swiper-catalog-wrapper .btn-swipe.swiper-button-next {right: 0;}
+	/* «Новинки» главной: стрелки по бокам карточки, по центру фото (14 + 325/2 − 35/2) */
+	.section-catalog.opt-section .swiper-catalog-wrapper {padding: 0 42px;}
+	.opt-section.section-catalog .swiper-catalog-wrapper .btn-swipe {top: 159px; margin-top: 0;}
+	.opt-section.section-catalog .swiper-catalog-wrapper .btn-swipe.swiper-button-prev {left: 0;}
+	.opt-section.section-catalog .swiper-catalog-wrapper .btn-swipe.swiper-button-next {right: 0;}
 }
