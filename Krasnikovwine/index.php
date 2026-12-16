@@ -21,6 +21,7 @@ $APPLICATION->SetTitle("Krasnikov Wine - Сеть винных магазино�
 	"bitrix:news.list",
 	"fv_main_slider",
 	Array(
+		"KW_DEVICE" => (new \Bitrix\Conversion\Internals\MobileDetect)->isMobile() ? "mobile" : "desktop", // шаблон берёт картинку по устройству — свой кеш на тип
 		"IBLOCK_ID" => "5",
 		"IBLOCK_TYPE" => "news",
 		"NEWS_COUNT" => "10",

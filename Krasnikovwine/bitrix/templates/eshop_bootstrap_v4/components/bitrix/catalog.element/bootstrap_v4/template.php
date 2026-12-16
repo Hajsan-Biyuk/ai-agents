@@ -210,7 +210,7 @@ if (!empty($arResult['RATING']) && !empty($arResult['RATING_COUNT'])) {
 }
 
 // URL текущей страницы
-$pageUrl = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+$pageUrl = 'https://krasnikovwine.ru' . $APPLICATION->GetCurPage(false); // без ?меток и Host: шаблон кешируется
 
 // SKU (артикул)
 $sku = !empty($arResult['DETAIL_PAGE_URL']) 
