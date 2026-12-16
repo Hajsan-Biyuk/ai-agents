@@ -350,4 +350,13 @@ require_once __DIR__ . '/include/kw_tg.php';
 \Bitrix\Main\EventManager::getInstance()->addEventHandler('sale', 'OnSaleOrderSaved', ['KwTg', 'onOrderSaved']);
 AddEventHandler('main', 'OnBeforeEventAdd', ['KwTg', 'onMailEvent']);
 
+// Push&Pull (pull.client + protobuf, ~450 КБ) гостям не нужен, а модуль грузил его всем в OnProlog.
+// Его обработчик main/OnProlog снят 16.12.2026; здесь подключаем только вошедшим и в админке.
+// Откат: RegisterModuleDependences('main', 'OnProlog', 'pull', 'CPullOptions', 'OnProlog', 100) и убрать блок.
+AddEventHandler('main', 'OnProlog', function () {
+	if ((defined('ADMIN_SECTION') && ADMIN_SECTION === true) || (is_object($GLOBALS['USER']) && $GLOBALS['USER']->IsAuthorized())) {
+		if (\Bitrix\Main\Loader::includeModule('pull')) \CPullOptions::OnProlog();
+	}
+});
+
 ?>
