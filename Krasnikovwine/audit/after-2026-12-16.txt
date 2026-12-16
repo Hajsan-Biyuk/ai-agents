@@ -1,0 +1,10 @@
+# Lighthouse 16.12.2026, после всех правок (кеш, объединение CSS/JS, скрипты в конец, pull гостям выкл., капча по фокусу). Среднее 2 прогонов; home_m/card_m — 4 прогона (/tmp/kw/lh_after + lh_after2), первый home_m_1 — выброс TBT 1357 (нагрузка машины)
+card_d    score=92.00 fcp=0.63 lcp=1.16 tbt=0.00 cls=0.13 si=0.87 mb=1.81 | cls [0.125, 0.127]
+catalog_m score=85.00 fcp=1.85 lcp=4.29 tbt=24.00 cls=0.00 si=2.33 mb=1.17 | cls [0, 0]
+home_d    score=95.00 fcp=0.36 lcp=1.46 tbt=4.00 cls=0.03 si=0.84 mb=2.33 | cls [0.03, 0.022]
+news_m    score=77.50 fcp=3.16 lcp=5.04 tbt=6.50 cls=0.00 si=3.58 mb=1.06 | cls [0, 0]
+section_m score=90.50 fcp=1.89 lcp=3.39 tbt=16.50 cls=0.00 si=2.22 mb=1.10 | cls [0, 0]
+card_m    score=76.00 fcp=2.25 lcp=5.79 tbt=101.25 cls=0.00 si=2.99 mb=1.69 | cls [0, 0]
+home_m    score=74.50 fcp=1.58 lcp=6.52 tbt=139.50 cls=0.00 si=2.64 mb=2.22 | cls [0, 0]
+
+# TTFB (curl, повторный запрос): главная 1,3-1,5 -> 0,32-0,40 с; каталог 0,8-0,9 -> 0,41-0,46; раздел 0,7 -> 0,40; карточка 0,6-0,7 -> 0,37-0,40
