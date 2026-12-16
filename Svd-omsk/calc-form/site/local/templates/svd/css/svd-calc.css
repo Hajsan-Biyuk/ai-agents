@@ -1,0 +1,206 @@
+/* Главная, блок «Закажите расчёт стоимости» — Figma СВД, узел 29:95 (синий вариант) */
+.svd-calc {
+  margin-top: 40px;
+  padding: 56px;
+  background: #1e1e4e url(/local/templates/svd/img/svd-calc-bg.webp) left
+    center / cover no-repeat;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.svd-calc__head {
+  max-width: 807px;
+  margin-bottom: 80px;
+}
+.svd-calc__label {
+  display: inline-block;
+  padding: 12px 16px;
+  background: #edeef4;
+  color: #2f2d6c;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* ≤1550px размер и нижний отступ h2 задаёт сайт (инлайн !important в footer.php) — как у всех заголовков */
+.svd-calc__title {
+  margin: 12px 0 34px;
+  color: #fff;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.svd-calc__desc {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.svd-calc__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.svd-calc__status {
+  font-size: 16px;
+  font-weight: 600;
+}
+.svd-calc__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.svd-calc__input,
+.svd-calc__file {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 57px;
+  padding: 0 16px;
+  border: 1px solid #fff;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 400;
+}
+.svd-calc__input::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+.svd-calc__input:focus {
+  box-shadow: inset 0 0 0 1px #fff;
+}
+.svd-calc__input:-webkit-autofill {
+  -webkit-box-shadow: inset 0 0 0 100px #1e1e4e;
+  -webkit-text-fill-color: #fff;
+}
+.svd-calc__file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  /* пунктир 4/4 как в макете: обычный dashed браузеры рисуют по-своему */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' stroke='%23fff' stroke-width='2' stroke-dasharray='4 4'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+.svd-calc__file:focus-within {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.svd-calc__file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.svd-calc__file svg {
+  flex: none;
+}
+.svd-calc__file .file-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.svd-calc__submit {
+  flex: none;
+  width: 323px;
+  height: 60px;
+  margin-left: 14px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 0;
+  background: #3441a0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.svd-calc__submit:hover {
+  background-color: #2a3486;
+}
+.svd-calc__submit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.svd-calc__agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #edeef4;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.svd-calc__agree a {
+  color: inherit;
+  text-decoration: underline;
+}
+.svd-calc__agree input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E8DECA' d='M21 2H3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Zm-1 18H4V4h16v16Z'/%3E%3C/svg%3E")
+    center / 24px no-repeat;
+  cursor: pointer;
+}
+.svd-calc__agree input:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E8DECA' d='M10.21 14.75a1 1 0 0 0 1.42 0l4.08-4.08a1 1 0 0 0-1.42-1.42l-3.37 3.38-1.21-1.22a1 1 0 0 0-1.42 1.42l1.92 1.92ZM21 2H3a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Zm-1 18H4V4h16v16Z'/%3E%3C/svg%3E");
+}
+.svd-calc__agree input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+  .svd-calc {
+    padding: 40px;
+  }
+  .svd-calc__head {
+    margin-bottom: 48px;
+  }
+  .svd-calc__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .svd-calc__submit {
+    width: auto;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .svd-calc {
+    margin-top: 20px;
+    padding: 32px 20px;
+    background-image: none;
+  }
+  .svd-calc__head {
+    margin-bottom: 32px;
+  }
+  .svd-calc__label {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .svd-calc__desc {
+    font-size: 16px;
+  }
+  .svd-calc__row {
+    grid-template-columns: 1fr;
+  }
+  .svd-calc__submit {
+    font-size: 18px;
+  }
+  .svd-calc__agree {
+    font-size: 13px;
+  }
+}
