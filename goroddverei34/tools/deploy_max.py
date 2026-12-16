@@ -1,9 +1,10 @@
-"""Выкладка на goroddverei34.ru: заказы и источник в MAX (max_leads.php) + страница /thanks/.
+"""Выкладка на goroddverei34.ru через run_php_once бриджа (папка /include).
 
-python3 -I goroddverei34/tools/deploy_max.py [--dry]
-Через run_php_once бриджа (папка /include). Сверяет md5 файлов на сайте с бэкапом
-backup/2026-12-16-max, проверяет синтаксис, пишет; главная/телефон/thanks не 200,
-нет source.js или ошибки PHP — возвращает всё как было. Секретов в выкладке нет.
+python3 -I goroddverei34/tools/deploy_max.py [thanks] [--dry]
+  без набора — заказы и источник в MAX (max_leads.php) + страница /thanks/ (backup/2026-12-16-max);
+  thanks — «Спасибо» с составом заказа после корзины и «1 клика» (backup/2026-12-16-thanks).
+Сверяет md5 файлов на сайте с бэкапом, проверяет синтаксис, пишет; главная/телефон/thanks не 200,
+нет нужных скриптов или ошибки PHP — возвращает всё как было. Секретов в выкладке нет.
 """
 
 import base64
@@ -17,15 +18,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BRIDGE = ROOT.parent / "bitrix_bridge_cursor_compiled"
-BACKUP = ROOT / "backup" / "2026-12-16-max"
-
-FILES = [
-    "/local/php_interface/tz_source.php",
-    "/local/js/source.js",
-    "/thanks/.section.php",
-    "/thanks/index.php",
-    "/local/php_interface/max_leads.php",  # последним: подключает tz_source.php
-]
+SET = "thanks" if "thanks" in sys.argv else "max"
+SETS = {
+    "max": [
+        "/local/php_interface/tz_source.php",
+        "/local/js/source.js",
+        "/thanks/.section.php",
+        "/thanks/index.php",
+        "/local/php_interface/max_leads.php",  # последним: подключает tz_source.php
+    ],
+    "thanks": [
+        "/local/js/gd-thanks.js",
+        "/local/php_interface/gd_thanks.php",
+        "/thanks/index.php",
+        "/local/php_interface/init.php",  # последним: подключает gd_thanks.php
+    ],
+}
+BACKUP = ROOT / "backup" / ("2026-12-16-" + SET)
+FILES = SETS[SET]
 
 
 def b64(data):
@@ -49,7 +59,7 @@ def main():
                 else None,
             }
         )
-    payload = {"files": files, "dry": "--dry" in sys.argv}
+    payload = {"files": files, "dry": "--dry" in sys.argv, "set": SET}
     php = (
         (ROOT / "tools" / "deploy_max.php")
         .read_text()

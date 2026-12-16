@@ -60,7 +60,10 @@ foreach ($d["files"] as $f) {
             file_put_contents($abs, $orig);
         };
     }
-    if (file_put_contents($abs, base64_decode($f["b64"])) === false || md5_file($abs) !== $f["md5"]) {
+    if (
+        file_put_contents($abs, base64_decode($f["b64"])) === false ||
+        md5_file($abs) !== $f["md5"]
+    ) {
         $rollback();
         $fail("не записан {$f["path"]}, откат");
     }
@@ -71,7 +74,10 @@ if (function_exists("opcache_reset")) {
 }
 
 $get = function ($url, $ua = "") {
-    $http = new \Bitrix\Main\Web\HttpClient(["socketTimeout" => 30, "streamTimeout" => 30]);
+    $http = new \Bitrix\Main\Web\HttpClient([
+        "socketTimeout" => 30,
+        "streamTimeout" => 30,
+    ]);
     if ($ua !== "") {
         $http->setHeader("User-Agent", $ua);
     }
@@ -82,12 +88,51 @@ $bad = "~Fatal error|Parse error|<b>Warning</b>|<b>Notice</b>~";
 $t = time();
 [$s1, $h1] = $get("https://goroddverei34.ru/?gdcheck=$t");
 [$s2, $h2] = $get("https://goroddverei34.ru/thanks/index.php?gdcheck=$t");
-[$s3, $h3] = $get("https://goroddverei34.ru/?gdcheck=m$t", "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148");
-echo "/ → $s1, ", strlen($h1), " байт, source.js: ", strpos($h1, "/local/js/source.js") !== false ? "да" : "нет", "\n";
-echo "/ (телефон) → $s3, source.js: ", strpos($h3, "/local/js/source.js") !== false ? "да" : "нет", "\n";
-echo "/thanks/ → $s2, блок: ", strpos($h2, "gd-thanks__btns") !== false ? "да" : "нет", ", noindex: ", preg_match('~<meta name="robots" content="noindex~', $h2) ? "да" : "нет", "\n";
+[$s3, $h3] = $get(
+    "https://goroddverei34.ru/?gdcheck=m$t",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148",
+);
+echo "/ → $s1, ",
+    strlen($h1),
+    " байт, source.js: ",
+    strpos($h1, "/local/js/source.js") !== false ? "да" : "нет",
+    "\n";
+echo "/ (телефон) → $s3, source.js: ",
+    strpos($h3, "/local/js/source.js") !== false ? "да" : "нет",
+    "\n";
+echo "/thanks/ → $s2, блок: ",
+    strpos($h2, "gd-thanks__btns") !== false ? "да" : "нет",
+    ", noindex: ",
+    preg_match('~<meta name="robots" content="noindex~', $h2) ? "да" : "нет",
+    "\n";
+$extraBad = false;
+if (($d["set"] ?? "") === "thanks") {
+    // чужой заказ (не из этой сессии) — обычное «Спасибо» без состава; /order/ с номером живая
+    [$s4, $h4] = $get("https://goroddverei34.ru/thanks/?order=26&gdcheck=$t");
+    [$s5, $h5] = $get("https://goroddverei34.ru/order/?ORDER_ID=26&gdcheck=$t");
+    [$s6] = $get("https://goroddverei34.ru/local/js/gd-thanks.js?gdcheck=$t");
+    $js =
+        strpos($h1, "/local/js/gd-thanks.js") !== false &&
+        strpos($h3, "/local/js/gd-thanks.js") !== false;
+    echo "gd-thanks.js на / и телефоне: ", $js ? "да" : "нет", ", файл → $s6\n";
+    echo "/thanks/?order=26 (чужая сессия) → $s4, состав скрыт: ",
+        strpos($h4, 'class="gd-thanks__order"') === false ? "да" : "НЕТ",
+        "\n";
+    echo "/order/?ORDER_ID=26 → $s5\n";
+    $extraBad =
+        !$js ||
+        $s6 != 200 ||
+        $s4 != 200 ||
+        $s5 != 200 ||
+        strpos($h4, 'class="gd-thanks__order"') !== false ||
+        strpos($h4, "gd-thanks__btns") === false ||
+        preg_match($bad, $h4 . $h5);
+}
 if (
-    $s1 != 200 || $s2 != 200 || $s3 != 200 ||
+    $extraBad ||
+    $s1 != 200 ||
+    $s2 != 200 ||
+    $s3 != 200 ||
     strpos($h1, "/local/js/source.js") === false ||
     strpos($h2, "gd-thanks__btns") === false ||
     preg_match($bad, $h1 . $h2 . $h3)
