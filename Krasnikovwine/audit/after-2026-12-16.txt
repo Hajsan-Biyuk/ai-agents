@@ -1,10 +1,16 @@
-# Lighthouse 16.12.2026, после всех правок (кеш, объединение CSS/JS, скрипты в конец, pull гостям выкл., капча по фокусу). Среднее 2 прогонов; home_m/card_m — 4 прогона (/tmp/kw/lh_after + lh_after2), первый home_m_1 — выброс TBT 1357 (нагрузка машины)
-card_d    score=92.00 fcp=0.63 lcp=1.16 tbt=0.00 cls=0.13 si=0.87 mb=1.81 | cls [0.125, 0.127]
-catalog_m score=85.00 fcp=1.85 lcp=4.29 tbt=24.00 cls=0.00 si=2.33 mb=1.17 | cls [0, 0]
-home_d    score=95.00 fcp=0.36 lcp=1.46 tbt=4.00 cls=0.03 si=0.84 mb=2.33 | cls [0.03, 0.022]
-news_m    score=77.50 fcp=3.16 lcp=5.04 tbt=6.50 cls=0.00 si=3.58 mb=1.06 | cls [0, 0]
-section_m score=90.50 fcp=1.89 lcp=3.39 tbt=16.50 cls=0.00 si=2.22 mb=1.10 | cls [0, 0]
-card_m    score=76.00 fcp=2.25 lcp=5.79 tbt=101.25 cls=0.00 si=2.99 mb=1.69 | cls [0, 0]
-home_m    score=74.50 fcp=1.58 lcp=6.52 tbt=139.50 cls=0.00 si=2.64 mb=2.22 | cls [0, 0]
+# Lighthouse 16.12.2026, после всех правок (кеш, объединение CSS/JS, скрипты в конец, pull гостям выкл., капча по фокусу).
+# Телефон — среднее 4 прогонов (/tmp/kw/lh_after + lh_after2 + lh_after3), компьютер — 2 прогона. TBT home_m — медиана (один прогон 1357 мс — выброс, машина занята).
+home_m    score=72.5 ttfb=0.30 fcp=1.61 lcp=5.59 tbt=140(медиана) mb=2.22 req=86
+catalog_m score=83.0 ttfb=0.35 fcp=1.83 lcp=4.40 tbt=85 mb=1.17 req=54
+section_m score=89.8 ttfb=0.30 fcp=1.81 lcp=3.41 tbt=14 mb=1.10 req=54
+card_m    score=72.0 ttfb=0.27 fcp=2.92 lcp=6.91 tbt=98 mb=1.69 req=128
+news_m    score=83.5 ttfb=0.27 fcp=2.48 lcp=4.31 tbt=12 mb=1.06 req=45
+home_d    score=95.0 ttfb=0.32 fcp=0.36 lcp=1.46 tbt=4 cls=0.03 mb=2.33 req=88
+card_d    score=92.0 ttfb=0.27 fcp=0.63 lcp=1.16 tbt=0 cls=0.13 mb=1.81 req=132
+# LCP-элемент на всех мобильных страницах — .age-check-block (окно 18+), картинка фона bg_form4.png 5 КБ из CSS, Load Delay 3,0–3,7 с.
 
 # TTFB (curl, повторный запрос): главная 1,3-1,5 -> 0,32-0,40 с; каталог 0,8-0,9 -> 0,41-0,46; раздел 0,7 -> 0,40; карточка 0,6-0,7 -> 0,37-0,40
+
+# БД после (diag_after*.php, 16.12 15:29): fuser 1 100/ч -> ~85/ч (43 из 57 — счётчик просмотров товара), хранение 30 дней (Basket::deleteOldAgent(30));
+# SECURITY_REDIRECT последняя 14:52:55; агенты 63 / частых 3; ИБ 8 в поиске 0; БД 866+296 МБ + 2291 МБ free; b_stat 576 МБ + 2058 free.
+# SECURITY_FILTER_SQL/XSS 16.12 — это запросы бриджа file.patch (наши), не атаки.

@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Скорость и база данных krasnikovwine.ru: до и после — SHEER</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 16mm 15mm 16mm 15mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          10.5pt/1.5 -apple-system,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        color: #1d1d1f;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #d9d9d9;
+        font-size: 9pt;
+        color: #6e6e73;
+        letter-spacing: 0.04em;
+      }
+      .top b {
+        color: #1d1d1f;
+        letter-spacing: 0.25em;
+      }
+      h1 {
+        font-size: 21pt;
+        line-height: 1.2;
+        margin: 22px 0 6px;
+      }
+      .lead {
+        color: #6e6e73;
+        font-size: 11pt;
+        margin: 0 0 18px;
+      }
+      h2 {
+        font-size: 14pt;
+        margin: 26px 0 10px;
+        padding-top: 10px;
+        border-top: 3px solid #1d1d1f;
+      }
+      h3 {
+        font-size: 11pt;
+        margin: 16px 0 6px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .card {
+        border: 1px solid #e3e3e3;
+        border-radius: 8px;
+        padding: 10px 11px;
+        font-size: 8.5pt;
+        color: #555;
+      }
+      .card .k {
+        text-transform: uppercase;
+        font-size: 8pt;
+        letter-spacing: 0.03em;
+        color: #6e6e73;
+      }
+      .card .v {
+        font-size: 12.5pt;
+        font-weight: 700;
+        margin: 4px 0 3px;
+      }
+      .bad {
+        color: #b3261e;
+      }
+      .mid {
+        color: #b06a00;
+      }
+      .good {
+        color: #1f7a3a;
+      }
+      ol.top5 {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        counter-reset: n;
+      }
+      ol.top5 li {
+        counter-increment: n;
+        position: relative;
+        padding: 8px 0 8px 34px;
+        border-bottom: 1px solid #e3e3e3;
+      }
+      ol.top5 li::before {
+        content: counter(n);
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #1d1d1f;
+        color: #fff;
+        font-size: 8.5pt;
+        font-weight: 700;
+        text-align: center;
+        line-height: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        margin: 8px 0;
+        page-break-inside: auto;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      th {
+        text-align: left;
+        font-size: 7.8pt;
+        text-transform: uppercase;
+        color: #6e6e73;
+        background: #f5f5f7;
+        padding: 7px 6px;
+        letter-spacing: 0.02em;
+      }
+      td {
+        padding: 6px;
+        border-bottom: 1px solid #e8e8e8;
+        vertical-align: top;
+      }
+      td b {
+        white-space: nowrap;
+      }
+      .note {
+        font-size: 8.5pt;
+        color: #6e6e73;
+      }
+      .box {
+        border-left: 4px solid #b3261e;
+        padding: 6px 0 6px 12px;
+        margin: 12px 0;
+        page-break-inside: avoid;
+      }
+      .box.mid {
+        border-color: #e0a000;
+        color: #1d1d1f;
+      }
+      .box.good {
+        border-color: #2e8b57;
+      }
+      .box.grey {
+        border-color: #b0b0b5;
+      }
+      .box b.t {
+        display: block;
+        margin-bottom: 2px;
+        color: #1d1d1f;
+      }
+      .box .do {
+        color: #1f6b45;
+        margin-top: 3px;
+      }
+      .st {
+        display: inline-block;
+        font-size: 7.8pt;
+        font-weight: 700;
+        padding: 1px 7px;
+        border-radius: 9px;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .st.ok {
+        background: #e3f4e8;
+        color: #1f7a3a;
+      }
+      .st.part {
+        background: #fff1d6;
+        color: #9a5b00;
+      }
+      .st.no {
+        background: #fde4e1;
+        color: #b3261e;
+      }
+      .st.wait {
+        background: #ececf0;
+        color: #555;
+      }
+      .grey {
+        background: #f5f5f7;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 8.5pt;
+        color: #555;
+        margin-top: 12px;
+      }
+      .pb {
+        page-break-before: always;
+      }
+      .foot {
+        margin-top: 22px;
+        padding-top: 8px;
+        border-top: 1px solid #d9d9d9;
+        font-size: 8.5pt;
+        color: #6e6e73;
+      }
+      .bar {
+        display: flex;
+        height: 18px;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 6px 0 2px;
+        font-size: 7.5pt;
+        color: #fff;
+        font-weight: 700;
+      }
+      .bar span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+      }
+      h2,
+      h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .box.good {
+        color: #1d1d1f;
+      }
+      .was {
+        color: #8e8e93;
+        font-weight: 400;
+      }
+      .ar {
+        color: #8e8e93;
+        padding: 0 2px;
+      }
+      .card .v .ar {
+        font-weight: 400;
+      }
+      td.n {
+        white-space: nowrap;
+      }
+      .cmp {
+        margin: 6px 0 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .cmp .lbl {
+        font-size: 8.5pt;
+        color: #555;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <b>SHEER</b><span>АУДИТ СКОРОСТИ: ДО И ПОСЛЕ · 16.12.2026</span>
+    </div>
+    <h1>Скорость и база данных krasnikovwine.ru: до и после правок</h1>
+    <p class="lead">
+      16 декабря мы поставили на сайт шаги плана из аудита, для которых не нужно
+      ваше решение, и повторили все замеры теми же способами. Ниже — что
+      изменилось, что осталось и что предлагаем сделать дальше.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="k">Ответ сервера</div>
+        <div class="v">
+          <span class="bad">Медленно</span> <span class="ar">→</span>
+          <span class="good">Быстро</span>
+        </div>
+        Главная: 1,3–1,5 → 0,3–0,4 с. Каталог и карточки: 0,6–0,9 → 0,4 с. Норма
+        — до 0,8 с
+      </div>
+      <div class="card">
+        <div class="k">Скорость на телефоне</div>
+        <div class="v">
+          <span class="bad">Плохо</span> <span class="ar">→</span>
+          <span class="mid">Лучше</span>
+        </div>
+        Оценка Google: 60–75 → 72–90 из 100. Главный экран: 5–9 → 3,4–6,9 с при
+        норме до 2,5 с
+      </div>
+      <div class="card">
+        <div class="k">Скорость на компьютере</div>
+        <div class="v">
+          <span class="good">Хорошо</span> <span class="ar">→</span>
+          <span class="good">Отлично</span>
+        </div>
+        Оценка 88–90 → 92–95 из 100. Главный экран: 1,5–1,9 → 1,2–1,5 с
+      </div>
+      <div class="card">
+        <div class="k">База данных</div>
+        <div class="v">
+          <span class="mid">Раздута</span> <span class="ar">→</span>
+          <span class="mid">Растёт медленнее</span>
+        </div>
+        Новых записей покупателей: 1 100 → 85 в час. Чистка 3,4 ГБ ждёт вашего
+        решения по статистике
+      </div>
+    </div>
+
+    <h3>Главное за день</h3>
+    <ol class="top5">
+      <li>
+        <b>Сервер отвечает в 2–4 раза быстрее:</b> главная в 4 раза, каталог и
+        карточки в 1,7–2 раза. Включили кеширование блоков: подборки товаров на
+        главной и списки в каталоге больше не собираются заново на каждом
+        заходе. Когда приходит обмен с 1С или товар правят в админке, кеш этих
+        товаров обновляется сам, и цены с остатками на сайте сразу новые.
+      </li>
+      <li>
+        <b>Страница стала вдвое легче.</b> Главная на телефоне: было 133 файла и
+        4,2 МБ, стало 86 файлов и 2,3 МБ. Файлов, без которых браузер не
+        начинает показ страницы, было 7, стало 2. reCAPTCHA (365 КБ)
+        загружается, только когда посетитель начинает заполнять форму, а модуль
+        чата для сотрудников гостям больше не загружается.
+      </li>
+      <li>
+        <b>Спам-боты больше не запускают сайт.</b> 12 тыс. запросов в сутки на
+        /bitrix/redirect.php и 2,5 тыс. от бота SeekportBot теперь получают
+        отказ от веб-сервера за 0,14 с, и Битрикс при этом не запускается.
+        Журнал событий перестал пополняться этим мусором: последняя такая запись
+        — в 14:52.
+      </li>
+      <li>
+        <b>Ботам больше не создаются «покупатели».</b> Было около 1 100 новых
+        записей в час, стало около 85. Теперь запись появляется, только когда
+        живой посетитель открывает карточку товара или кладёт товар в корзину.
+      </li>
+      <li>
+        <b>Фоновых задач на заходах посетителей стало почти вдвое меньше:</b>
+        было 112, стало 63. Задач, которые срабатывают каждые 1–3 минуты, было
+        11, осталось 3.
+      </li>
+    </ol>
+
+    <h2>1. Скорость загрузки: до и после</h2>
+    <p>
+      Замер тем же способом, что в аудите: Chrome Lighthouse. Для телефона:
+      экран телефона, медленный 4G, процессор замедлен в 4 раза. Для компьютера:
+      быстрая сеть. Перед замером страницу один раз открывали, как это обычно
+      бывает у посетителей. «До» — 2 прогона на страницу, «после» — 4 прогона на
+      телефоне и 2 на компьютере, в таблице среднее.
+    </p>
+    <table>
+      <tr>
+        <th>Страница</th>
+        <th>Оценка</th>
+        <th>Ответ сервера</th>
+        <th>Первый контент</th>
+        <th>Главный экран (LCP*)</th>
+        <th>Блокировка (TBT)</th>
+        <th>Вес / запросов</th>
+      </tr>
+      <tr>
+        <td>Главная, телефон</td>
+        <td class="n">
+          <span class="was">60</span><span class="ar">→</span
+          ><b class="mid">73</b>
+        </td>
+        <td class="n">
+          <span class="was">1,3</span><span class="ar">→</span
+          ><b class="good">0,30 с</b>
+        </td>
+        <td class="n">
+          <span class="was">5,3</span><span class="ar">→</span
+          ><b class="good">1,6 с</b>
+        </td>
+        <td class="n">
+          <span class="was">7,3</span><span class="ar">→</span
+          ><b class="bad">5,6 с</b>
+        </td>
+        <td class="n">
+          <span class="was">185</span><span class="ar">→</span
+          ><b class="good">140 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">4,1 / 133</span><span class="ar">→</span
+          ><b>2,2 МБ</b> / 86
+        </td>
+      </tr>
+      <tr>
+        <td>Каталог «Вино», телефон</td>
+        <td class="n">
+          <span class="was">67</span><span class="ar">→</span
+          ><b class="mid">83</b>
+        </td>
+        <td class="n">
+          <span class="was">0,65</span><span class="ar">→</span
+          ><b class="good">0,35 с</b>
+        </td>
+        <td class="n">
+          <span class="was">3,8</span><span class="ar">→</span
+          ><b class="good">1,8 с</b>
+        </td>
+        <td class="n">
+          <span class="was">7,5</span><span class="ar">→</span
+          ><b class="bad">4,4 с</b>
+        </td>
+        <td class="n">
+          <span class="was">71</span><span class="ar">→</span
+          ><b class="good">85 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">2,0 / 111</span><span class="ar">→</span
+          ><b>1,2 МБ</b> / 54
+        </td>
+      </tr>
+      <tr>
+        <td>Раздел «Франция», телефон</td>
+        <td class="n">
+          <span class="was">60</span><span class="ar">→</span
+          ><b class="good">90</b>
+        </td>
+        <td class="n">
+          <span class="was">0,55</span><span class="ar">→</span
+          ><b class="good">0,30 с</b>
+        </td>
+        <td class="n">
+          <span class="was">3,6</span><span class="ar">→</span
+          ><b class="good">1,8 с</b>
+        </td>
+        <td class="n">
+          <span class="was">7,5</span><span class="ar">→</span
+          ><b class="mid">3,4 с</b>
+        </td>
+        <td class="n">
+          <span class="was">320</span><span class="ar">→</span
+          ><b class="good">14 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">1,8 / 112</span><span class="ar">→</span
+          ><b>1,1 МБ</b> / 54
+        </td>
+      </tr>
+      <tr>
+        <td>Карточка вина, телефон</td>
+        <td class="n">
+          <span class="was">61</span><span class="ar">→</span
+          ><b class="mid">72</b>
+        </td>
+        <td class="n">
+          <span class="was">0,54</span><span class="ar">→</span
+          ><b class="good">0,27 с</b>
+        </td>
+        <td class="n">
+          <span class="was">3,7</span><span class="ar">→</span
+          ><b class="mid">2,9 с</b>
+        </td>
+        <td class="n">
+          <span class="was">9,0</span><span class="ar">→</span
+          ><b class="bad">6,9 с</b>
+        </td>
+        <td class="n">
+          <span class="was">268</span><span class="ar">→</span
+          ><b class="good">98 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">2,5 / 181</span><span class="ar">→</span
+          ><b>1,7 МБ</b> / 128
+        </td>
+      </tr>
+      <tr>
+        <td>Статья, телефон</td>
+        <td class="n">
+          <span class="was">75</span><span class="ar">→</span
+          ><b class="mid">84</b>
+        </td>
+        <td class="n">
+          <span class="was">0,27</span><span class="ar">→</span
+          ><b class="good">0,27 с</b>
+        </td>
+        <td class="n">
+          <span class="was">3,0</span><span class="ar">→</span
+          ><b class="mid">2,5 с</b>
+        </td>
+        <td class="n">
+          <span class="was">5,2</span><span class="ar">→</span
+          ><b class="bad">4,3 с</b>
+        </td>
+        <td class="n">
+          <span class="was">86</span><span class="ar">→</span
+          ><b class="good">12 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">1,7 / 82</span><span class="ar">→</span
+          ><b>1,1 МБ</b> / 45
+        </td>
+      </tr>
+      <tr>
+        <td>Главная, компьютер</td>
+        <td class="n">
+          <span class="was">88</span><span class="ar">→</span
+          ><b class="good">95</b>
+        </td>
+        <td class="n">
+          <span class="was">1,4</span><span class="ar">→</span
+          ><b class="good">0,32 с</b>
+        </td>
+        <td class="n">
+          <span class="was">1,1</span><span class="ar">→</span
+          ><b class="good">0,4 с</b>
+        </td>
+        <td class="n">
+          <span class="was">1,9</span><span class="ar">→</span
+          ><b class="good">1,5 с</b>
+        </td>
+        <td class="n">
+          <span class="was">0</span><span class="ar">→</span
+          ><b class="good">4 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">4,2 / 136</span><span class="ar">→</span
+          ><b>2,3 МБ</b> / 88
+        </td>
+      </tr>
+      <tr>
+        <td>Карточка вина, компьютер</td>
+        <td class="n">
+          <span class="was">90</span><span class="ar">→</span
+          ><b class="good">92</b>
+        </td>
+        <td class="n">
+          <span class="was">0,52</span><span class="ar">→</span
+          ><b class="good">0,27 с</b>
+        </td>
+        <td class="n">
+          <span class="was">0,7</span><span class="ar">→</span
+          ><b class="good">0,6 с</b>
+        </td>
+        <td class="n">
+          <span class="was">1,5</span><span class="ar">→</span
+          ><b class="good">1,2 с</b>
+        </td>
+        <td class="n">
+          <span class="was">0</span><span class="ar">→</span
+          ><b class="good">0 мс</b>
+        </td>
+        <td class="n">
+          <span class="was">2,6 / 182</span><span class="ar">→</span
+          ><b>1,8 МБ</b> / 132
+        </td>
+      </tr>
+    </table>
+    <p class="note">
+      * LCP — момент, когда виден главный элемент экрана. Норма Google и Яндекса
+      — до 2,5 с, больше 4 с считается плохо. «Первый контент»: норма до 1,8 с.
+      TBT — сколько страница «зависает» и не реагирует на нажатия, норма до 200
+      мс. Ответ сервера: норма до 0,8 с. На телефоне оценка от прогона к прогону
+      гуляет на 10–15 баллов, так работает эмуляция медленной сети, поэтому
+      смотрите на среднее. Блокировка мобильной главной — медиана из 4 прогонов:
+      в одном из них компьютер замера был занят, и значение вышло 1,4 с.
+    </p>
+
+    <div class="box mid">
+      <b class="t">Что осталось медленным: главный экран на телефоне</b>
+      На всех страницах при первом заходе Google считает главным элементом окно
+      «Вам есть 18 лет?». Его фон — маленькая картинка bg_form4.png на 5 КБ, но
+      браузер узнаёт о ней только из файла стилей и начинает загружать через
+      3–3,7 с после открытия страницы. Сам текст окна к этому моменту уже готов.
+      Сейчас главный экран на телефоне: 3,4–6,9 с при норме 2,5 с.
+      <div class="do">
+        → Встроить фон окна прямо в страницу, чтобы окно рисовалось вместе с
+        первым контентом. Оценка: главный экран на телефоне 2–3 с. Это первый
+        шаг в плане на следующий этап (раздел 6).
+      </div>
+    </div>
+
+    <h2>2. Ответ сервера</h2>
+    <div class="cmp">
+      <p>
+        В аудите сервер собирал главную 1,0–1,2 с, и 85% этого времени уходило
+        на 7 подборок товаров без кеша. Теперь подборки берутся из кеша:
+      </p>
+      <div class="lbl">До: ответ главной 1,3–1,5 с</div>
+      <div class="bar">
+        <span style="width: 6%; background: #8e8e93">ядро</span>
+        <span style="width: 10%; background: #6e6e73">шапка</span>
+        <span style="width: 84%; background: #b3261e"
+          >7 подборок товаров без кеша — 0,85–1,02 с</span
+        >
+      </div>
+      <div class="lbl">После: ответ главной 0,32–0,40 с вместе с сетью</div>
+      <div class="bar">
+        <span style="width: 26%; background: #2e8b57">0,32–0,40 с</span>
+      </div>
+    </div>
+    <table>
+      <tr>
+        <th style="width: 34%">Страница</th>
+        <th style="width: 22%">До</th>
+        <th style="width: 22%">После</th>
+        <th>Быстрее</th>
+      </tr>
+      <tr>
+        <td>Главная</td>
+        <td>1,3–1,5 с</td>
+        <td><b class="good">0,32–0,40 с</b></td>
+        <td>в 4 раза</td>
+      </tr>
+      <tr>
+        <td>Каталог «Вино»</td>
+        <td>0,8–0,9 с</td>
+        <td><b class="good">0,41–0,46 с</b></td>
+        <td>в 2 раза</td>
+      </tr>
+      <tr>
+        <td>Раздел «Франция»</td>
+        <td>0,7 с</td>
+        <td><b class="good">0,40 с</b></td>
+        <td>в 1,7 раза</td>
+      </tr>
+      <tr>
+        <td>Карточка вина</td>
+        <td>0,6–0,7 с</td>
+        <td><b class="good">0,37–0,40 с</b></td>
+        <td>в 1,7 раза</td>
+      </tr>
+    </table>
+    <p class="note">
+      Замер: повторные запросы к страницам с нашего компьютера, время до первого
+      байта ответа. Из них около 0,12 с — сеть и шифрование.
+    </p>
+
+    <div class="box good">
+      <b class="t">Как кеш работает с ценами и корзиной</b>
+      Кеш товаров сбрасывается сам: после обмена с 1С и после правки товара в
+      админке. В подборках со случайным порядком («Акции месяца» и др.) товары
+      теперь перемешиваются раз в час, а не на каждом заходе. Пометка «Добавлен
+      в корзину» ставится отдельно от кеша, поэтому каждый покупатель видит
+      только свою корзину. Проверили на покупателе с товаром в корзине и на
+      новом посетителе.
+    </div>
+
+    <h2>3. Что сделано по плану</h2>
+    <table>
+      <tr>
+        <th style="width: 4%">№</th>
+        <th style="width: 25%">Шаг плана</th>
+        <th style="width: 15%">Статус</th>
+        <th>Результат</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td><b>Кеш блоков</b></td>
+        <td><span class="st ok">Сделано</span></td>
+        <td>
+          Сервер в 2–4 раза быстрее. Пометку «в корзине» вынесли из кеша, кеш
+          товаров сбрасывается сам при обмене с 1С и правке товара
+        </td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><b>Спам на redirect.php и SeekportBot</b></td>
+        <td><span class="st ok">Сделано</span></td>
+        <td>
+          Отказ веб-сервера за 0,14 с, журнал событий больше не растёт. Яндекс и
+          Google не затронуты, проверили
+        </td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><b>Не создавать покупателя ботам</b></td>
+        <td><span class="st ok">Сделано</span></td>
+        <td>
+          1 100 → 85 новых записей в час. Пустые записи старше 30 дней Битрикс
+          удаляет сам: к середине января их останется около 60 тыс. вместо 488
+          тыс.
+        </td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><b>Выключить статистику Битрикса</b></td>
+        <td><span class="st wait">Ждёт решения</span></td>
+        <td>Нужно ваше решение: накопленные отчёты «Веб-аналитики» удалятся</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><b>Ускорение в браузере</b></td>
+        <td><span class="st part">Частично</span></td>
+        <td>
+          Сделано: сжатые версии ядра Битрикса, объединение стилей и скриптов,
+          скрипты в конце страницы, версии add_style.css и app.js по дате
+          правки, reCAPTCHA при заполнении формы, без модуля чата для гостей,
+          слайды главной грузятся при листании, картинки в списках товаров — при
+          прокрутке. Осталось: окно 18+ сразу, иконки Font Awesome, картинки
+          слайдера (раздел 6). Скрипты для Internet Explorer трогать не нужно:
+          современные браузеры их не загружают
+        </td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><b>Фоновые задачи</b></td>
+        <td><span class="st part">Частично</span></td>
+        <td>
+          Отключили 48 задач модулей, которыми магазин не пользуется (в их
+          таблицах нет ни одной записи), удалили задачу несуществующего модуля
+          CRM: 112 → 63. Перевод на планировщик ждёт доступа к Beget
+        </td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><b>Чистка базы</b></td>
+        <td><span class="st part">Частично</span></td>
+        <td>
+          Старый каталог «Товары Из 1С» убрали из поиска по сайту (1 898
+          записей). Очистка статистики и сжатие таблиц — после решения по шагу 4
+        </td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><b>Композитный режим</b></td>
+        <td><span class="st wait">Не делаем</span></td>
+        <td>
+          Сервер уже отвечает за 0,3–0,4 с. Композит дал бы ещё 0,1–0,2 с, но с
+          риском показать посетителю чужую корзину или пропустить окно 18+. Пока
+          не нужен
+        </td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><b>Обмен с 1С</b></td>
+        <td><span class="st wait">Ждёт 1С</span></td>
+        <td>Нужен ваш специалист по 1С, без него настройки обмена не меняем</td>
+      </tr>
+    </table>
+    <div class="box grey">
+      <b class="t">Попутно: закрыли уязвимость в поиске</b>
+      Текст поискового запроса выводился в заголовок страницы без проверки.
+      Через специально подготовленную ссылку на страницу можно было подставить
+      чужой код. Теперь текст запроса выводится как обычный текст.
+    </div>
+
+    <h2>4. Что изменилось в браузере телефона</h2>
+    <p>Главная на телефоне, по типам файлов:</p>
+    <table>
+      <tr>
+        <th style="width: 22%">Что</th>
+        <th style="width: 17%">До</th>
+        <th style="width: 17%">После</th>
+        <th>Комментарий</th>
+      </tr>
+      <tr>
+        <td>Картинки</td>
+        <td>66 / 2,6 МБ</td>
+        <td><b>55 / 1,3 МБ</b></td>
+        <td>
+          Слайды грузятся при листании, товары ниже экрана — при прокрутке.
+          Осталось: слайд в JPG на 332 КБ, фон блока консультации — PNG на 141
+          КБ
+        </td>
+      </tr>
+      <tr>
+        <td>Скрипты</td>
+        <td>29 / 698 КБ</td>
+        <td><b>13 / 199 КБ</b></td>
+        <td>Сжатое ядро, reCAPTCHA только при заполнении формы, без чата</td>
+      </tr>
+      <tr>
+        <td>Шрифты</td>
+        <td>12 / 690 КБ</td>
+        <td><b>10 / 637 КБ</b></td>
+        <td>
+          Шрифты сайта уже в лёгком формате WOFF2. Иконки Font Awesome — 4
+          начертания в старом формате WOFF, около 560 КБ: следующий шаг
+        </td>
+      </tr>
+      <tr>
+        <td>Стили</td>
+        <td>21 / 121 КБ</td>
+        <td><b>5 / 78 КБ</b></td>
+        <td>Объединены в несколько файлов</td>
+      </tr>
+      <tr>
+        <td><b>Всего</b></td>
+        <td>133 / 4,2 МБ</td>
+        <td><b class="good">86 / 2,3 МБ</b></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Задерживают показ страницы</td>
+        <td>7 / 257 КБ</td>
+        <td><b class="good">2 / 68 КБ</b></td>
+        <td>
+          Файлы, которые браузер обязан загрузить, прежде чем что-то показать
+        </td>
+      </tr>
+    </table>
+
+    <h2>5. База данных</h2>
+    <table>
+      <tr>
+        <th style="width: 22%">Что</th>
+        <th style="width: 24%">Было</th>
+        <th style="width: 24%">Стало</th>
+        <th>Дальше</th>
+      </tr>
+      <tr>
+        <td>Новые записи покупателей</td>
+        <td>≈1 100 в час, 20–29 тыс. в сутки</td>
+        <td><b class="good">≈85 в час</b></td>
+        <td>
+          Старые пустые удаляются сами: 488 тыс. → ≈60 тыс. к середине января
+        </td>
+      </tr>
+      <tr>
+        <td>Журнал событий</td>
+        <td>95 тыс. записей, 300–570 спам-записей в час</td>
+        <td><b class="good">Спам не пишется с 14:52</b></td>
+        <td>Журнал хранит 7 дней: к 23.12 старые записи уйдут сами</td>
+      </tr>
+      <tr>
+        <td>Старый каталог в поиске</td>
+        <td>1 898 записей</td>
+        <td><b class="good">0</b></td>
+        <td>Удалить сам каталог — по вашему решению, сначала сохраним копию</td>
+      </tr>
+      <tr>
+        <td>Фоновые задачи</td>
+        <td>112, из них 11 — каждые 1–3 мин</td>
+        <td><b class="good">63, из них 3 — каждые 1–3 мин</b></td>
+        <td>Перевести на планировщик хостинга</td>
+      </tr>
+      <tr>
+        <td>Статистика посещений</td>
+        <td>581 МБ + 1,9 ГБ пустого места</td>
+        <td>Без изменений</td>
+        <td>Ждёт решения (шаг 4)</td>
+      </tr>
+      <tr>
+        <td>Размер базы на диске</td>
+        <td>3,4 ГБ</td>
+        <td>3,4 ГБ</td>
+        <td>≈0,5 ГБ после чистки статистики и сжатия таблиц</td>
+      </tr>
+    </table>
+    <p>
+      Главное в базе уже сделано: на каждом заходе в неё пишется меньше. Место
+      на диске освободится после чистки статистики: это самая большая часть
+      базы.
+    </p>
+
+    <h2>6. Что предлагаем дальше</h2>
+    <p>
+      Как и раньше: каждый шаг ставим на сайт отдельно после вашего
+      согласования, проверяем и повторяем замеры.
+    </p>
+    <table>
+      <tr>
+        <th style="width: 4%">№</th>
+        <th style="width: 34%">Что делаем</th>
+        <th style="width: 28%">Что даст (оценка)</th>
+        <th>Риск и как проверяем</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td><b>Окно 18+ сразу:</b> встроить фон окна в страницу</td>
+        <td>Главный экран на телефоне 3,4–6,9 → 2–3 с при первом заходе</td>
+        <td>Низкий. Проверяем окно на телефоне и компьютере</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>
+          <b>Иконки Font Awesome:</b> оставить используемые начертания, формат
+          WOFF2
+        </td>
+        <td>Минус до 0,4 МБ на каждой странице</td>
+        <td>Проверяем все иконки: шапка, каталог, корзина, подвал</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>
+          <b>Картинки:</b> слайды главной — в размере для телефона и в WebP, фон
+          блока консультации — в WebP
+        </td>
+        <td>Минус 0,3–0,5 МБ на главной</td>
+        <td>Внешний вид слайдов на телефоне и компьютере</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><b>Статистика и чистка базы</b> (шаги 4 и 7 плана)</td>
+        <td>База 3,4 → ≈0,5 ГБ на диске</td>
+        <td>После вашего решения, ночью, после резервной копии базы</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><b>Фоновые задачи на планировщик хостинга</b> (шаг 6)</td>
+        <td>Заходы посетителей не ждут фоновые задачи</td>
+        <td>Нужен доступ к планировщику (cron) в панели Beget</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><b>Обмен с 1С</b> (шаг 9)</td>
+        <td>Без пиков нагрузки днём</td>
+        <td>Вместе с вашим специалистом по 1С</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><b>Сдвиг вёрстки в карточке на компьютере</b></td>
+        <td>CLS 0,13 → до 0,1 (норма)</td>
+        <td>Низкий, проверяем карточку на разных экранах</td>
+      </tr>
+    </table>
+    <p>
+      Предлагаем начать с шага 1: он почти ничего не стоит и сильнее всего
+      сократит время до главного экрана на телефоне.
+    </p>
+
+    <div style="break-inside: avoid; page-break-inside: avoid">
+      <h2>7. Что нужно от вас</h2>
+      <table>
+        <tr>
+          <th style="width: 50%">Вопрос</th>
+          <th>Зачем</th>
+        </tr>
+        <tr>
+          <td>Согласовать шаги 1–3 из раздела 6</td>
+          <td>Окно 18+, иконки и картинки ставим по одному шагу</td>
+        </tr>
+        <tr>
+          <td>Выключаем встроенную статистику Битрикса?</td>
+          <td>
+            Её накопленные данные будут удалены. Яндекс.Метрика продолжает
+            работать
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Доступ к панели Beget или добавить задание в планировщик по нашей
+            инструкции
+          </td>
+          <td>Перевод фоновых задач</td>
+        </tr>
+        <tr>
+          <td>Контакт специалиста по 1С</td>
+          <td>Разобрать дневной обмен цен</td>
+        </tr>
+        <tr>
+          <td>Удаляем старый выключенный каталог «Товары Из 1С»?</td>
+          <td>Освободит место в базе. Перед удалением сохраним копию</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="grey">
+      <b>Как проверяли и как вернуть.</b> После каждого шага проверяли главную,
+      каталог, карточку, поиск, корзину, оформление заказа (до отправки: без SMS
+      и без тестовых заявок в ваш Telegram), окно 18+, формы с reCAPTCHA и
+      страницы подборок с собственными заголовками. Ошибок в работе страниц нет.
+      Перед каждой правкой сохранили копии файлов и настроек на сервере, поэтому
+      любой шаг можно вернуть за несколько минут. 16.12 с 15:10 до 15:17 сайт не
+      открывался по HTTPS: это был сбой у хостинга Beget, соединение обрывалось
+      до того, как запрос доходил до сайта, к правкам он не относится.
+    </div>
+
+    <div class="foot">
+      Замеры 16.12.2026: «до» — перед правками, «после» — когда все шаги уже
+      были на сайте. Скорость: Chrome Lighthouse 12. Ответ сервера: время до
+      первого байта. База данных: запросы только на чтение. SHEER · sheer82.ru
+    </div>
+  </body>
+</html>
