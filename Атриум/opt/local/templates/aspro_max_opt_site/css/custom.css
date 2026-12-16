@@ -3881,3 +3881,11 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 @media (max-width: 991px) {
 	input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select {font-size: 16px !important;}
 }
+
+/* 16.12 «Бренды» на телефоне: 2 логотипа в ряд по центру (custom.js), стрелки внутри ряда — были за краем экрана */
+@media (max-width: 767px) {
+	.section-brands .swiper-catalog-wrapper {padding: 0 45px;}
+	.section-brands .swiper--catalog .swiper-slide {justify-content: center;}
+	.opt-section.section-brands .swiper-catalog-wrapper .btn-swipe.swiper-button-prev {left: 0;}
+	.opt-section.section-brands .swiper-catalog-wrapper .btn-swipe.swiper-button-next {right: 0;}
+}

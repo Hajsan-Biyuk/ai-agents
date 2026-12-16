@@ -78,9 +78,9 @@
 		</footer>
 		<div class="widget-container">
 			<a href="https://wa.me/79788005556" target="_blank" rel="nofollow" title="WhatsApp"><img src="/images/whatsapp-logo-2.png" alt=""><span class="hidden">WhatsApp</span></a>
-			<a href="https://max.ru/u/f9LHodD0cOITBiAWFaJ3Sr1vizAgvMLnetfh5-yD00Lw4DQrPTYmSNBXm8M" target="_blank" rel="nofollow" title="MAX" style="width: 45px;height: 45px;display: flex;justify-content: center;align-items: center;background-color: #532778;border-radius: 5px;"><img src="/images/ic_max.svg" alt="" style="width: 30px;height: 30px;"><span class="hidden">MAX</span></a>
+			<a href="https://max.ru/u/f9LHodD0cOK3aoCmNhtIzogLlJNrYU-C-2EUehWwDTSRY3Mw3DlX0d9yFso" target="_blank" rel="nofollow" title="MAX" style="width: 45px;height: 45px;display: flex;justify-content: center;align-items: center;background-color: #532778;border-radius: 5px;"><img src="/images/ic_max.svg" alt="" style="width: 30px;height: 30px;"><span class="hidden">MAX</span></a>
 			<?//<a href="viber://chat?number=+79780803308" target="_blank" rel="nofollow" title="Viber"><img src="/images/viber-logo-2.png" alt=""><span class="hidden">viber</span></a>?>
-			<a href="https://t.me/+79788005556" target="_blank" rel="nofollow" title="TG"><img src="/images/telegram-logo-2.png" alt=""><span class="hidden">TG</span></a>
+			<a href="https://t.me/Zakazatrium" target="_blank" rel="nofollow" title="TG"><img src="/images/telegram-logo-2.png" alt=""><span class="hidden">TG</span></a>
 
 </div>
 		<?include_once(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].'/'.SITE_DIR.'include/footer_include/bottom_footer.php'));?>

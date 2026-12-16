@@ -143,13 +143,10 @@ global $USER;
 		</div>
 	</div>
 	<div class="fixed-buttons__social">
-		<a class="fixed-buttons__btn fixed-buttons__soc" href="https://vk.com/atrium82" target="_blank" rel="nofollow" title="Вконтакте">
-			<img src="/images/messengers/icon-vk.svg" alt="Вконтакте" width="28" height="28">
-		</a>
-		<a class="fixed-buttons__btn fixed-buttons__soc" href="https://t.me/atriumceramic" target="_blank" rel="nofollow" title="Telegram">
+		<a class="fixed-buttons__btn fixed-buttons__soc" href="https://t.me/Zakazatrium" target="_blank" rel="nofollow" title="Telegram">
 			<img src="/images/messengers/icon-tg.svg" alt="Telegram" width="28" height="28">
 		</a>
-		<a class="fixed-buttons__btn fixed-buttons__soc" href="https://max.ru/u/f9LHodD0cOLg1tfV845Ibyigoat1ltA7tNTSXwqiyzU2xJKspm43pTsqutk" target="_blank" rel="nofollow" title="MAX">
+		<a class="fixed-buttons__btn fixed-buttons__soc" href="https://max.ru/u/f9LHodD0cOK3aoCmNhtIzogLlJNrYU-C-2EUehWwDTSRY3Mw3DlX0d9yFso" target="_blank" rel="nofollow" title="MAX">
 			<img src="/images/messengers/icon-max.svg" alt="MAX" width="28" height="28">
 		</a>
 	</div>
@@ -171,7 +168,7 @@ $bRetailPrice = (isset($_SESSION['switch_price']) && $_SESSION['switch_price'] =
 					<div class="logo-block text-center nopadding">
 						<div class="logotype<?=$logoClass?>">
 							<a href="/">
-								<img src="/images/logo.svg" alt="АTRIUM" title="АTRIUM" data-src="">
+								<img src="/images/logo-opt.png" alt="АТРИУМ ОПТ" title="АТРИУМ ОПТ" data-src="">
 							</a>
 						</div>
 					</div>

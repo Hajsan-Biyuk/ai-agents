@@ -68,8 +68,8 @@ if($obCache->InitCache(3600, 'opt_footer_sections_main', '/opt_footer')){
 						<a href="tel:+79788005556">+7 (978) 800-55-56</a>
 					</div>
 					<div class="opt-footer__socials">
-						<a href="https://max.ru/u/f9LHodD0cOLg1tfV845Ibyigoat1ltA7tNTSXwqiyzU2xJKspm43pTsqutk" target="_blank" rel="nofollow noopener" title="MAX"><img src="/images/messengers/icon-max.svg" alt="MAX" width="32" height="32"></a>
-						<a href="https://t.me/atriumceramic" target="_blank" rel="nofollow noopener" title="Telegram"><img src="/images/messengers/icon-tg.svg" alt="Telegram" width="32" height="32"></a>
+						<a href="https://max.ru/u/f9LHodD0cOK3aoCmNhtIzogLlJNrYU-C-2EUehWwDTSRY3Mw3DlX0d9yFso" target="_blank" rel="nofollow noopener" title="MAX"><img src="/images/messengers/icon-max.svg" alt="MAX" width="32" height="32"></a>
+						<a href="https://t.me/Zakazatrium" target="_blank" rel="nofollow noopener" title="Telegram"><img src="/images/messengers/icon-tg.svg" alt="Telegram" width="32" height="32"></a>
 					</div>
 					<div class="opt-footer__text">
 						<p><b>Адрес:</b><br>Республика Крым, г. Симферополь, ул. Вилар, 47</p>

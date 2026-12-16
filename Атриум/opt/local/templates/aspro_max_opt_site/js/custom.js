@@ -242,6 +242,7 @@ navigation: {
   document.querySelectorAll('.swiper--catalog').forEach(function(element) {
   const wrapper = element.closest('.swiper-catalog-wrapper');
   const optNew = !!element.closest('.opt-section--new'); // «Новинки» в разделе (п.40, 08.12): по макету 8 в ряд
+  const optBrands = !!element.closest('.section-brands'); // «Бренды» на главной (16.12): на телефоне 2 в ряд
 
   var swiper = new Swiper(element, {
     slidesPerView: 6,
@@ -252,7 +253,7 @@ navigation: {
     },
     breakpoints: {
       0: {
-        slidesPerView: optNew ? 2 : 1,
+        slidesPerView: optNew || optBrands ? 2 : 1,
       },
 	  768: {
         slidesPerView: optNew ? 4 : 3,
