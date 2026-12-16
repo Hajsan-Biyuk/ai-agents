@@ -11,9 +11,10 @@ const cssFile = args[3] && !args[3].startsWith('--') ? args[3] : '';
 const full = args.includes('--full');
 const jsIdx = args.indexOf('--js');
 const js = jsIdx > -1 ? args[jsIdx + 1] : '';
+const cdp = 'http://127.0.0.1:' + (process.env.CDP_PORT || 9333); // 9333 занят Agent Reach → CDP_PORT=9444
 const url = 'https://stroy-krovlya26.ru' + path + (path.includes('?') ? '&' : '?') + 'sk_preview=1';
 (async () => {
-	const tab = await (await fetch('http://127.0.0.1:9333/json/new?about:blank', { method: 'PUT' })).json();
+	const tab = await (await fetch(cdp + '/json/new?about:blank', { method: 'PUT' })).json();
 	const ws = new WebSocket(tab.webSocketDebuggerUrl);
 	let id = 0; const wait = {};
 	const send = (method, params = {}) => new Promise(r => { const i = ++id; wait[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
@@ -46,6 +47,6 @@ const url = 'https://stroy-krovlya26.ru' + path + (path.includes('?') ? '&' : '?
 		const s = await send('Page.captureScreenshot', Object.assign({ format: 'png' }, full ? { clip, captureBeyondViewport: true } : {}));
 		fs.writeFileSync(out, Buffer.from(s.data, 'base64'));
 	}
-	await fetch('http://127.0.0.1:9333/json/close/' + tab.id);
+	await fetch(cdp + '/json/close/' + tab.id);
 	process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
