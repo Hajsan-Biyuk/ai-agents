@@ -3876,3 +3876,8 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 @media (max-width: 991px) {
 	.stores_tab .stores_block .item-stock {display: block !important;}
 }
+
+/* 16.12 iPhone при фокусе на поле мельче 16px сам увеличивает страницу и не возвращает масштаб — левый край уходит за экран (видео заказчика). На телефоне поля 16px */
+@media (max-width: 991px) {
+	input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select {font-size: 16px !important;}
+}

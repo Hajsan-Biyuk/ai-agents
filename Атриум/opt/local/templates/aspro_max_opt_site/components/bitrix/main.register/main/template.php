@@ -152,11 +152,11 @@ list($bPhoneAuthSupported, $bPhoneAuthShow, $bPhoneAuthRequired, $bPhoneAuthUse)
 
 									<?switch ($FIELD){
 										case "PASSWORD":?>
-											<input size="30" type="password" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" required value="<?=$arResult["VALUES"][$FIELD]?>" autocomplete="off" class="password <?=(array_key_exists( $FIELD, $arResult['ERRORS'] ))? 'error': ''?>"  />
+											<input size="30" type="password" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" required value="<?=$arResult["VALUES"][$FIELD]?>" autocomplete="new-password" class="password <?=(array_key_exists( $FIELD, $arResult['ERRORS'] ))? 'error': ''?>"  />
 
 										<?break;
 										case "CONFIRM_PASSWORD":?>
-											<input size="30" type="password" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" required value="<?=$arResult["VALUES"][$FIELD]?>" autocomplete="off" class="confirm_password <?=(array_key_exists( $FIELD, $arResult['ERRORS'] ))? 'error': ''?>" />
+											<input size="30" type="password" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" required value="<?=$arResult["VALUES"][$FIELD]?>" autocomplete="new-password" class="confirm_password <?=(array_key_exists( $FIELD, $arResult['ERRORS'] ))? 'error': ''?>" />
 
 										<?break;
 										case "PERSONAL_GENDER":?>
@@ -186,13 +186,13 @@ list($bPhoneAuthSupported, $bPhoneAuthShow, $bPhoneAuthRequired, $bPhoneAuthUse)
 											<textarea cols="30" rows="5" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]"><?=$arResult["VALUES"][$FIELD]?></textarea>
 											<?break;?>
 										<?case "EMAIL":?>
-											<input size="30" type="email" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" <?=($arResult["REQUIRED_FIELDS_FLAGS"][$FIELD] == "Y" ? "required": "");?> value="<?=$arResult["VALUES"][$FIELD]?>" <?=$class?> id="emails"/>
+											<input size="30" type="email" autocomplete="email" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" <?=($arResult["REQUIRED_FIELDS_FLAGS"][$FIELD] == "Y" ? "required": "");?> value="<?=$arResult["VALUES"][$FIELD]?>" <?=$class?> id="emails"/>
 										<?break;?>
 										<?case "NAME":?>
 											<input size="30" type="text" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" <?=($arResult["REQUIRED_FIELDS_FLAGS"][$FIELD] == "Y" ? "required": "");?> value="<?=htmlspecialcharsbx($_REQUEST["REGISTER"]["NAME"])?>" <?=$class?>/>
 										<?break;?>
 										<?case "PERSONAL_PHONE":?>
-											<input size="30" type="tel" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" class="phone_input <?=(array_key_exists( $FIELD, $arResult['ERRORS'] ))? 'error': ''?>" <?=($arResult["REQUIRED_FIELDS_FLAGS"][$FIELD] == "Y" ? "required": "");?> value="<?=$arResult["VALUES"][$FIELD]?>" />
+											<input size="30" type="tel" autocomplete="tel" id="input_<?=$FIELD;?>" name="REGISTER[<?=$FIELD?>]" class="phone_input <?=(array_key_exists( $FIELD, $arResult['ERRORS'] ))? 'error': ''?>" <?=($arResult["REQUIRED_FIELDS_FLAGS"][$FIELD] == "Y" ? "required": "");?> value="<?=$arResult["VALUES"][$FIELD]?>" />
 										<?break;?>
 										<?break;
 										default:?>
@@ -350,6 +350,15 @@ list($bPhoneAuthSupported, $bPhoneAuthShow, $bPhoneAuthRequired, $bPhoneAuthUse)
 					setTimeout(function(){
 						if(!$('#registraion-page-form').closest('.opt-register').length) $('#registraion-page-form').find('input:visible').eq(0).focus(); // no autofocus on opt homepage
 					}, 50);
+
+					// главная опта: менеджер паролей (Яндекс.Браузер на iPhone) сам ставит курсор в анкету при загрузке — страницу уносит к анкете. Фокус до первого касания снимаем
+					if($('#registraion-page-form').closest('.opt-register').length){
+						var optRegUser = false, optRegY = window.pageYOffset;
+						['touchstart', 'mousedown', 'keydown'].forEach(function(t){ document.addEventListener(t, function(){ optRegUser = true; }, true); });
+						window.addEventListener('pageshow', function(e){ if(e.persisted) optRegUser = false; });
+						window.addEventListener('scroll', function(){ optRegY = window.pageYOffset; }); // Chrome прокручивает к полю раньше focusin — место запоминаем заранее
+						$('#registraion-page-form').on('focusin', function(e){ if(optRegUser) return; e.target.blur(); window.scrollTo(0, optRegY); });
+					}
 
 					if(arMaxOptions['THEME']['PHONE_MASK'].length){
 						var base_mask = arMaxOptions['THEME']['PHONE_MASK'].replace( /(\d)/g, '_' );
