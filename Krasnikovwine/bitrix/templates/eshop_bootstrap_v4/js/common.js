@@ -132,7 +132,11 @@ jQuery('.quantity').each(function() {
 	});
 	//слайдер
 
-	$('.slider-billbord').slick({
+	// ondemand не пересчитывает adaptiveHeight после загрузки слайда (progressive делал) — на телефоне слайдер был 1px
+	$('.slider-billbord').on('lazyLoaded', function (e, slick, image) {
+		if (image[0].complete) slick.setPosition();
+		else image.one('load', function () { slick.setPosition(); });
+	}).slick({
 		arrows: true,
 		dots: false,
 		infinite: true,
