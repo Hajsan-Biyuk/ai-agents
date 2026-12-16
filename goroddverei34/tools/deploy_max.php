@@ -14,7 +14,14 @@ foreach ($d["files"] as $f) {
     }
     $abs = $root . $f["path"];
     $now = file_exists($abs) ? md5_file($abs) : null;
-    if ($now !== null && $now !== $f["md5"] && $now !== $f["orig_md5"]) {
+    if (
+        $now !== null &&
+        !in_array(
+            $now,
+            [$f["md5"], $f["orig_md5"], $f["prev_md5"] ?? null],
+            true,
+        )
+    ) {
         $fail("{$f["path"]} на сайте изменён (md5 $now) — сверить вручную");
     }
     if ($now === null && $f["orig_md5"] !== null) {
@@ -47,19 +54,18 @@ foreach ($d["files"] as $f) {
     if (file_exists($abs) && md5_file($abs) === $f["md5"]) {
         continue;
     }
-    if ($f["orig_md5"] === null) {
-        if (!is_dir(dirname($abs))) {
-            mkdir(dirname($abs), 0755, true);
-        }
-        $undo[] = function () use ($abs) {
-            @unlink($abs);
-        };
-    } else {
-        $orig = base64_decode($f["orig_b64"]);
-        $undo[] = function () use ($abs, $orig) {
-            file_put_contents($abs, $orig);
-        };
+    // откат — к тому, что было на сайте перед этим запуском
+    $before = file_exists($abs) ? file_get_contents($abs) : null;
+    if ($before === null && !is_dir(dirname($abs))) {
+        mkdir(dirname($abs), 0755, true);
     }
+    $undo[] = function () use ($abs, $before) {
+        if ($before === null) {
+            @unlink($abs);
+        } else {
+            file_put_contents($abs, $before);
+        }
+    };
     if (
         file_put_contents($abs, base64_decode($f["b64"])) === false ||
         md5_file($abs) !== $f["md5"]
@@ -138,7 +144,9 @@ if (($d["set"] ?? "") === "legal") {
         "socketTimeout" => 30,
         "streamTimeout" => 30,
     ]);
-    $http->get("https://goroddverei34.ru/include/licenses_detail.php?gdcheck=$t");
+    $http->get(
+        "https://goroddverei34.ru/include/licenses_detail.php?gdcheck=$t",
+    );
     $s9 = (int) $http->getStatus();
     $loc = (string) $http->getHeaders()->get("Location");
     $has = function ($h, $list) {
@@ -161,9 +169,7 @@ if (($d["set"] ?? "") === "legal") {
     echo "/privacy-policy/ → $s7, ИНН и ссылка на согласие: $c7, h1: {$h1n[0]}\n";
     echo "$consent → $s8, ИНН и ссылка на политику: $c8, h1: {$h1n[1]}\n";
     echo "/include/licenses_detail.php → $s9 $loc\n";
-    echo "/ галочка, подвал: $c1; телефон: ",
-        $has($h3, ["(ИНН $inn)"]),
-        "\n";
+    echo "/ галочка, подвал: $c1; телефон: ", $has($h3, ["(ИНН $inn)"]), "\n";
     $extraBad =
         $s7 != 200 ||
         $s8 != 200 ||

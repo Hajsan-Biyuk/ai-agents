@@ -27,12 +27,13 @@ $new = [
 ];
 
 $state = function () {
-    $o = CIBlockElement::GetList([], ["IBLOCK_ID" => IB, "ID" => ID], false, false, [
-        "ID",
-        "IBLOCK_ID",
-        "ACTIVE",
-        "PREVIEW_TEXT",
-    ])->GetNextElement();
+    $o = CIBlockElement::GetList(
+        [],
+        ["IBLOCK_ID" => IB, "ID" => ID],
+        false,
+        false,
+        ["ID", "IBLOCK_ID", "ACTIVE", "PREVIEW_TEXT"],
+    )->GetNextElement();
     if (!$o) {
         return null;
     }
@@ -47,16 +48,22 @@ $state = function () {
         "DELAY_SHOW" => (string) $p["DELAY_SHOW"]["VALUE"],
         "LS_TIMEOUT" => (string) $p["LS_TIMEOUT"]["VALUE"],
         "NO_OVERLAY" => (string) $p["NO_OVERLAY"]["VALUE_XML_ID"],
-        "STOP_ACTIONS" => implode(",", (array) $p["STOP_ACTIONS"]["VALUE_XML_ID"]),
+        "STOP_ACTIONS" => implode(
+            ",",
+            (array) $p["STOP_ACTIONS"]["VALUE_XML_ID"],
+        ),
         "BTN1_TEXT" => (string) $p["BTN1_TEXT"]["VALUE"],
     ];
 };
 $set = function ($v) {
-    $enum = CIBlockPropertyEnum::GetList([], [
-        "IBLOCK_ID" => IB,
-        "CODE" => "NO_OVERLAY",
-        "XML_ID" => "Y",
-    ])->Fetch();
+    $enum = CIBlockPropertyEnum::GetList(
+        [],
+        [
+            "IBLOCK_ID" => IB,
+            "CODE" => "NO_OVERLAY",
+            "XML_ID" => "Y",
+        ],
+    )->Fetch();
     $el = new CIBlockElement();
     if (
         !$el->Update(ID, [
@@ -88,7 +95,11 @@ if (!$s) {
     exit("STOP: элемента " . ID . " нет\n");
 }
 echo "сейчас: ", json_encode($s, JSON_UNESCAPED_UNICODE), "\n";
-echo "как было до правки: ", $same($s, $was) ? "да" : "нет", ", как надо: ", $same($s, $new) ? "да" : "нет", "\n";
+echo "как было до правки: ",
+    $same($s, $was) ? "да" : "нет",
+    ", как надо: ",
+    $same($s, $new) ? "да" : "нет",
+    "\n";
 if ($mode === "check") {
     exit();
 }
@@ -103,6 +114,10 @@ $err = $set($to);
 $s = $state();
 if ($err !== "" || !$same($s, $to)) {
     $set($from);
-    exit("STOP: $err не записалось, откат: " . json_encode($state(), JSON_UNESCAPED_UNICODE) . "\n");
+    exit(
+        "STOP: $err не записалось, откат: " .
+            json_encode($state(), JSON_UNESCAPED_UNICODE) .
+            "\n"
+    );
 }
 echo "записано: ", json_encode($s, JSON_UNESCAPED_UNICODE), "\nDONE\n";

@@ -59,14 +59,23 @@ def main():
         data = (ROOT / p.lstrip("/")).read_bytes()
         orig = BACKUP / p.lstrip("/")
         orig_data = orig.read_bytes() if orig.exists() else None
+        # уже выложенная версия (последний коммит) — чтобы можно было перезалить правку
+        head = subprocess.run(
+            ["git", "show", "HEAD:goroddverei34/" + p.lstrip("/")],
+            cwd=ROOT,
+            capture_output=True,
+            check=False,  # нового файла в HEAD нет — это не ошибка
+        )
         files.append(
             {
                 "path": p,
                 "b64": b64(data),
                 "md5": hashlib.md5(data).hexdigest(),
-                "orig_b64": b64(orig_data) if orig_data is not None else None,
                 "orig_md5": hashlib.md5(orig_data).hexdigest()
                 if orig_data is not None
+                else None,
+                "prev_md5": hashlib.md5(head.stdout).hexdigest()
+                if head.returncode == 0
                 else None,
             }
         )
