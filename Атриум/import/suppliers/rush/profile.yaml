@@ -1,0 +1,32 @@
+# Rush (смесители, душевые системы). Лист «Арматура», простые карточки по артикулу.
+key: rush
+enabled: true
+channel: upload
+reader: flat_excel
+upsert_key: article
+mode: simple
+
+synonyms:
+  article: ["Артикул"]
+  brand: ["Бренд"]
+  name: ["Наименование"]
+  price_retail: ["Цена, руб."]
+  in_stock: ["В наличии"]
+  quantity: ["Количество"]
+  collection: ["Коллекция"]
+  description: ["Описание"]
+  path: ["Путь"]
+  photo: ["Фото"]
+
+ignore: ["Товары в этой коллекции (не для заливки)", "Товары в этой коллекции (Не для заливки)"]
+
+normalize:
+  in_stock: { "Да": true, "Нет": false, "": true }
+  path_separator: "///"
+  brand_trim: true
+
+defaults:
+  quantity: 500
+  brand: "Rush"
+
+photo_limit: 10
