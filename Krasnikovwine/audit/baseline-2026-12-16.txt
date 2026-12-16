@@ -1,0 +1,10 @@
+# Lighthouse 16.12.2026, до правок (среднее 2 прогонов): bash lh.sh <папка>; python3 lhsum.py <папка>
+card_d    score=90.00 fcp=0.71 lcp=1.49 tbt=0.00 cls=0.13 si=1.05 mb=2.57 | cls [0.126, 0.129]
+card_m    score=60.50 fcp=3.69 lcp=9.01 tbt=268.25 cls=0.00 si=3.69 mb=2.46 | cls [0.002, 0.002]
+catalog_m score=67.00 fcp=3.77 lcp=7.53 tbt=70.50 cls=0.00 si=3.77 mb=1.95 | cls [0.002, 0.002]
+home_d    score=87.50 fcp=1.08 lcp=1.85 tbt=0.00 cls=0.03 si=1.76 mb=4.24 | cls [0.022, 0.035]
+home_m    score=60.00 fcp=5.29 lcp=7.26 tbt=185.00 cls=0.00 si=5.76 mb=4.12 | cls [0.002, 0.002]
+news_m    score=75.00 fcp=3.00 lcp=5.19 tbt=86.25 cls=0.00 si=3.00 mb=1.67 | cls [0.002, 0.002]
+section_m score=60.00 fcp=3.57 lcp=7.52 tbt=319.50 cls=0.00 si=3.76 mb=1.83 | cls [0.002, 0.002]
+
+# Сервер, профиль главной (diag_profile.php): page 0.99-1.14 s, catalog.section x7 = 0.85-1.02 s; /about/ header+footer 0.10-0.15 s; сеть+TLS 0.12 s
