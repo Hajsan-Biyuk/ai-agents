@@ -1,8 +1,10 @@
 """Выкладка на goroddverei34.ru через run_php_once бриджа (папка /include).
 
-python3 -I goroddverei34/tools/deploy_max.py [thanks] [--dry]
+python3 -I goroddverei34/tools/deploy_max.py [thanks|legal] [--dry]
   без набора — заказы и источник в MAX (max_leads.php) + страница /thanks/ (backup/2026-12-16-max);
-  thanks — «Спасибо» с составом заказа после корзины и «1 клика» (backup/2026-12-16-thanks).
+  thanks — «Спасибо» с составом заказа после корзины и «1 клика» (backup/2026-12-16-thanks);
+  legal — политика, согласие, текст галочки форм, подвал (backup/2026-12-16-legal);
+          окно cookie — tools/cookie_popup.sh.
 Сверяет md5 файлов на сайте с бэкапом, проверяет синтаксис, пишет; главная/телефон/thanks не 200,
 нет нужных скриптов или ошибки PHP — возвращает всё как было. Секретов в выкладке нет.
 """
@@ -18,7 +20,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BRIDGE = ROOT.parent / "bitrix_bridge_cursor_compiled"
-SET = "thanks" if "thanks" in sys.argv else "max"
 SETS = {
     "max": [
         "/local/php_interface/tz_source.php",
@@ -33,7 +34,17 @@ SETS = {
         "/thanks/index.php",
         "/local/php_interface/init.php",  # последним: подключает gd_thanks.php
     ],
+    "legal": [
+        "/privacy-policy/index.php",
+        "/soglasie-na-obrabotku-personalnyh-dannyh/index.php",
+        "/include/licenses_detail.php",
+        "/include/footer/confidentiality.php",
+        "/include/footer/copy.php",
+        "/include/auth_phone_licenses_text.php",
+        "/include/licenses_text.php",  # последним: ссылки галочки на новые страницы
+    ],
 }
+SET = next((s for s in ("thanks", "legal") if s in sys.argv), "max")
 BACKUP = ROOT / "backup" / ("2026-12-16-" + SET)
 FILES = SETS[SET]
 

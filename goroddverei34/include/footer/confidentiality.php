@@ -1,0 +1,1 @@
+<a class="dark_link" href="<?=SITE_DIR?>privacy-policy/">Политика конфиденциальности</a><br><a class="dark_link" href="<?=SITE_DIR?>soglasie-na-obrabotku-personalnyh-dannyh/">Согласие на обработку персональных данных</a>

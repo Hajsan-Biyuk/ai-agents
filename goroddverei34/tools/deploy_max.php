@@ -128,6 +128,53 @@ if (($d["set"] ?? "") === "thanks") {
         strpos($h4, "gd-thanks__btns") === false ||
         preg_match($bad, $h4 . $h5);
 }
+if (($d["set"] ?? "") === "legal") {
+    $inn = "343533623470";
+    $consent = "/soglasie-na-obrabotku-personalnyh-dannyh/";
+    [$s7, $h7] = $get("https://goroddverei34.ru/privacy-policy/?gdcheck=$t");
+    [$s8, $h8] = $get("https://goroddverei34.ru$consent?gdcheck=$t");
+    $http = new \Bitrix\Main\Web\HttpClient([
+        "redirect" => false,
+        "socketTimeout" => 30,
+        "streamTimeout" => 30,
+    ]);
+    $http->get("https://goroddverei34.ru/include/licenses_detail.php?gdcheck=$t");
+    $s9 = (int) $http->getStatus();
+    $loc = (string) $http->getHeaders()->get("Location");
+    $has = function ($h, $list) {
+        foreach ($list as $n) {
+            if (strpos($h, $n) === false) {
+                return "нет «" . $n . "»";
+            }
+        }
+        return "да";
+    };
+    $c7 = $has($h7, [$inn, 'href="' . $consent . '"']);
+    $c8 = $has($h8, [$inn, 'href="/privacy-policy/"']);
+    $c1 = $has($h1, [
+        "(ИНН $inn)",
+        "ИНН $inn, ОГРНИП",
+        'href="/privacy-policy/"',
+        'href="' . $consent . '"',
+    ]);
+    $h1n = [substr_count($h7, "<h1"), substr_count($h8, "<h1")];
+    echo "/privacy-policy/ → $s7, ИНН и ссылка на согласие: $c7, h1: {$h1n[0]}\n";
+    echo "$consent → $s8, ИНН и ссылка на политику: $c8, h1: {$h1n[1]}\n";
+    echo "/include/licenses_detail.php → $s9 $loc\n";
+    echo "/ галочка, подвал: $c1; телефон: ",
+        $has($h3, ["(ИНН $inn)"]),
+        "\n";
+    $extraBad =
+        $s7 != 200 ||
+        $s8 != 200 ||
+        $c7 !== "да" ||
+        $c8 !== "да" ||
+        $c1 !== "да" ||
+        $h1n !== [1, 1] ||
+        $s9 != 301 ||
+        substr($loc, -16) !== "/privacy-policy/" ||
+        preg_match($bad, $h7 . $h8);
+}
 if (
     $extraBad ||
     $s1 != 200 ||
