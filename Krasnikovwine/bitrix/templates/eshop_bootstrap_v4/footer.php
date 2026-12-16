@@ -277,8 +277,8 @@
 	<script src="<?=SITE_TEMPLATE_PATH?>/libs/respond/respond.min.js"></script>
 <![endif]-->
 
-	<script src="<?=SITE_TEMPLATE_PATH?>/js/common.js?ver=1.7"></script>
-	<script src="<?=SITE_TEMPLATE_PATH?>/js/app.js?v=<?=time()?>"></script>
+	<script src="<?=SITE_TEMPLATE_PATH?>/js/common.js?v=<?=filemtime($_SERVER['DOCUMENT_ROOT'].SITE_TEMPLATE_PATH.'/js/common.js')?>"></script>
+	<script src="<?=SITE_TEMPLATE_PATH?>/js/app.js?v=<?=filemtime($_SERVER['DOCUMENT_ROOT'].SITE_TEMPLATE_PATH.'/js/app.js')?>"></script>
 <?php
 // «Добавлен в корзину» — здесь, вне кеша: шаблоны каталога кешируются для всех посетителей
 $kwInBasket = array_map('intval', array_keys(fv_get_basket()));

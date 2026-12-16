@@ -263,20 +263,31 @@ $(function() {
 
 $(function() {
 	var KW_RECAPTCHA_KEY = '6LcBQxsuAAAAAP8yimp0iwDIosJsBHDBzvN1NW9q';
-	var kwRs = document.createElement('script');
-	kwRs.async = true;
-	kwRs.src = 'https://www.google.com/recaptcha/api.js?render=' + KW_RECAPTCHA_KEY;
-	document.head.appendChild(kwRs);
+	// reCAPTCHA (~400 КБ) грузим при первом касании формы, а не на каждой странице
+	var kwRsAdded = false;
+	function kwRsLoad(){
+		if(kwRsAdded) return;
+		kwRsAdded = true;
+		var kwRs = document.createElement('script');
+		kwRs.async = true;
+		kwRs.src = 'https://www.google.com/recaptcha/api.js?render=' + KW_RECAPTCHA_KEY;
+		document.head.appendChild(kwRs);
+	}
+	$(document).on('focusin', '.js-form', kwRsLoad);
 	function kwRecaptcha(cb){
 		var done = false;
 		function fin(t){ if(!done){ done = true; cb(t || ''); } }
 		setTimeout(fin, 4000);
-		if(window.grecaptcha && grecaptcha.ready){
-			grecaptcha.ready(function(){
-				grecaptcha.execute(KW_RECAPTCHA_KEY, {action: 'form'}).then(fin, function(){ fin(''); });
-			});
-		}
-		else fin('');
+		kwRsLoad();
+		(function wait(){
+			if(done) return;
+			if(window.grecaptcha && grecaptcha.ready){
+				grecaptcha.ready(function(){
+					grecaptcha.execute(KW_RECAPTCHA_KEY, {action: 'form'}).then(fin, function(){ fin(''); });
+				});
+			}
+			else setTimeout(wait, 100);
+		})();
 	}
 
 	$('.js-form').submit(function(e){

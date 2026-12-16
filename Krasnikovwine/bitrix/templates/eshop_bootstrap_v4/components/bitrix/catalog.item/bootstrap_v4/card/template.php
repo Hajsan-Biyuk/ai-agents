@@ -40,7 +40,7 @@ use \Bitrix\Main\Localization\Loc;
 			<div class="item-product__discount">-<?=number_format(($price['RATIO_BASE_PRICE'] - $price['RATIO_PRICE'])*100/$price['RATIO_BASE_PRICE'], 0, '', '')?>%</div>
 		<?php } ?>
     </div>
-	<a href="<?=$item['DETAIL_PAGE_URL']?>" title="<?=$linkTitle?>"><img src="<?=$preview_picture['src']?>" alt="<?=$imgAlt?>"></a>
+	<a href="<?=$item['DETAIL_PAGE_URL']?>" title="<?=$linkTitle?>"><img src="<?=$preview_picture['src']?>" alt="<?=$imgAlt?>" loading="lazy"></a>
 	
 </div>
 <div class="item-products__values">

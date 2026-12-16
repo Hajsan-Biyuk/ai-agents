@@ -136,7 +136,7 @@ jQuery('.quantity').each(function() {
 		arrows: true,
 		dots: false,
 		infinite: true,
-		lazyLoad: 'progressive',
+		lazyLoad: 'ondemand', // слайды грузятся по мере показа, а не все 9 сразу
 		slidesToShow: 1,
 		slidesToScroll: 1,
 		touchThreshold: 1000,

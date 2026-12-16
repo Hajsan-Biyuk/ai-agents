@@ -34,7 +34,7 @@ $theme = COption::GetOptionString("main", "wizard_eshop_bootstrap_theme_id", "gr
 	Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/css/fonts.css');
 	Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/css/main.css?ver=1.5');
 	Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/css/media.css?ver=1.5');
-	Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/css/add_style.css?v='.time());
+	Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/css/add_style.css?v='.filemtime($_SERVER['DOCUMENT_ROOT'].SITE_TEMPLATE_PATH.'/css/add_style.css')); // time() не давал кешировать
 	
 	Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/libs/jquery/jquery-1.11.1.min.js');
 	Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/libs/jquery-mousewheel/jquery.mousewheel.min.js');
