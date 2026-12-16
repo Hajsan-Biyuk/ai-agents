@@ -108,7 +108,7 @@ use \Bitrix\Main\Localization\Loc;
 			$btn_class = 'is-card';
 		}
 ?>
-		<a href="javascript:void(0)" class="btn-main <?=$btn_class?> btn-add-cart" id="<?=$itemIds['BUY_LINK']?>" title="<?=$linkTitle?>"><?=$btn_name?></a>
+		<a href="javascript:void(0)" class="btn-main <?=$btn_class?> btn-add-cart" data-pid="<?=(int)$item['ID']?>" id="<?=$itemIds['BUY_LINK']?>" title="<?=$linkTitle?>"><?=$btn_name?></a>
 <?
 	}
 	else{

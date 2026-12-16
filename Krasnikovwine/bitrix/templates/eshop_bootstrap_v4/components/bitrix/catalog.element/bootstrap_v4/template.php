@@ -593,7 +593,7 @@ if (!empty($arResult['DISPLAY_PROPERTIES'])) {
 			<div class="col-xm-10">
 			<?php if($actualItem['CAN_BUY']){ ?>
 			<?php
-				$BasketItems = fv_get_basket();
+				$BasketItems = array(); // «в корзине» отмечает footer.php: шаблон кешируется для всех
 				$btn_class = ''; $btn_name = 'Забронировать по этой цене';
 				if(isset($BasketItems[$arResult['ID']])){
 					$btn_name = 'Добавлен в корзину';
@@ -601,7 +601,7 @@ if (!empty($arResult['DISPLAY_PROPERTIES'])) {
 				}
 			?>
 				<div class="btn__wrap btn__wrap--shadowed" id="<?=$itemIds['BASKET_ACTIONS_ID']?>">
-					<a class="btn btn--shadowed btn-main <?=$btn_class?> btn-add-cart" id="<?=$itemIds['ADD_BASKET_LINK']?>" href="javascript:void(0);"><?=$btn_name?></a>
+					<a class="btn btn--shadowed btn-main <?=$btn_class?> btn-add-cart" data-pid="<?=(int)$arResult['ID']?>" id="<?=$itemIds['ADD_BASKET_LINK']?>" href="javascript:void(0);"><?=$btn_name?></a>
 				</div>
 			<?php }else{ ?>
 				<div class="btn__wrap btn__wrap--shadowed">

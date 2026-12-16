@@ -1,6 +1,8 @@
 <?
 use Bitrix\Highloadblock\HighloadBlockTable as HLBT;
 define("LOG_FILENAME", $_SERVER["DOCUMENT_ROOT"]."/log.txt");
+// Кеш компонентов с тегами: правка инфоблока или обмен 1С сбрасывает кеш каталога
+if (!defined('BX_COMP_MANAGED_CACHE')) define('BX_COMP_MANAGED_CACHE', true);
 
 
 
@@ -176,7 +178,10 @@ function GetCountryPicture(){
 function fv_get_basket(){
 	$BasketItems = array();
 	if(CModule::IncludeModule("catalog") && CModule::IncludeModule("sale")){
-		$dbBasketItems = CSaleBasket::GetList(["NAME" => "ASC", "ID" => "ASC"], ["FUSER_ID" => CSaleBasket::GetBasketUserID(), "LID" => SITE_ID, "ORDER_ID" => NULL], false, false, array("*"));
+		// true = не создавать покупателя: иначе каждому боту новая запись в b_sale_fuser
+		$fuserId = (int)CSaleBasket::GetBasketUserID(true);
+		if($fuserId <= 0) return $BasketItems;
+		$dbBasketItems = CSaleBasket::GetList(["NAME" => "ASC", "ID" => "ASC"], ["FUSER_ID" => $fuserId, "LID" => SITE_ID, "ORDER_ID" => NULL], false, false, array("*"));
 		while($arItems = $dbBasketItems->Fetch()){
 			$BasketItems[$arItems['PRODUCT_ID']] = $arItems;
 		}

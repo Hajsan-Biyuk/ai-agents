@@ -319,7 +319,7 @@ $isSidebarLeft = isset($arParams['SIDEBAR_SECTION_POSITION']) && $arParams['SIDE
 	include $_SERVER["DOCUMENT_ROOT"]."/catalog/_catalog_param.php";
 	global $arrFilter;
 	$arrFilter['SECTION_CODE'] = array($arResult['VARIABLES']['SECTION_CODE']);
-	$_catalog_param = array_merge($_catalog_param, array("FILTER_NAME" => "arrFilter", "HIDE_NOT_AVAILABLE" => "Y", "SET_TITLE" => "N", "ELEMENT_SORT_FIELD" => "RAND"));
+	$_catalog_param = array_merge($_catalog_param, array("FILTER_NAME" => "arrFilter", "HIDE_NOT_AVAILABLE" => "Y", "SET_TITLE" => "N", "ELEMENT_SORT_FIELD" => "RAND", "CACHE_TIME" => 3600)); // RAND: подборка меняется раз в час
 
 ?>
 <?php

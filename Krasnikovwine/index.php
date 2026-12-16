@@ -6,7 +6,7 @@ $APPLICATION->SetTitle("Krasnikov Wine - Сеть винных магазино�
 	include $_SERVER["DOCUMENT_ROOT"]."/catalog/_catalog_param.php";
 	global $arrFilter;
 	$arrFilter['SECTION_CODE'] = array('aktsii_mesyatsa');
-	$_catalog_param = array_merge($_catalog_param, array("FILTER_NAME" => "arrFilter", "SET_TITLE" => "N", "HIDE_NOT_AVAILABLE" => "Y", "ELEMENT_SORT_FIELD" => "RAND"));
+	$_catalog_param = array_merge($_catalog_param, array("FILTER_NAME" => "arrFilter", "SET_TITLE" => "N", "HIDE_NOT_AVAILABLE" => "Y", "ELEMENT_SORT_FIELD" => "RAND", "CACHE_TIME" => 3600)); // RAND: подборки меняются раз в час
 
 ?>
 <div class="container">

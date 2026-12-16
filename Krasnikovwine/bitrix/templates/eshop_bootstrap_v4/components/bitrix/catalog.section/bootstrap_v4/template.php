@@ -161,10 +161,10 @@ $themeClass = isset($arParams['TEMPLATE_THEME']) ? ' bx-'.$arParams['TEMPLATE_TH
 
 if($FV_SEARCH_MODULE && !empty($arResult['ITEMS'])){
 	if($arParams["IBLOCK_ID"] == 4){
-		$arResult['NAME'] = 'Результат поиска алкоголь: ' . $_REQUEST['q'];
+		$arResult['NAME'] = 'Результат поиска алкоголь: ' . htmlspecialcharsbx(is_string($_REQUEST['q'] ?? null) ? $_REQUEST['q'] : '');
 	}
 	elseif($arParams["IBLOCK_ID"] == 8){
-		$arResult['NAME'] = 'Результат поиска бакалея: ' . $_REQUEST['q'];
+		$arResult['NAME'] = 'Результат поиска бакалея: ' . htmlspecialcharsbx(is_string($_REQUEST['q'] ?? null) ? $_REQUEST['q'] : '');
 	}
 }
 
@@ -296,7 +296,7 @@ $catalog_view = 'card-view';
 <div class="row row_catalog <?=$catalog_view?>">
 	<?
 	
-	$BasketItems = fv_get_basket();
+	$BasketItems = array(); // «в корзине» отмечает footer.php: шаблон кешируется для всех
 	
 	if (!empty($arResult['ITEMS']) && !empty($arResult['ITEM_ROWS'])){
 		$areaIds = array();

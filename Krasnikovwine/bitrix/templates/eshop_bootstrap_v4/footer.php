@@ -279,6 +279,18 @@
 
 	<script src="<?=SITE_TEMPLATE_PATH?>/js/common.js?ver=1.7"></script>
 	<script src="<?=SITE_TEMPLATE_PATH?>/js/app.js?v=<?=time()?>"></script>
+<?php
+// «Добавлен в корзину» — здесь, вне кеша: шаблоны каталога кешируются для всех посетителей
+$kwInBasket = array_map('intval', array_keys(fv_get_basket()));
+if ($kwInBasket) { ?>
+	<script>
+	(function (ids) {
+		document.querySelectorAll('.btn-add-cart[data-pid]').forEach(function (b) {
+			if (ids.indexOf(+b.getAttribute('data-pid')) > -1) { b.textContent = 'Добавлен в корзину'; b.classList.add('is-card'); }
+		});
+	})(<?=json_encode($kwInBasket)?>);
+	</script>
+<?php } ?>
 
 <!-- Yandex.Metrika counter --><!-- /Yandex.Metrika counter -->
 <!-- Google Analytics counter --><!-- /Google Analytics counter -->

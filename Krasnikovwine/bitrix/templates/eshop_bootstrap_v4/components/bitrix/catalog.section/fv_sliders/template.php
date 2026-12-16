@@ -152,7 +152,7 @@ $generalParams = array(
 <ul class="slider-products">
 	<?
 	
-	$BasketItems = fv_get_basket();
+	$BasketItems = array(); // «в корзине» отмечает footer.php: шаблон кешируется для всех
 	
 	if (!empty($arResult['ITEMS']) && !empty($arResult['ITEM_ROWS'])){
 		$areaIds = array();
