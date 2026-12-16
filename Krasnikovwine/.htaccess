@@ -14,6 +14,11 @@ ErrorDocument 404 /404.php
 <IfModule mod_rewrite.c>
 	Options +FollowSymLinks
 	RewriteEngine On
+	# Спам /bitrix/redirect.php?goto=... (~300/час): сайт этот адрес не использует, 403 до PHP
+	RewriteRule ^bitrix/redirect\.php$ - [F,L]
+	# SeekportBot: ~2,5 тыс. запросов в сутки, поисковик не для РФ
+	RewriteCond %{HTTP_USER_AGENT} SeekportBot [NC]
+	RewriteRule ^ - [F,L]
 	
 	
 	# Бакалея: /bakaleya/... -> https://krasnikovwine.ru/catalog/bakaleya/... (301, GET-параметры сохраняются)
