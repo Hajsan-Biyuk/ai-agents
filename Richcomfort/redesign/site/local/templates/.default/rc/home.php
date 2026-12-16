@@ -94,6 +94,7 @@ foreach (["SALE", "RECOMMEND", "NEW", "HIT"] as $xml) {
 }
 
 // Картинки разделов: из админки; пока их нет — из макета (по символьному коду раздела).
+// Раздел без картинки на главной не показываем (в макете 6 плиток с подготовленными фото).
 $rcCatFallback = [
     "kukhni" => "cat-kukhni.webp",
     "bytovaya-tekhnika" => "cat-bytovaya-tekhnika.webp",
@@ -118,14 +119,7 @@ while ($x = $r->GetNext()) {
         $src = RC_DIR . "/img/" . $rcCatFallback[$x["CODE"]];
     }
     if ($src === "") {
-        $p = CIBlockElement::GetList(
-            ["SORT" => "ASC"],
-            ["IBLOCK_ID" => RC_CATALOG_IB, "SECTION_ID" => $x["ID"], "INCLUDE_SUBSECTIONS" => "Y", "ACTIVE" => "Y", "!DETAIL_PICTURE" => false],
-            false,
-            ["nTopCount" => 1],
-            ["ID", "DETAIL_PICTURE"],
-        )->Fetch();
-        $src = $p ? $rcImg((int) $p["DETAIL_PICTURE"], 1032, 760, true) : "";
+        continue;
     }
     $x["SRC"] = $src;
     $cats[] = $x;
@@ -140,6 +134,22 @@ $design = CIBlockElement::GetList(
 )->GetNext();
 
 $rcPhones = rc_phones();
+
+// Режим работы для блока контактов: строка про парковку — под телефонами, как в макете
+$rcSchedule = [];
+$rcParking = "";
+$raw = (string) @file_get_contents($_SERVER["DOCUMENT_ROOT"] . SITE_DIR . "include/contacts-site-schedule.php");
+foreach (preg_split('/<br\s*\/?>|\R/iu', strip_tags($raw, "<br>")) as $line) {
+    $line = trim(html_entity_decode($line));
+    if ($line === "") {
+        continue;
+    }
+    if (mb_stripos($line, "парков") !== false) {
+        $rcParking = $line;
+    } else {
+        $rcSchedule[] = $line;
+    }
+}
 ?>
 <div class="rc-home">
 
@@ -152,13 +162,14 @@ $rcPhones = rc_phones();
             $btnText = trim((string) ($b["P"]["BUTTON1TEXT"]["VALUE"] ?? ""));
             $btnLink = trim((string) ($b["P"]["BUTTON1LINK"]["VALUE"] ?? ""));
             $top = trim((string) ($b["P"]["TOP_TEXT"]["VALUE"] ?? ""));
+            $accent = trim((string) ($b["P"]["TITLE_ACCENT"]["VALUE"] ?? ""));
             $tag = $i === 0 ? "h1" : "div";
             ?>
             <div class="rc-hero__slide<?= $i === 0 ? " is-active" : "" ?>" data-rc-slide aria-hidden="<?= $i === 0 ? "false" : "true" ?>">
                 <?php if ($src): ?><img class="rc-hero__bg" src="<?= rc_h($src) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>><?php endif; ?>
                 <div class="rc-wrap rc-hero__content">
                     <?php if ($top !== ""): ?><div class="rc-hero__top"><?= rc_h($top) ?></div><?php endif; ?>
-                    <<?= $tag ?> class="rc-hero__title"><?= $b["NAME"] ?></<?= $tag ?>>
+                    <<?= $tag ?> class="rc-hero__title"><?= $b["NAME"] ?><?php if ($accent !== ""): ?> <span class="rc-hero__accent"><?= rc_h($accent) ?></span><?php endif; ?></<?= $tag ?>>
                     <?php if (trim(strip_tags($b["~PREVIEW_TEXT"])) !== ""): ?><div class="rc-hero__text"><?= $b["PREVIEW_TEXT_TYPE"] === "html" ? $b["~PREVIEW_TEXT"] : $b["PREVIEW_TEXT"] ?></div><?php endif; ?>
                     <?php if ($btnText !== "" && $btnLink !== ""): ?><a class="rc-btn rc-btn--lg" href="<?= rc_h($btnLink) ?>"><?= rc_h($btnText) ?></a><?php endif; ?>
                 </div>
@@ -170,7 +181,7 @@ $rcPhones = rc_phones();
         <?php if ($sales): $s = $sales[0]; ?>
             <a class="rc-badge" href="<?= rc_h($s["~DETAIL_PAGE_URL"]) ?>">
                 <?php if ($s["SPLIT"]): ?>
-                    <span class="rc-badge__num"><span class="rc-badge__pre">до</span>−<?= rc_h($s["SPLIT"]["num"]) ?>%</span>
+                    <span class="rc-badge__num"><span class="rc-badge__pre">до</span>-<?= rc_h($s["SPLIT"]["num"]) ?>%</span>
                     <span class="rc-badge__text"><?= rc_h($s["SPLIT"]["rest"]) ?></span>
                 <?php else: ?>
                     <span class="rc-badge__text"><?= $s["NAME"] ?></span>
@@ -234,7 +245,7 @@ $rcPhones = rc_phones();
 <?php endif; ?>
 
 <?php if ($design):
-    $dName = $design["~NAME"];
+    $dName = preg_replace('/^Дизайн\s+проект/u', "Дизайн-проект", $design["~NAME"]);
     $dTail = "";
     if (preg_match('/^(.*?)\s+(в подарок)$/iu', $dName, $m)) {
         $dName = $m[1];
@@ -280,7 +291,7 @@ $rcPhones = rc_phones();
                 <div class="rc-promo__content">
                     <?php if ($s["SPLIT"]): ?>
                         <div class="rc-chip"><?= rc_h($s["SPLIT"]["pre"]) ?></div>
-                        <div class="rc-promo__num">−<?= rc_h($s["SPLIT"]["num"]) ?>%</div>
+                        <div class="rc-promo__num">-<?= rc_h($s["SPLIT"]["num"]) ?>%</div>
                         <div class="rc-promo__text"><?= rc_h($s["SPLIT"]["rest"]) ?></div>
                     <?php else: ?>
                         <div class="rc-promo__text"><?= $s["NAME"] ?></div>
@@ -301,21 +312,26 @@ $rcPhones = rc_phones();
             <div class="rc-contacts__info">
                 <div class="rc-ci">
                     <div class="rc-ci__label">Адрес</div>
-                    <div class="rc-ci__value"><?php rc_inc("include/contacts-site-address.php"); ?></div>
+                    <div class="rc-ci__value rc-ci__value--lg"><?php rc_inc("include/contacts-site-address.php"); ?></div>
                 </div>
+                <?php if ($rcSchedule): ?>
                 <div class="rc-ci">
                     <div class="rc-ci__label">Режим работы</div>
-                    <div class="rc-ci__value"><?php rc_inc("include/contacts-site-schedule.php"); ?></div>
+                    <?php foreach ($rcSchedule as $line): ?>
+                        <div class="rc-ci__value"><?= rc_h($line) ?></div>
+                    <?php endforeach; ?>
                 </div>
+                <?php endif; ?>
                 <?php if ($rcPhones): ?>
                 <div class="rc-ci">
                     <div class="rc-ci__label">Телефон</div>
                     <?php foreach ($rcPhones as $p): ?>
                         <a class="rc-ci__value" href="<?= rc_h($p["href"]) ?>"><?= rc_h($p["text"]) ?></a>
                     <?php endforeach; ?>
+                    <?php if ($rcParking !== ""): ?><div class="rc-ci__note"><?= rc_h($rcParking) ?></div><?php endif; ?>
                 </div>
                 <?php endif; ?>
-                <div class="rc-ci">
+                <div class="rc-ci rc-ci--plain">
                     <div class="rc-ci__label">Email</div>
                     <div class="rc-ci__value"><?php rc_inc("include/contacts-site-email.php"); ?></div>
                 </div>

@@ -14,6 +14,16 @@ $rcEmail = trim(
         ),
     ),
 );
+// адрес в шапке в две строки, как в макете: перенос после города
+$rcAddr = trim(
+    html_entity_decode(
+        strip_tags(
+            (string) @file_get_contents(
+                $_SERVER["DOCUMENT_ROOT"] . SITE_DIR . "include/contacts-site-address.php",
+            ),
+        ),
+    ),
+);
 ?>
 <header class="rc-header" id="rc-header">
     <div class="rc-wrap rc-header__inner">
@@ -21,7 +31,7 @@ $rcEmail = trim(
             <a class="rc-header__logo" href="<?= SITE_DIR ?>" aria-label="Rich Comfort — на главную">
                 <?php if ($rcLogo): ?><img src="<?= rc_h($rcLogo) ?>" alt="Rich Comfort" width="135" height="56"><?php else: ?>Rich Comfort<?php endif; ?>
             </a>
-            <div class="rc-header__addr"><?php rc_inc("include/contacts-site-address.php"); ?></div>
+            <?php if ($rcAddr !== ""): ?><div class="rc-header__addr"><?= preg_replace("/,\\s+/u", ",<br>", rc_h($rcAddr), 1) ?></div><?php endif; ?>
         </div>
 
         <nav class="rc-nav" id="rc-nav" aria-label="Главное меню">

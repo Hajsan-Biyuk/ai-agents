@@ -80,7 +80,7 @@ $rcMenu = function ($type) use ($APPLICATION) {
                 </div>
                 <div class="rc-fcontact">
                     <div class="rc-fcontact__label">Режим работы</div>
-                    <div class="rc-fcontact__value rc-fcontact__value--sm"><?php rc_inc("include/header-schedule.php"); ?></div>
+                    <div class="rc-fcontact__value"><?php rc_inc("include/header-schedule.php"); ?></div>
                 </div>
                 <?= rc_socials_html("rc-footer__soc") ?>
             </div>

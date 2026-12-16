@@ -120,7 +120,7 @@ $renderGoods = function () use ($goods, &$goodsShown, $goodsSection) {
     $goodsShown = true;
     echo "</div></section>";
     $goodsSection();
-    echo '<section class="rc-sec rc-sale rc-sale--more"><div class="rc-wrap">';
+    echo '<section class="rc-sec rc-sec--arc rc-sale rc-sale--more"><div class="rc-wrap">';
 };
 ?>
 <section class="rc-shero">
@@ -132,7 +132,7 @@ $renderGoods = function () use ($goods, &$goodsShown, $goodsSection) {
         <h1 class="rc-shero__title">
             <?php if ($split): ?>
                 <span class="rc-chip"><?= rc_h($split["pre"]) ?></span>
-                <span class="rc-shero__num">−<?= rc_h($split["num"]) ?>%</span>
+                <span class="rc-shero__num">-<?= rc_h($split["num"]) ?>%</span>
                 <span class="rc-shero__rest"><?= rc_h($split["rest"]) ?></span>
             <?php else: ?>
                 <?= $arResult["NAME"] ?>
@@ -155,13 +155,13 @@ $renderGoods = function () use ($goods, &$goodsShown, $goodsSection) {
             </div>
             <?php if ($split): ?>
                 <div class="rc-badge rc-badge--box">
-                    <span class="rc-badge__num"><span class="rc-badge__pre">до</span>−<?= rc_h($split["num"]) ?>%</span>
+                    <span class="rc-badge__num"><span class="rc-badge__pre">до</span>-<?= rc_h($split["num"]) ?>%</span>
                     <span class="rc-badge__text"><?= rc_h($split["rest"]) ?></span>
                 </div>
             <?php endif; ?>
         </div>
 
-        <?php foreach ($blocks as $b): ?>
+        <?php foreach ($blocks as $bi => $b): ?>
             <?php if ($b["type"] === "h"): ?>
                 <h3 class="rc-sale__h"><?= rc_h($b["text"]) ?></h3>
             <?php elseif ($b["type"] === "list"):
@@ -185,7 +185,8 @@ $renderGoods = function () use ($goods, &$goodsShown, $goodsSection) {
                         <?= rc_form_btn(155, "callback", "Получить консультацию", "rc-btn rc-btn--lg") ?>
                     <?php endif; ?>
                 </div>
-                <?php if ($listNo >= 1) {
+                <?php if ($listNo >= 1 && $bi < count($blocks) - 1) {
+                    // товары между частями описания; если описание кончилось — товары ниже, без пустой секции
                     $renderGoods();
                 } ?>
             <?php endif; ?>
