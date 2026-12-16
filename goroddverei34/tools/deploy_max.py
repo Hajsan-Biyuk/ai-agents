@@ -59,6 +59,8 @@ SETS = {
                 "catalog.comments/popup/aspro/blog.post.comment.premier/popup/template.php",
             )
         ],
+        "/bitrix/templates/aspro-premier-gd/css/custom.css",
+        "/bitrix/templates/aspro-premier-mobile-gd/css/custom.css",
         "/include/footer/bottom_text.php",
         "/local/js/gd-order-consent.js",
         "/local/php_interface/gd_thanks.php",  # последним: подключает gd-order-consent.js

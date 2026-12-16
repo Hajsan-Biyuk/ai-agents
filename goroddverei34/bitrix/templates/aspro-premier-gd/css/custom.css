@@ -134,3 +134,8 @@ checkbox-check animation {
     padding: 12px;
   }
 }
+
+/* Sheer 16.12.2026: галочка согласия в формах — текст слева, как в «Купить в 1 клик» */
+.licence_block .form-checkbox {
+	text-align: left;
+}
