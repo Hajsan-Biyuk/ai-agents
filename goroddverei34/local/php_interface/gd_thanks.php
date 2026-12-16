@@ -82,6 +82,13 @@ class GdThanks
                 '<script src="/local/js/gd-thanks.js?v=1" defer></script>',
                 true,
             );
+            // галочка согласия в оформлении заказа
+            if (\CSite::InDir("/order/")) {
+                \Bitrix\Main\Page\Asset::getInstance()->addString(
+                    '<script src="/local/js/gd-order-consent.js?v=1" defer></script>',
+                    true,
+                );
+            }
         }
     }
 

@@ -97,10 +97,13 @@ $isOCB = $arResult['arForm']['ID'] == TSolution::getFormID(VENDOR_PARTNER_NAME.'
 				<?if ($arParams["SHOW_LICENCE"] == "Y"):?>
 					<div class="licence_block mt mt--20">
 						<input type="hidden" name="aspro_premier_form_validate">
-						<label for="licenses_popup_<?=$arResult["arForm"]["ID"];?>">
-							<span><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"));?></span>
-						</label>
-						<input class="form-checkbox__input" type="checkbox" id="licenses_popup_<?=$arResult["arForm"]["ID"];?>" checked name="licenses_popup" required value="Y">
+						<div class="form-checkbox relative">
+							<label for="licenses_popup_<?=$arResult["arForm"]["ID"];?>" class="form-checkbox__label">
+								<span class="form-checbox__text"><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"));?></span>
+								<span class="form-checkbox__box form-box"></span>
+							</label>
+							<input class="form-checkbox__input form-checkbox__input--visible" type="checkbox" id="licenses_popup_<?=$arResult["arForm"]["ID"];?>" name="licenses_popup" required value="Y">
+						</div>
 					</div>
 				<?endif;?>
 				<input type="hidden" class="btn btn-default" value="<?=$arResult["arForm"]["BUTTON"]?>" name="web_form_submit">

@@ -379,10 +379,13 @@ list($bPhoneAuthSupported, $bPhoneAuthShow, $bPhoneAuthRequired, $bPhoneAuthUse)
 
 						<?if(COption::GetOptionString("aspro.premier", "SHOW_LICENCE", "N") == "Y"):?>
 							<div class="licence_block mt mt--40">
-								<label for="licenses_reg">
-									<span><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"));?></span>
-								</label>
-								<input type="checkbox" id="licenses_reg" name="licenses_popup" checked required value="Y" class="form-checkbox__input">
+								<div class="form-checkbox relative">
+									<label for="licenses_reg" class="form-checkbox__label">
+										<span class="form-checbox__text"><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"));?></span>
+										<span class="form-checkbox__box form-box"></span>
+									</label>
+									<input type="checkbox" id="licenses_reg" name="licenses_popup" required value="Y" class="form-checkbox__input form-checkbox__input--visible">
+								</div>
 							</div>
 						<?endif;?>
 					</div>

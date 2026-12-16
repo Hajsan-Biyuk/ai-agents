@@ -134,6 +134,38 @@ if (($d["set"] ?? "") === "thanks") {
         strpos($h4, "gd-thanks__btns") === false ||
         preg_match($bad, $h4 . $h5);
 }
+if (($d["set"] ?? "") === "forms") {
+    $mob =
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148";
+    [$f1, $g1] = $get("https://goroddverei34.ru/ajax/form.php?id=15&gdcheck=$t");
+    [$f2, $g2] = $get(
+        "https://goroddverei34.ru/ajax/form.php?id=15&gdcheck=m$t",
+        $mob,
+    );
+    [$f3] = $get("https://goroddverei34.ru/local/js/gd-order-consent.js?gdcheck=$t");
+    $box = function ($h) {
+        return strpos($h, 'id="licenses_popup_15"') !== false &&
+            strpos($h, "form-checkbox__input--visible") !== false &&
+            strpos($h, 'checked name="licenses_popup"') === false;
+    };
+    $dev = strpos($h1 . $h3, "tsikaloilya") !== false;
+    echo "форма звонка → $f1, галочка видимая и пустая: ",
+        $box($g1) ? "да" : "НЕТ",
+        "; телефон → $f2: ",
+        $box($g2) ? "да" : "НЕТ",
+        "\n";
+    echo "gd-order-consent.js → $f3; ссылка разработчика в подвале: ",
+        $dev ? "ЕСТЬ" : "нет",
+        "\n";
+    $extraBad =
+        $f1 != 200 ||
+        $f2 != 200 ||
+        $f3 != 200 ||
+        !$box($g1) ||
+        !$box($g2) ||
+        $dev ||
+        preg_match($bad, $g1 . $g2);
+}
 if (($d["set"] ?? "") === "legal") {
     $inn = "343533623470";
     $consent = "/soglasie-na-obrabotku-personalnyh-dannyh/";

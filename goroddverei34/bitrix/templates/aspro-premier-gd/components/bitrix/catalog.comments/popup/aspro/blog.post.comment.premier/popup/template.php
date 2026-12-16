@@ -331,10 +331,13 @@ if (!function_exists('makeInputsFromParams')) {
 
 												<?if ($arParams['SHOW_LICENCE'] == 'Y'):?>
 													<div class="licence_block">
-														<label for="licenses_popup_form_comment">
-															<span><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"));?></span>
-														</label>
-														<input type="checkbox" class="form-checkbox__input" id="licenses_popup_form_comment" checked name="licenses_popup" required value="Y">
+														<div class="form-checkbox relative">
+															<label for="licenses_popup_form_comment" class="form-checkbox__label">
+																<span class="form-checbox__text"><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"));?></span>
+																<span class="form-checkbox__box form-box"></span>
+															</label>
+															<input type="checkbox" class="form-checkbox__input form-checkbox__input--visible" id="licenses_popup_form_comment" name="licenses_popup" required value="Y">
+														</div>
 													</div>
 												<?endif;?>
 											</div>

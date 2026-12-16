@@ -33,10 +33,13 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 				<?if (TSolution::GetFrontParametrValue('SHOW_LICENCE') == 'Y' && !$arResult["ID"] ):?>
 					<div class="licence_block">
-						<label for="licenses_popup_subscribe">
-							<span><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"))?></span>
-						</label>
-						<input type="checkbox" class="form-checkbox__input" id="licenses_popup_subscribe" checked name="licenses_subscribe" required value="Y">
+						<div class="form-checkbox relative">
+							<label for="licenses_popup_subscribe" class="form-checkbox__label">
+								<span class="form-checbox__text"><?include(str_replace('//', '/', $_SERVER['DOCUMENT_ROOT'].SITE_DIR."include/licenses_text.php"))?></span>
+								<span class="form-checkbox__box form-box"></span>
+							</label>
+							<input type="checkbox" class="form-checkbox__input form-checkbox__input--visible" id="licenses_popup_subscribe" name="licenses_subscribe" required value="Y">
+						</div>
 					</div>
 				<?endif;?>
 
