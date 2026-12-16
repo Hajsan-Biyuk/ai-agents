@@ -1,0 +1,136 @@
+/*NOTE: This file is intended for programmers. Aspro technical support is not advised to work with him.*/
+
+/* Examples (uncomment to use):*/
+
+/* Expand site width */
+/* body .wrapper { max-width: 1400px !important;  } */
+
+/* Set site background image */
+/* body {  background: url(image_source) top no-repeat; }
+
+/* Hide compare button */
+/* a.compare_item { display: none !important;  }*/
+
+.form-checkbox__input:checked + .form-checkbox__label .form-checkbox__box, .form-checkbox.relative:has(:checked) .form-checkbox__box {
+    border: 8px solid #9e9e9e;
+    border-color: var(--theme-base-color);
+    background-color: #9e9e9e;
+    background-color: var(--theme-base-color);
+}
+.form-checkbox__box {
+    border-radius: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    box-sizing: border-box;
+    background: #fff;
+    background: var(--darkerblack_bg_black);
+    border: 1px solid #dadada;
+    border: 1px solid var(--input_border_color);
+    transition: all 250ms cubic-bezier(.4,0,.23,1);
+    transition: all ease .3s;
+}
+
+.form-checkbox__input:checked + .form-checkbox__label .form-checkbox__box:before, .form-checkbox.relative:has(:checked) .form-checkbox__box:before {
+    -webkit-transform: rotate(45deg);
+    -moz-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    -o-transform: rotate(45deg);
+    transform: rotate(45deg);
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 4px;
+    height: 8px;
+    border-right: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    content: "";
+    box-sizing: content-box;
+    transform-origin: 0 100%;
+    animation: checkbox-check 125ms 250ms cubic-bezier(.4,0,.23,1) forwards;
+}
+
+checkbox-check animation {
+    border-bottom-color: rgb(255, 255, 255);
+    height: 8px;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    width: 4px;
+    border-top-color: rgb(255, 255, 255);
+    transform: translate3d(0px, -8px, 0px) rotate(45deg);
+}
+
+/* === Таблицы в статьях блога === */
+.detail.blog .content table {
+  width: 100%;
+  margin: 24px 0 32px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e3e7ee;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+  background: #fff;
+}
+
+.detail.blog .content table th,
+.detail.blog .content table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e3e7ee;
+}
+
+.detail.blog .content table th + th,
+.detail.blog .content table td + td {
+  border-left: 1px solid #e3e7ee;
+}
+
+.detail.blog .content table thead th {
+  background: var(--theme-base-color, #104475);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .2px;
+  border-bottom: none;
+}
+
+.detail.blog .content table thead th + th {
+  border-left-color: rgba(255, 255, 255, .2);
+}
+
+.detail.blog .content table tbody tr:nth-child(even) td {
+  background: #f6f8fb;
+}
+
+.detail.blog .content table tbody tr:hover td {
+  background: #eaf1f8;
+}
+
+.detail.blog .content table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* первая колонка — название, выделяем */
+.detail.blog .content table tbody td:first-child {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* Мобильные: горизонтальная прокрутка без обёртки */
+@media (max-width: 767px) {
+  .detail.blog .content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 14px;
+  }
+  .detail.blog .content table th,
+  .detail.blog .content table td {
+    min-width: 160px;
+    padding: 12px;
+  }
+}
