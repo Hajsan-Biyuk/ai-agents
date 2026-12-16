@@ -222,8 +222,47 @@
 .portfolio-modal__hero[hidden],
 .portfolio-modal__video[hidden],
 .portfolio-modal__play[hidden],
-.portfolio-modal__player[hidden] {
+.portfolio-modal__player[hidden],
+.portfolio-modal__expand[hidden] {
 	display: none !important;
+}
+
+.portfolio-modal__hero {
+	cursor: zoom-in;
+}
+
+.portfolio-modal__expand {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, .94);
+	color: #436C68;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+	cursor: pointer;
+}
+
+.portfolio-modal__expand:hover {
+	background: #fff;
+	color: #365854;
+}
+
+/* полноэкранное фото поверх окна портфолио (у окна z-index 100000, у fancybox 99992) */
+.portfolio-fullscreen.fancybox-container {
+	z-index: 100010;
+}
+
+.portfolio-fullscreen.fancybox-is-open .fancybox-bg {
+	opacity: .96;
 }
 
 .portfolio-modal__video {
@@ -395,6 +434,7 @@
 .portfolio-modal__close:focus-visible,
 .portfolio-modal__thumb:focus-visible,
 .portfolio-modal__play:focus-visible,
+.portfolio-modal__expand:focus-visible,
 .portfolio-modal__contact:focus-visible {
 	outline: 2px solid #436C68;
 	outline-offset: 3px;
@@ -457,6 +497,13 @@ body.portfolio-modal-open {
 	.portfolio-modal__play {
 		width: 64px;
 		height: 64px;
+	}
+
+	.portfolio-modal__expand {
+		top: 10px;
+		right: 10px;
+		width: 40px;
+		height: 40px;
 	}
 
 	.portfolio-modal__player {

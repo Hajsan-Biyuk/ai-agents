@@ -36,6 +36,50 @@
 		var closeBtn = modal.querySelector('[data-portfolio-close]');
 		var lastFocus = null;
 		var scrubbing = false;
+		var heroImages = [];
+		var canZoom = !!(window.jQuery && jQuery.fancybox);
+		var expandBtn = null;
+
+		if (canZoom && hero) {
+			expandBtn = document.createElement('button');
+			expandBtn.type = 'button';
+			expandBtn.className = 'portfolio-modal__expand';
+			expandBtn.setAttribute('aria-label', 'Открыть фото на весь экран');
+			expandBtn.hidden = true;
+			expandBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+			hero.parentNode.appendChild(expandBtn);
+		}
+
+		function openFullscreen() {
+			if (!canZoom || hero.hidden || !heroImages.length) {
+				return;
+			}
+			jQuery.fancybox.open(
+				heroImages.map(function (src) {
+					return { src: src, type: 'image' };
+				}),
+				{
+					baseClass: 'portfolio-fullscreen',
+					buttons: ['zoom', 'close'],
+					hash: false,
+					lang: 'ru',
+					i18n: {
+						ru: {
+							CLOSE: 'Закрыть',
+							NEXT: 'Следующее фото',
+							PREV: 'Предыдущее фото',
+							ZOOM: 'Увеличить',
+							ERROR: 'Не удалось загрузить фото'
+						}
+					}
+				},
+				Math.max(0, heroImages.indexOf(hero.getAttribute('src')))
+			);
+		}
+
+		function fullscreenOpen() {
+			return !!document.querySelector('.portfolio-fullscreen');
+		}
 
 		function setPlaying(on) {
 			if (!playBtn) {
@@ -71,6 +115,9 @@
 				video.src = item.src;
 				playBtn.hidden = false;
 				player.hidden = false;
+				if (expandBtn) {
+					expandBtn.hidden = true;
+				}
 			} else {
 				if (video.getAttribute('src')) {
 					video.removeAttribute('src');
@@ -81,14 +128,19 @@
 				player.hidden = true;
 				hero.hidden = false;
 				hero.src = item.src;
+				if (expandBtn) {
+					expandBtn.hidden = false;
+				}
 			}
 		}
 
 		function openFrom(card) {
 			var media = [];
+			heroImages = [];
 			parseList(card.getAttribute('data-images')).forEach(function (src) {
 				if (src) {
 					media.push({ type: 'image', src: src });
+					heroImages.push(src);
 				}
 			});
 			parseList(card.getAttribute('data-videos')).forEach(function (src) {
@@ -251,8 +303,14 @@
 			}
 		});
 
+		if (canZoom && hero) {
+			hero.addEventListener('click', openFullscreen);
+			expandBtn.addEventListener('click', openFullscreen);
+		}
+
 		document.addEventListener('keydown', function (event) {
-			if (event.key === 'Escape') {
+			// Esc в полноэкранном фото закрывает только его, окно работы остаётся
+			if (event.key === 'Escape' && !fullscreenOpen()) {
 				closeModal();
 			}
 		});
