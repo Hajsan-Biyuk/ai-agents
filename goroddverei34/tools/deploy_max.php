@@ -1,0 +1,98 @@
+<?php
+// Разовый установщик (запускает deploy_max.py через run_php_once). __DATA__ — base64 JSON.
+$d = json_decode(base64_decode("__DATA__"), true);
+$root = $_SERVER["DOCUMENT_ROOT"];
+$fail = function ($m) {
+    echo "STOP: $m\n";
+    exit();
+};
+
+foreach ($d["files"] as $f) {
+    $data = base64_decode($f["b64"]);
+    if (md5($data) !== $f["md5"]) {
+        $fail("битый файл {$f["path"]}");
+    }
+    $abs = $root . $f["path"];
+    $now = file_exists($abs) ? md5_file($abs) : null;
+    if ($now !== null && $now !== $f["md5"] && $now !== $f["orig_md5"]) {
+        $fail("{$f["path"]} на сайте изменён (md5 $now) — сверить вручную");
+    }
+    if ($now === null && $f["orig_md5"] !== null) {
+        $fail("{$f["path"]} пропал с сайта");
+    }
+    if (substr($f["path"], -4) === ".php") {
+        try {
+            token_get_all($data, TOKEN_PARSE);
+        } catch (\ParseError $e) {
+            $fail("синтаксис {$f["path"]}: " . $e->getMessage());
+        }
+    }
+    echo "ok {$f["path"]}", $now === $f["md5"] ? " (уже залит)" : "", "\n";
+}
+if ($d["dry"]) {
+    $fail("dry-run, ничего не записано");
+}
+
+$undo = [];
+$rollback = function () use (&$undo) {
+    foreach (array_reverse($undo) as $u) {
+        $u();
+    }
+    if (function_exists("opcache_reset")) {
+        opcache_reset();
+    }
+};
+foreach ($d["files"] as $f) {
+    $abs = $root . $f["path"];
+    if (file_exists($abs) && md5_file($abs) === $f["md5"]) {
+        continue;
+    }
+    if ($f["orig_md5"] === null) {
+        if (!is_dir(dirname($abs))) {
+            mkdir(dirname($abs), 0755, true);
+        }
+        $undo[] = function () use ($abs) {
+            @unlink($abs);
+        };
+    } else {
+        $orig = base64_decode($f["orig_b64"]);
+        $undo[] = function () use ($abs, $orig) {
+            file_put_contents($abs, $orig);
+        };
+    }
+    if (file_put_contents($abs, base64_decode($f["b64"])) === false || md5_file($abs) !== $f["md5"]) {
+        $rollback();
+        $fail("не записан {$f["path"]}, откат");
+    }
+    echo "write {$f["path"]}\n";
+}
+if (function_exists("opcache_reset")) {
+    opcache_reset();
+}
+
+$get = function ($url, $ua = "") {
+    $http = new \Bitrix\Main\Web\HttpClient(["socketTimeout" => 30, "streamTimeout" => 30]);
+    if ($ua !== "") {
+        $http->setHeader("User-Agent", $ua);
+    }
+    $html = (string) $http->get($url);
+    return [(int) $http->getStatus(), $html];
+};
+$bad = "~Fatal error|Parse error|<b>Warning</b>|<b>Notice</b>~";
+$t = time();
+[$s1, $h1] = $get("https://goroddverei34.ru/?gdcheck=$t");
+[$s2, $h2] = $get("https://goroddverei34.ru/thanks/index.php?gdcheck=$t");
+[$s3, $h3] = $get("https://goroddverei34.ru/?gdcheck=m$t", "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148");
+echo "/ → $s1, ", strlen($h1), " байт, source.js: ", strpos($h1, "/local/js/source.js") !== false ? "да" : "нет", "\n";
+echo "/ (телефон) → $s3, source.js: ", strpos($h3, "/local/js/source.js") !== false ? "да" : "нет", "\n";
+echo "/thanks/ → $s2, блок: ", strpos($h2, "gd-thanks__btns") !== false ? "да" : "нет", ", noindex: ", preg_match('~<meta name="robots" content="noindex~', $h2) ? "да" : "нет", "\n";
+if (
+    $s1 != 200 || $s2 != 200 || $s3 != 200 ||
+    strpos($h1, "/local/js/source.js") === false ||
+    strpos($h2, "gd-thanks__btns") === false ||
+    preg_match($bad, $h1 . $h2 . $h3)
+) {
+    $rollback();
+    $fail("проверка не прошла — всё возвращено как было");
+}
+echo "DONE\n";
