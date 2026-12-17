@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sabona — поиск без учёта дефисов и пробелов
  * Description: Ajax Search Lite: «РК35», «РК 35», «рк-35» находят «РК-35(М)» — название и запрос сравниваются без пробелов, дефисов и скобок. Метаполя — только артикул, SKU, описание и штрихкод вместо всех (поиск был ~8 с).
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Sheer
  */
 
@@ -83,26 +83,45 @@ function sabona_search_meta_keys()
 
 /**
  * EXISTS (SELECT 1 FROM postmeta WHERE (( meta_value LIKE '…' )) AND posts.ID = postmeta.post_id)
- * → posts.ID IN (SELECT post_id FROM postmeta WHERE meta_key IN (…) AND (( meta_value LIKE '…' ))).
- * Условие по строке то же, поиск только по нужным полям. Не узнали формат — SQL без изменений.
+ * → posts.ID IN (ID товаров, у которых в нужных полях есть совпадение).
+ * ID ищет $find_ids(условие) отдельным запросом: подзапрос IN внутри OR MySQL 5.7
+ * выполнял заново на каждую строку (17.12 поиск висел дольше 2 минут).
+ * $find_ids вернул не массив (ошибка БД) или формат не узнали — условие остаётся как было.
  */
-function sabona_search_meta_sql($sql, $posts, $postmeta)
+function sabona_search_meta_sql($sql, $posts, $postmeta, callable $find_ids)
 {
     $pm = preg_quote($postmeta, "/");
     $p = preg_quote($posts, "/");
     $like = "$pm\\.meta_value LIKE [A-Za-z0-9_]*'(?:[^'\\\\]|\\\\.)*'";
     $re = "/EXISTS \\(SELECT 1 FROM $pm WHERE ((?:[\\s()]|OR|AND|$like)+?) AND $p\\.ID = $pm\\.post_id\\)/u";
-    $keys = "'" . implode("','", sabona_search_meta_keys()) . "'";
     $out = preg_replace_callback(
         $re,
-        function ($m) use ($posts, $postmeta, $keys) {
-            return "$posts.ID IN (SELECT post_id FROM $postmeta WHERE meta_key IN ($keys) AND " .
-                trim($m[1]) .
-                ")";
+        function ($m) use ($posts, $find_ids) {
+            $ids = $find_ids(trim($m[1]));
+            if (!is_array($ids)) {
+                return $m[0];
+            }
+            $ids = array_unique(array_filter(array_map("intval", $ids)));
+            return $ids ? "$posts.ID IN (" . implode(",", $ids) . ")" : "0";
         },
         $sql,
     );
     return is_string($out) ? $out : $sql;
+}
+
+/** ID товаров по условию на meta_value в полях sabona_search_meta_keys(); null — ошибка БД. */
+function sabona_search_meta_ids($cond)
+{
+    global $wpdb;
+    $keys = "'" . implode("','", sabona_search_meta_keys()) . "'";
+    // Условие собрано и экранировано Ajax Search Lite; MAX_EXECUTION_TIME — страховка, мс.
+    // Ошибку не печатать: при WP_DEBUG_DISPLAY она сломала бы JSON ответа поиска.
+    $quiet = $wpdb->suppress_errors(true);
+    $ids = $wpdb->get_col(
+        "SELECT /*+ MAX_EXECUTION_TIME(5000) */ DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key IN ($keys) AND $cond",
+    );
+    $wpdb->suppress_errors($quiet);
+    return $wpdb->last_error === "" ? $ids : null;
 }
 
 add_filter(
@@ -110,7 +129,15 @@ add_filter(
     function ($sql, $args = null) {
         global $wpdb;
         $phrase = isset($args["s"]) ? $args["s"] : "";
-        $sql = sabona_search_meta_sql($sql, $wpdb->posts, $wpdb->postmeta);
+        // shortcut: пока проверяем на бою — только с заголовком X-Sabona-Search-Test, потом убрать.
+        if (!empty($_SERVER["HTTP_X_SABONA_SEARCH_TEST"])) {
+            $sql = sabona_search_meta_sql(
+                $sql,
+                $wpdb->posts,
+                $wpdb->postmeta,
+                "sabona_search_meta_ids",
+            );
+        }
         return sabona_search_normalize_sql($sql, $wpdb->posts, $phrase);
     },
     10,

@@ -2,9 +2,11 @@
 
 python3 -I asl_query.py out.json запрос1 запрос2 … → время, всего найдено, топ-10 ID.
 Формат запроса снят из браузера (поле поиска в шапке), 17.12.2026.
+SABONA_SEARCH_TEST=1 — с заголовком X-Sabona-Search-Test (новая логика метаполей до включения всем).
 """
 
 import json
+import os
 import re
 import sys
 import time
@@ -12,6 +14,13 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Content-Type": "application/x-www-form-urlencoded",
+}
+if os.environ.get("SABONA_SEARCH_TEST"):
+    HEADERS["X-Sabona-Search-Test"] = "1"
 
 OPTS = (
     "customset[]=product&asl_gen[]=excerpt&asl_gen[]=content&asl_gen[]=title"
@@ -32,10 +41,7 @@ def one(q):
     req = urllib.request.Request(
         "https://sabona-crimea.ru/wp-admin/admin-ajax.php",
         data=data,
-        headers={
-            "User-Agent": "Mozilla/5.0",
-            "Content-Type": "application/x-www-form-urlencoded",
-        },
+        headers=HEADERS,
     )
     t = time.time()
     body = urllib.request.urlopen(req, timeout=120).read().decode("utf-8", "replace")
