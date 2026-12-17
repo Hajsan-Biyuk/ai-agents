@@ -115,7 +115,10 @@ final class Sabona_Speed
 			try { list = JSON.parse(decodeURIComponent(cookie('simplefavorites').replace(/\+/g, ' ')) || '[]'); } catch (e) { list = []; }
 		}
 		for (var i = 0; i < list.length; i++) {
-			if (+list[i].site_id === 1) { return $.map(list[i].posts || [], Number); }
+			if (+list[i].site_id !== 1) { continue; }
+			// В cookie posts — массив ID, в ответе favorites_array — объект {ID: {...}}.
+			var posts = list[i].posts || [];
+			return $.isArray(posts) ? $.map(posts, Number) : $.map(posts, function (v, k) { return +k; });
 		}
 		return [];
 	}
