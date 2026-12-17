@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sabona PB Import (MVP)
  * Description: Excel/CSV новинок ПБ + отдельный импорт старого шаблона Стаса. Автомап колонок, фото с Яндекс.Диска / локальные имена.
- * Version: 0.7.1
+ * Version: 0.7.2
  * Author: SHEER
  */
 
@@ -44,7 +44,8 @@ final class Sabona_PB_Import_MVP
         return [
             'Кухня' => 418,
             'Сад' => 409,
-            'Уборка' => 473,
+            // Было 473 — июльский дубль «Корзин», удалён 17.12; настоящие «Корзины» — 413.
+            'Уборка' => 413,
             'Хранение' => 412,
         ];
     }
@@ -64,7 +65,8 @@ final class Sabona_PB_Import_MVP
         }
         foreach ($map as $k => $tid) {
             if (self::norm_cat($k) === $n) {
-                return (int) $tid;
+                // Удалённую категорию WP молча пропустит, и WooCommerce положит товар в «Горшки для цветов».
+                return isset(self::cat_index()['by_id'][(int) $tid]) ? (int) $tid : 0;
             }
         }
         return 0;
@@ -1740,7 +1742,7 @@ final class Sabona_PB_Import_MVP
         $photo_left = count(array_filter(array_map('intval', (array) get_option(self::OPT_PHOTO_QUEUE, []))));
         ?>
         <div class="wrap">
-            <h1>Импорт товаров (MVP 0.7.1)</h1>
+            <h1>Импорт товаров (MVP 0.7.2)</h1>
             <?php if ($error) : ?>
                 <div class="notice notice-error"><p><?php echo esc_html($error === 'nofile' ? 'Файл не выбран.' : ($error === 'nopreview' ? 'Сначала превью.' : $error)); ?></p></div>
             <?php endif; ?>

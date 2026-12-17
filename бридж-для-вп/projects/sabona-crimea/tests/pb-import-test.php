@@ -265,6 +265,8 @@ $eq(
 );
 $eq($P::pb_term_id(" кухня ", $P::category_map()), 418, "pb map: case/space");
 $eq($P::pb_term_id("", $P::category_map()), 0, "pb map: empty");
+$eq($P::pb_term_id("Уборка", $P::category_map()), 413, "pb map: Уборка → настоящие «Корзины», не удалённый дубль 473");
+$eq($P::pb_term_id("Уборка", ["Уборка" => 99999]), 0, "pb map: категории нет на сайте → 0 (новый товар не создаётся)");
 
 // --- Мелочи ---
 $eq(
