@@ -1,0 +1,268 @@
+== ENV
+PHP 8.3.37 cgi-fcgi
+Bitrix 26.250.0 (2026-03-23 14:17:46)
+memory_limit=512M
+max_execution_time=300
+realpath_cache_size=16M
+opcache.enable=1
+opcache.memory_consumption=128
+opcache.max_accelerated_files=100000
+opcache.revalidate_freq=0
+opcache.validate_timestamps=1
+opcache.jit=tracing
+session.save_handler=user
+session.save_path=/tmp/u3460603
+session.gc_maxlifetime=1440
+session.gc_probability=1
+zlib.output_compression=0
+disable_functions=
+open_basedir=
+opcache on=1 used=51M free=76M wasted=0M hit=98.4% keys=1281/130987 oom=0 restarts=0
+loadavg=9.16 9.6 10.1 cpus=16
+disk free=186.0G total=1860.8G
+
+== CONSTANTS
+BX_COMP_MANAGED_CACHE=—
+BX_CACHE_TYPE=—
+BX_CACHE_SID=—
+BX_CRONTAB_SUPPORT=false
+BX_CRONTAB=—
+BX_UTF=true
+LOG_FILENAME='/var/www/u3460603/data/www/pksmarket.ru/2026_12_17_user.log'
+BX_TEMPORARY_FILES_DIRECTORY=—
+BX_SECURITY_SESSION_VIRTUAL=—
+BX_STATISTIC_BUFFER_USED=—
+BX_NO_ACCELERATOR_RESET=—
+BX_DISABLE_INDEX_PAGE=true
+BX_FILE_PERMISSIONS=420
+SITE_TEMPLATE_ID='pks'
+
+== .settings.php
+cache=null
+session=null
+debug=false log=null
+db=\Bitrix\Main\DB\MysqliConnection host=localhost
+
+== OPTIONS main
+component_cache_on=N
+optimize_css_files=N
+optimize_js_files=N
+use_minified_assets=N
+move_js_to_body=N
+compres_css_js_files=N
+agents_use_crontab=(def)
+check_agents=(def)
+mail_event_bulk=5
+event_log_cleanup_days=7
+event_log_logout=N
+event_log_login_success=N
+event_log_login_fail=N
+event_log_register=N
+event_log_user_edit=N
+event_log_group_policy=N
+event_log_module_access=N
+event_log_file_access=N
+event_log_task=N
+event_log_marketplace=N
+update_devsrv=N
+error_reporting=85
+save_original_file_name=N
+disk_space=
+session_expand=Y
+session_show_message=Y
+use_secure_password_cookies=N
+use_hot_keys=Y
+stable_versions_only=Y
+collect_geonames=N
+track_outgoing_emails_read=Y
+auth_multisite=N
+bx_fast_download=N
+
+== COMPOSITE
+isOn=false
+COMPOSITE="Y"
+AUTO_COMPOSITE=null
+STORAGE="files"
+ONLY_PARAMETERS="id; ELEMENT_ID; SECTION_ID; PAGEN_1; "
+INCLUDE_MASK="\/*"
+EXCLUDE_MASK="\/bitrix\/*; \/404.php; "
+EXCLUDE_PARAMS="ncc; "
+NO_PARAMETERS=null
+GROUPS=null
+FILE_QUOTA=100
+BANNER_BGCOLOR="#E94524"
+AUTO_UPDATE=null
+AUTO_UPDATE_TTL=null
+DOMAINS=null
+
+== MODULES
+abtest, advertising, arturgolubev.ecommerce, askaron.settings, b24connector, bitrix.eshop, bitrix.sitecorporat
+
+== OPTIONS statistic/perfmon/search/security (short values)
+catalog | 1C_IBLOCK_CACHE_MODE | N
+catalog | default_catalog_1c | 
+catalog | enable_viewed_products | Y
+catalog | num_catalog_levels | 3
+catalog | save_product_with_empty_price_range | N
+catalog | save_product_without_price | Y
+catalog | show_catalog_tab_with_offers | N
+catalog | viewed_count | 10
+catalog | viewed_period | 5
+catalog | viewed_time | 10
+iblock | change_user_by_group_active_modify | N
+iblock | event_log_iblock | Y
+iblock | num_catalog_levels | 3
+sale | 1C_CHANGE_STATUS_FROM_1C | N
+sale | 1C_FINAL_STATUS_ON_DELIVERY | F
+sale | allow_guest_order_view_status | a:0:{}
+sale | allow_pay_status | N
+sale | delete_after | 30
+sale | lock_catalog | Y
+sale | MAX_LOCK_TIME | 30
+sale | order_changes_cleaner_active | N
+sale | order_changes_cleaner_days | 365
+sale | order_history_action_log_level | 0
+sale | order_history_log_level | 0
+sale | p2p_status_list | a:7:{i:0;s:1:"N";i:1;s:1:"P";i:2;s:1:"F";i:3;s:10:"F_CANCELE
+sale | product_reserve_clear_period | 3
+sale | product_viewed_save | N
+sale | regular_archive_active | N
+sale | sale.location.index_recheck_counter | 5
+sale | sale.location.index_valid | N
+sale | save_anonymous_fuser_cookie | N
+sale | shipment_status_on_allow_delivery | 
+sale | shipment_status_on_shipped | 
+sale | status_on_allow_delivery | 
+sale | status_on_allow_delivery_one_of | 
+sale | status_on_change_allow_delivery_after_paid | N
+sale | status_on_half_paid | 
+sale | status_on_paid | 
+sale | status_on_payed_2_allow_delivery | 
+sale | status_on_shipped_shipment | 
+sale | status_on_shipped_shipment_one_of | 
+sale | tracking_map_statuses | a:0:{}
+sale | viewed_capability | N
+sale | viewed_count | 10
+sale | viewed_time | 5
+search | dbnode_status | ok
+search | suggest_save_days | 250
+search | use_tf_cache | Y
+statistic | COUNTRY_INDEX_LOADED | Y
+statistic | dbnode_status | ok
+statistic | defence_delay | 300
+statistic | defence_log | N
+statistic | defence_max_stack_hits | 60
+statistic | defence_stack_time | 10
+
+== AGENTS (ID | module | active | interval | period | last | next | running | name)
+561 | im | Y | 600 | N |  | 22.04.2026 12:43:53 | N | \Bitrix\Im\V2\Chat\Param\Internals\Agent\ContainsCollaberParamFiller::execute();
+562 | im | Y | 1 | Y |  | 22.04.2026 12:43:55 | N | Bitrix\Im\Update\ChatIndex::execAgent('A');
+563 | socialnetwork | Y | 1 | Y |  | 22.04.2026 12:44:07 | N | \Bitrix\Socialnetwork\Update\GroupTypeConverter::execAgent();
+566 | crm | Y | 60 | N |  | 22.04.2026 12:44:54 | N | \Bitrix\UI\Infrastructure\Agent\EntityEditorConfig\CrmAccessCodesConverterAgent::run();
+577 | im | Y | 300 | N |  | 22.04.2026 12:46:27 | N | Bitrix\Im\V2\Message\CounterService\CounterServiceAgent::cleanGhostCountersAgent();
+578 | im | Y | 3600 | N |  | 22.04.2026 13:36:33 | N | Bitrix\Im\V2\EventLog\EventService::cleanAgent();
+17 | calendar | Y | 180 | N | 17.12.2026 13:20:07 | 17.12.2026 13:23:07 | N | \Bitrix\Calendar\Sync\Managers\DataExchangeManager::importAgent();
+105 | subscribe | Y | 60 | N | 17.12.2026 13:22:49 | 17.12.2026 13:23:49 | N | CPostingTemplate::Execute();
+87 | support | Y | 60 | N | 17.12.2026 13:22:49 | 17.12.2026 13:23:49 | N | CTicketReminder::AgentFunction();
+14 | calendar | Y | 60 | N | 17.12.2026 13:22:49 | 17.12.2026 13:23:49 | N | \Bitrix\Calendar\Sync\Managers\DataSyncManager::dataSyncAgent();
+101 | pull | Y | 240 | N | 17.12.2026 13:21:05 | 17.12.2026 13:25:05 | N | CPullChannel::CheckOnlineChannel();
+93 | ui | Y | 1800 | N | 17.12.2026 13:05:19 | 17.12.2026 13:35:19 | N | \Bitrix\UI\FileUploader\TempFileAgent::clearOldRecords();
+65 | security | Y | 1800 | N | 17.12.2026 13:05:19 | 17.12.2026 13:35:19 | N | CSecuritySession::CleanUpAgent();
+66 | security | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | CSecurityIPRule::CleanUpAgent();
+24 | calendar | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Calendar\Core\Queue\Agent\SendingEmailNotificationAgent::runAgent();
+32 | landing | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Landing\Agent::clearFiles(30);
+80 | statistic | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | CStatistics::CleanUpPathCache();
+73 | seo | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Seo\Adv\Auto::checkQuantityAgent();
+71 | seo | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Seo\Engine\YandexDirect::updateAgent();
+1 | main | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | CCaptchaAgent::DeleteOldCaptcha(3600);
+47 | rest | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | \Bitrix\Rest\UsageStatTable::sendAgent();
+48 | rest | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | \Bitrix\Rest\UsageStatTable::cleanUpAgent();
+22 | calendar | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Calendar\Core\Queue\Agent\EventAttendeesUpdateAgent::runAgent();
+21 | calendar | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Calendar\Core\Queue\Agent\EventsWithEntityAttendeesFindAgent::runAgent();
+18 | calendar | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Calendar\Core\Queue\Agent\EventDelayedSyncAgent::runAgent();
+16 | calendar | Y | 3600 | N | 17.12.2026 12:39:06 | 17.12.2026 13:39:06 | N | Bitrix\Calendar\Sync\Office365\SectionManager::updateSectionsAgent();
+103 | pull | Y | 600 | N | 17.12.2026 13:20:41 | 17.12.2026 13:40:41 | N | CPullWatch::CheckExpireAgent();
+501 | sale | Y | 28800 | N | 17.12.2026 05:45:43 | 17.12.2026 13:45:43 | N | \Bitrix\Sale\Basket::deleteOldAgent(30);
+55 | sale | Y | 7200 | N | 17.12.2026 12:37:37 | 17.12.2026 14:37:37 | N | CSaleRecurring::AgentCheckRecurring();
+31 | landing | Y | 7200 | N | 17.12.2026 12:37:37 | 17.12.2026 14:37:37 | N | Bitrix\Landing\Agent::clearRecycle();
+79 | statistic | Y | 7200 | N | 17.12.2026 12:37:37 | 17.12.2026 14:37:37 | N | CStatistics::CleanUpSessionData();
+12 | advertising | Y | 7200 | N | 17.12.2026 12:37:37 | 17.12.2026 14:37:37 | N | CAdvContract::SendInfo();
+1125 | sale | Y | 86400 | N | 16.12.2026 17:01:01 | 17.12.2026 17:01:01 | N | CSaleOrder::ClearProductReservedQuantity();
+104 | sale | Y | 345600 | N | 13.12.2026 17:21:09 | 17.12.2026 17:21:09 | N | CSaleProduct::RefreshProductList();
+51 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Rest\Configuration\Structure::clearContentAgent();
+98 | workflow | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CWorkflow::CleanUp();
+1339 | sale | Y | 86400 | Y |  | 17.12.2026 19:48:10 | N | \Bitrix\Sale\Internals\Analytics\Agent::send();
+57 | sale | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CSaleViewedProduct::ClearViewed();
+62 | search | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CSearchSuggest::CleanUpAgent();
+63 | search | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CSearchStatistic::CleanUpAgent();
+72 | seo | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | Bitrix\Seo\Adv\LogTable::clean();
+83 | storeassist | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CStoreAssist::AgentCountDayOrders();
+88 | support | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CTicket::CleanUpOnline();
+89 | support | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CTicket::AutoClose();
+10 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CUser::DeactivateAgent();
+30 | forum | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CForumFiles::CleanUp();
+29 | forum | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CForumStat::CleanUp();
+27 | clouds | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CCloudStorage::CleanUp();
+50 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Rest\Marketplace\Immune::load();
+20 | calendar | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Calendar\Rooms\Util\CleanLocationEventsAgent::cleanAgent();
+15 | calendar | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Calendar\Sync\Util\CleanConnectionAgent::cleanAgent();
+13 | advertising | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CAdvBanner::CleanUpDynamics();
+11 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CEventLog::CleanUpAgent();
+23 | calendar | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | Bitrix\Calendar\Sharing\Util\ExpiredLinkCleanAgent::runAgent();
+9 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CUser::CleanUpAgent();
+8 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CUser::AuthActionsCleanUpAgent();
+7 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Main\UI\Viewer\FilePreviewTable::deleteOldAgent(22, 20);
+6 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CUserCounter::DeleteOld();
+5 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CUndo::CleanUpOld();
+4 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CUser::CleanUpHitAuthAgent();
+3 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CEvent::CleanUpAgent();
+2 | main | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CSiteCheckerTest::CommonTest();
+49 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Rest\Marketplace\Notification::checkAgent();
+33 | landing | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | Bitrix\Landing\Agent::sendRestStatistic();
+44 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Rest\EventOfflineTable::cleanProcessAgent();
+34 | landing | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | Bitrix\Landing\Agent::clearTempFiles();
+43 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | Bitrix\Rest\Marketplace\Client::getNumUpdates();
+46 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Rest\Configuration\Helper::sendStatisticAgent();
+45 | rest | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Rest\LogTable::cleanUpAgent();
+36 | location | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | \Bitrix\Location\Infrastructure\Service\RecentAddressesService::cleanUp();
+37 | mail | Y | 86400 | N | 16.12.2026 19:48:10 | 17.12.2026 19:48:10 | N | CMailbox::CleanUp();
+102 | pull | Y | 43200 | N | 17.12.2026 09:14:52 | 17.12.2026 21:14:52 | N | CPullChannel::CheckExpireAgent();
+39 | messageservice | Y | 86400 | Y | 17.12.2026 00:00:01 | 18.12.2026 00:00:00 | N | Bitrix\MessageService\IncomingMessage::cleanUpAgent();
+38 | messageservice | Y | 86400 | Y | 17.12.2026 00:00:01 | 18.12.2026 00:00:00 | N | Bitrix\MessageService\Queue::cleanUpAgent();
+60 | sale | Y | 86400 | Y | 17.12.2026 00:00:01 | 18.12.2026 00:00:00 | N | \Bitrix\Sale\Internals\Analytics\Storage::cleanUpAgent();
+76 | statistic | Y | 86400 | Y | 17.12.2026 00:01:24 | 18.12.2026 00:01:00 | N | CStatistics::SetNewDay();
+28 | currency | Y | 86400 | Y | 17.12.2026 00:01:24 | 18.12.2026 00:01:00 | N | \Bitrix\Currency\CurrencyManager::currencyBaseRateAgent();
+579 | bizproc | Y | 86400 | N | 17.12.2026 01:00:07 | 18.12.2026 01:00:00 | N | Bitrix\Bizproc\Infrastructure\Agent\ArchiveTaskAgent::run();
+580 | bizproc | Y | 86400 | N | 17.12.2026 01:00:07 | 18.12.2026 01:00:00 | N | Bitrix\Bizproc\Infrastructure\Agent\RestoreTaskArchiveAgent::run();
+565 | bizproc | Y | 86400 | N | 17.12.2026 01:00:07 | 18.12.2026 01:00:00 | N | Bitrix\Bizproc\Infrastructure\Agent\ClearWorkflowStateAgent::run();
+85 | subscribe | Y | 86400 | Y | 17.12.2026 03:00:33 | 18.12.2026 03:00:00 | N | CSubscription::CleanUp();
+77 | statistic | Y | 86400 | Y | 17.12.2026 03:00:33 | 18.12.2026 03:00:00 | N | CStatistics::CleanUpStatistics_1();
+78 | statistic | Y | 86400 | Y | 17.12.2026 04:00:09 | 18.12.2026 04:00:00 | N | CStatistics::CleanUpStatistics_2();
+564 | calendar | Y | 86400 | N | 17.12.2026 06:44:03 | 18.12.2026 06:44:03 | N | \Bitrix\Calendar\Synchronization\Infrastructure\Agent\Logger\CleanLogAgent::runAgent();
+574 | main | Y | 86400 | N | 17.12.2026 06:44:03 | 18.12.2026 06:44:03 | N | Bitrix\Main\Data\Infrastructure\StorageCleanupAgent::run();
+81 | statistic | Y | 86400 | Y | 17.12.2026 09:00:04 | 18.12.2026 09:00:00 | N | SendDailyStatistics();
+502 | sale | Y | 86400 | N | 17.12.2026 09:16:53 | 18.12.2026 09:16:53 | N | CSaleOrder::RemindPayment();
+52 | rest | Y | 604800 | N | 13.12.2026 08:25:27 | 20.12.2026 08:25:27 | N | \Bitrix\Rest\Helper::recoveryAgents();
+25 | catalog | Y | 432000 | N | 15.12.2026 15:58:40 | 20.12.2026 15:58:40 | N | \Bitrix\Catalog\CatalogViewedProductTable::clearAgent();
+503 | sale | Y | 864000 | N | 12.12.2026 17:49:52 | 22.12.2026 17:49:52 | N | \Bitrix\Sale\Product2ProductTable::deleteOldProducts(10);
+1055 | arturgolubev.ecommerce | Y | 2592000 | N | 23.11.2026 17:31:33 | 23.12.2026 17:31:33 | N | \Arturgolubev\Ecommerce\Settings::checkModuleUpdates("arturgolubev.ecommerce");
+572 | bizproc | Y | 86400 | N | 22.04.2026 12:51:16 | 22.04.2027 01:00:00 | N | Bitrix\Bizproc\Infrastructure\Agent\ClearStuckWorkflowAgent::run(1779443476);
+
+== IBLOCKS (ID | code | name | version | active | elements | active elements)
+1 | news | Новости | 1 | Y | 31 | 31
+2 |  | Основной каталог товаров | 1 | Y | 280 | 261
+3 |  | Пакет предложений (Основной каталог товаров) | 1 | Y | 0 | 
+4 |  | Главный слайдер | 1 | Y | 13 | 3
+5 |  | О компании | 1 | Y | 1 | 1
+6 |  | Сертификаты | 1 | Y | 2 | 2
+7 |  | Бренды | 1 | Y | 6 | 6
+12 |  | Основной каталог товаров | 1 | N | 0 | 
+13 |  | Пакет предложений (Основной каталог товаров) | 1 | N | 0 | 
+14 |  | Акции | 1 | Y | 9 | 9
+15 |  | Мультирегиональность | 2 | Y | 14 | 4
+16 |  | Баннер Акции | 1 | Y | 10 | 10
+
+== SITE TEMPLATES
+ERR Mysql query error: (1064) You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CONDITION, SORT, TEMPLATE FROM b_site_template ORDER BY SITE_ID, SORT' at line 1
+
+[cleanup] 404

@@ -1,0 +1,83 @@
+pages 948 sitemap 304
+status by host [(('mariupol.pksmarket.ru', 200), 306), (('mariupol.pksmarket.ru', 404), 10), (('pksmarket.ru', 200), 306), (('pksmarket.ru', 404), 10), (('simferopol.pksmarket.ru', 200), 305), (('simferopol.pksmarket.ru', 301), 1), (('simferopol.pksmarket.ru', 404), 10)]
+   404 https://pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/gipsokarton-vlagostoykiy-9-5kh1200kh2500-mm-72-l-pal-knauf-brak/ 
+   404 https://simferopol.pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/gipsokarton-vlagostoykiy-9-5kh1200kh2500-mm-72-l-pal-knauf-brak/ 
+   404 https://mariupol.pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/gipsokarton-vlagostoykiy-9-5kh1200kh2500-mm-72-l-pal-knauf-brak/ 
+   404 https://pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/gipsokarton-sapfir-gsp-dfh3ir-pluk-12-5-1200-2500-mm-56-l-pal-knauf_1/ 
+   404 https://simferopol.pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/gipsokarton-sapfir-gsp-dfh3ir-pluk-12-5-1200-2500-mm-56-l-pal-knauf_1/ 
+   404 https://mariupol.pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/gipsokarton-sapfir-gsp-dfh3ir-pluk-12-5-1200-2500-mm-56-l-pal-knauf_1/ 
+   404 https://pksmarket.ru/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-20-120-3000-mm-sort-av-profilirovannaya-139-sht-m3/ 
+   404 https://simferopol.pksmarket.ru/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-20-120-3000-mm-sort-av-profilirovannaya-139-sht-m3/ 
+   404 https://mariupol.pksmarket.ru/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-20-120-3000-mm-sort-av-profilirovannaya-139-sht-m3/ 
+   404 https://pksmarket.ru/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-20-96-3000-mm-sort-av-profilirovannaya-173-sht-m3/ 
+   404 https://simferopol.pksmarket.ru/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-20-96-3000-mm-sort-av-profilirovannaya-173-sht-m3/ 
+   404 https://mariupol.pksmarket.ru/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-20-96-3000-mm-sort-av-profilirovannaya-173-sht-m3/ 
+   404 https://pksmarket.ru/catalog/sukhie-smesi/ekaterinenskie-smesi/gips-vyravnivayushchiy-satintek-20-kg-77sht-pal/ 
+   404 https://simferopol.pksmarket.ru/catalog/sukhie-smesi/ekaterinenskie-smesi/gips-vyravnivayushchiy-satintek-20-kg-77sht-pal/ 
+   404 https://mariupol.pksmarket.ru/catalog/sukhie-smesi/ekaterinenskie-smesi/gips-vyravnivayushchiy-satintek-20-kg-77sht-pal/ 
+   404 https://pksmarket.ru/catalog/sukhie-smesi/tserezit-ceresit/shtukaturka-dekorativnaya-kameshkovaya-2-0-mm-ct174-25-kg-tserezit-24sht-pal-ral-7037/ 
+   404 https://simferopol.pksmarket.ru/catalog/sukhie-smesi/tserezit-ceresit/shtukaturka-dekorativnaya-kameshkovaya-2-0-mm-ct174-25-kg-tserezit-24sht-pal-ral-7037/ 
+   404 https://mariupol.pksmarket.ru/catalog/sukhie-smesi/tserezit-ceresit/shtukaturka-dekorativnaya-kameshkovaya-2-0-mm-ct174-25-kg-tserezit-24sht-pal-ral-7037/ 
+   404 https://pksmarket.ru/catalog/teplo-zvukoizolyatsiya/uteplitel-roklayt-35-g-m3-1200-600-50mm-5-76-m2-0-288m3-upak-8sht-upak-24sht-pal-tekhnonikol/ 
+   404 https://simferopol.pksmarket.ru/catalog/teplo-zvukoizolyatsiya/uteplitel-roklayt-35-g-m3-1200-600-50mm-5-76-m2-0-288m3-upak-8sht-upak-24sht-pal-tekhnonikol/ 
+   404 https://mariupol.pksmarket.ru/catalog/teplo-zvukoizolyatsiya/uteplitel-roklayt-35-g-m3-1200-600-50mm-5-76-m2-0-288m3-upak-8sht-upak-24sht-pal-tekhnonikol/ 
+   404 https://pksmarket.ru/catalog/teplo-zvukoizolyatsiya/penopolistirol/penopleks/uteplitel-xps-komfort-1185-585-30mm-0-2704m3-9-012m2-upak-13sht-upak-24sht-pal-penopleks/ 
+   404 https://simferopol.pksmarket.ru/catalog/teplo-zvukoizolyatsiya/penopolistirol/penopleks/uteplitel-xps-komfort-1185-585-30mm-0-2704m3-9-012m2-upak-13sht-upak-24sht-pal-penopleks/ 
+   404 https://mariupol.pksmarket.ru/catalog/teplo-zvukoizolyatsiya/penopolistirol/penopleks/uteplitel-xps-komfort-1185-585-30mm-0-2704m3-9-012m2-upak-13sht-upak-24sht-pal-penopleks/ 
+  redirect https://simferopol.pksmarket.ru/catalog/teplo-zvukoizolyatsiya/penopolistirol/profipleks/uteplitel-xps-extra-250-l-1185kh585kh50mm-8sht-5-54m-0-277m-up-12up-pal-profiplex/ -> https://simferopol.pksmarket.ru/catalog/teplo-zvukoizolyatsiya/penopolistirol/profipleks/uteplitel-xps-extra-250-l-1185kh585kh50mm-7sht-4-85m-0-243m-up-12up-pal-profiplex/
+   404 https://pksmarket.ru/search/ 
+   404 https://simferopol.pksmarket.ru/search/ 
+   404 https://mariupol.pksmarket.ru/search/ 
+   404 https://pksmarket.ru/nesushchestvuyushchaya-stranica-404/ 
+   404 https://simferopol.pksmarket.ru/nesushchestvuyushchaya-stranica-404/ 
+   404 https://mariupol.pksmarket.ru/nesushchestvuyushchaya-stranica-404/ 
+
+### mariupol.pksmarket.ru: 200=306
+ no title 1 | dup titles 29 | no desc 9 | dup desc 27
+ h1=0 ['/thanks/', '/test/', '/auth/', '/login/'] | h1>1 []
+ no canonical 1 | canonical != url 0 []
+ noindex ['/catalog/krovelnyy-materialy/vodostochnaya-sistema/', '/catalog/pilomaterialy/doska-pola_1/', '/catalog/sukhie-smesi/perfekta-perfekta/', '/catalog/sukhie-smesi/tekhnonikol/', '/catalog/teplo-zvukoizolyatsiya/mineralnyy-uteplitel/izoboks_2/', '/catalog/teplo-zvukoizolyatsiya/penopolistirol/izoboks_3/', '/catalog/teplo-zvukoizolyatsiya/penopolistirol/tekhnonikol_2/', '/sales/aktsiya-na-osb-v-krymu/', '/sales/8-na-plitochnyy-kley-ceresit/', '/sales/skidki-na-uteplitel-tekhnonikol-v-krymu/', '/sales/aktsiya-na-osb-v-krasnodare/', '/sales/skidki-na-uteplitel-v-krasnodare/', '/sales/skidka-na-gibkuyu-cherepitsu-v-krasnodare/', '/test_tovar/']
+ no og:image 1 | jsonld types [('Product', 235), ('Offer', 235), ('PropertyValue', 120), ('Question', 71), ('Answer', 71), ('Organization', 17), ('FAQPage', 16), ('Brand', 10)]
+ microdata [('BreadcrumbList', 297), ('ListItem', 297)]
+ imgs 12212 no alt 4690 | mixed http 0
+ time median 0.50s p90 1.24s max 16.55s https://mariupol.pksmarket.ru/catalog/sukhie-smesi/starateli/shpatlevka-gipsovaya-finishnaya-20kg-77-sht-pod-starateli/
+ html size median 74KB max 96KB
+ top dup titles [('Гибкая черепица, Оптима Технониколь — купить в Мариуполе, цена 360 ₽', 4), ('Коньково-карнизная черепица, Технониколь — купить в Мариуполе, цена 4 795 ₽', 4), ('Гибкая черепица многослойная, Кантри Технониколь — купить в Мариуполе, цена 905 ₽', 3), ('Технониколь в Мариуполе — купить по оптовой цене | ПКС Маркет', 3), ('Изобокс в Мариуполе — купить по оптовой цене | ПКС Маркет', 3)]
+ titles too long >70 154 | desc too long >180 3 | desc short <70 3
+
+### pksmarket.ru: 200=306
+ no title 1 | dup titles 27 | no desc 9 | dup desc 25
+ h1=0 ['/thanks/', '/test/', '/auth/', '/login/'] | h1>1 []
+ no canonical 1 | canonical != url 0 []
+ noindex ['/catalog/krovelnyy-materialy/vodostochnaya-sistema/', '/catalog/pilomaterialy/doska-pola_1/', '/catalog/sukhie-smesi/perfekta-perfekta/', '/catalog/sukhie-smesi/tekhnonikol/', '/catalog/teplo-zvukoizolyatsiya/mineralnyy-uteplitel/izoboks_2/', '/catalog/teplo-zvukoizolyatsiya/penopolistirol/izoboks_3/', '/catalog/teplo-zvukoizolyatsiya/penopolistirol/tekhnonikol_2/', '/sales/aktsiya-na-osb-v-krymu/', '/sales/8-na-plitochnyy-kley-ceresit/', '/sales/skidki-na-uteplitel-tekhnonikol-v-krymu/', '/sales/aktsiya-na-osb-v-mariupole/', '/sales/spetstseny-na-shifer-v-mariupole/', '/sales/skidki-na-gazobeton-v-mariupole/', '/test_tovar/']
+ no og:image 1 | jsonld types [('Product', 235), ('Offer', 235), ('PropertyValue', 120), ('Question', 71), ('Answer', 71), ('Organization', 17), ('FAQPage', 16), ('Brand', 10)]
+ microdata [('BreadcrumbList', 297), ('ListItem', 297)]
+ imgs 14124 no alt 6602 | mixed http 0
+ time median 0.48s p90 1.10s max 16.89s https://pksmarket.ru/catalog/sukhie-smesi/tserezit-ceresit/kley-dlya-plitki-sm11-pro-5-kg-tserezit-144-sht-pal/
+ html size median 72KB max 96KB
+ top dup titles [('Гибкая черепица, Оптима Технониколь — купить в Краснодаре, цена 360 ₽', 4), ('Коньково-карнизная черепица, Технониколь — купить в Краснодаре, цена 4 795 ₽', 4), ('Гибкая черепица многослойная, Кантри Технониколь — купить в Краснодаре, цена 905 ₽', 3), ('Технониколь в Краснодаре — купить по оптовой цене | ПКС Маркет', 3), ('Изобокс в Краснодаре — купить по оптовой цене | ПКС Маркет', 3)]
+ titles too long >70 156 | desc too long >180 3 | desc short <70 5
+
+### simferopol.pksmarket.ru: 200=305
+ no title 1 | dup titles 29 | no desc 9 | dup desc 27
+ h1=0 ['/thanks/', '/test/', '/auth/', '/login/'] | h1>1 []
+ no canonical 1 | canonical != url 0 []
+ noindex ['/catalog/krovelnyy-materialy/vodostochnaya-sistema/', '/catalog/pilomaterialy/doska-pola_1/', '/catalog/sukhie-smesi/perfekta-perfekta/', '/catalog/sukhie-smesi/tekhnonikol/', '/catalog/teplo-zvukoizolyatsiya/mineralnyy-uteplitel/izoboks_2/', '/catalog/teplo-zvukoizolyatsiya/penopolistirol/izoboks_3/', '/catalog/teplo-zvukoizolyatsiya/penopolistirol/tekhnonikol_2/', '/sales/aktsiya-na-osb-v-mariupole/', '/sales/spetstseny-na-shifer-v-mariupole/', '/sales/skidki-na-gazobeton-v-mariupole/', '/sales/aktsiya-na-osb-v-krasnodare/', '/sales/skidki-na-uteplitel-v-krasnodare/', '/sales/skidka-na-gibkuyu-cherepitsu-v-krasnodare/', '/test_tovar/']
+ no og:image 1 | jsonld types [('Product', 234), ('Offer', 234), ('PropertyValue', 120), ('Question', 71), ('Answer', 71), ('Organization', 17), ('FAQPage', 16), ('Brand', 10)]
+ microdata [('BreadcrumbList', 296), ('ListItem', 296)]
+ imgs 14383 no alt 6888 | mixed http 0
+ time median 0.48s p90 1.03s max 17.96s https://simferopol.pksmarket.ru/catalog/sukhie-smesi/khabez_1/gips-meditsinskiy-911-25-kg-45-sht-pal-khabez/
+ html size median 73KB max 96KB
+ top dup titles [('Гибкая черепица, Оптима Технониколь — купить в Симферополе, цена 360 ₽', 4), ('Коньково-карнизная черепица, Технониколь — купить в Симферополе, цена 4 795 ₽', 4), ('Гибкая черепица многослойная, Кантри Технониколь — купить в Симферополе, цена 905 ₽', 3), ('Технониколь в Симферополе — купить по оптовой цене | ПКС Маркет', 3), ('Изобокс в Симферополе — купить по оптовой цене | ПКС Маркет', 3)]
+ titles too long >70 164 | desc too long >180 3 | desc short <70 3
+
+cities: paths on all 3 hosts=305, same title=16, same desc=16, same h1=247
+  pksmarket.ru | Гипсокартон Knauf в Краснодаре — купить ГКЛ | ПКС Маркет | Купить гипсокартон Knauf в Краснодаре: листы ГКЛ и ГКЛВ. Цена за лист в карточке, склад ПК | canon https://pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/
+  simferopol.pksmarket.ru | Кнауф в Симферополе — купить по оптовой цене | ПКС Маркет | Кнауф в Симферополе: купить у поставщика ПКС Маркет. Цены и наличие для частных клиентов,  | canon https://simferopol.pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/
+  mariupol.pksmarket.ru | Кнауф в Мариуполе — купить по оптовой цене | ПКС Маркет | Кнауф в Мариуполе: купить у поставщика ПКС Маркет. Цены и наличие для частных клиентов, бр | canon https://mariupol.pksmarket.ru/catalog/gipsokartonnye-materialy/gipsokarton/knauf-/
+subdomain canonical -> main 0
+
+broken internal links: []
+redirecting internal links: [('https://pksmarket.ru/personal/cart', 'https://pksmarket.ru/personal/cart/'), ('https://pksmarket.ru/personal/order/make/', 'https://pksmarket.ru/personal/cart/')]
+linked catalog pages not in sitemap ['/catalog/', '/catalog/gipsokartonnye-materialy/profil/podves-pryamoy-60-27-274-mm-0-7-mm-200-sht-up-24000-sht-pal/', '/catalog/gipsokartonnye-materialy/profil/profil-mayachkovyy-6-3-m-0-3-mm-50-sht-up-3000-sht-pal/', '/catalog/gipsokartonnye-materialy/profil/profil-pp-60-27-3000-mm-0-45-mm-18-sht-up-432-sht-pal/', '/catalog/gipsokartonnye-materialy/profil/profil-pp-60-27-3000-mm-0-5-mm-18-sht-up-432-sht-pal-/', '/catalog/gipsokartonnye-materialy/profil/profil-pp-60-27-3000-mm-0-60-mm-18-sht-up-432-sht-pal/', '/catalog/gipsokartonnye-materialy/profil/profil-ppn-27-28-3000-mm-0-45-mm-20-sht-up-900-sht-pal/', '/catalog/gipsokartonnye-materialy/profil/profil-ppn-27-28-3000-mm-0-5-mm-20-sht-up-900-sht-pal-/', '/catalog/gipsokartonnye-materialy/profil/profil-ppn-27-28-3000-mm-0-6-mm-20-sht-up-900-sht-pal/', '/catalog/gipsokartonnye-materialy/profil/profil-ps-50-50-3000-mm-0-5-mm-12-sht-up-360-shtuk-pal/', '/catalog/pilomaterialy/brus-strogannyy-profilirovannyy/brusok-strogannyy-40-40-3000-mm-sort-vs-iz-khvoynykh-porod-9-sht-up-profilirovannyy/', '/catalog/pilomaterialy/doska-strogannaya-profilirovannaya/doska-strogannaya-28-96-6000-mm-sort-av-profilirovannaya-62-sht-m3/', '/catalog/pilomaterialy/imitatsiya-brusa/imitatsiya-brusa-20-146-6000-mm-sort-av-5-sht-up-4-38-m2/', '/catalog/pilomaterialy/vagonka/evrovagonka-12-5-96-2550-mm-sort-av-10-shtuk-up-2-45m2/', '/catalog/sukhie-smesi/ekaterinenskie-smesi/gips-vyravnivayushchiy-satintek-20-kg-77-sht-pal/']
+sitemap urls status on main host Counter({200: 296, 404: 8})

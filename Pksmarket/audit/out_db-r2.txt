@@ -1,0 +1,278 @@
+MODULES: abtest, advertising, arturgolubev.ecommerce, askaron.settings, b24connector, bitrix.eshop, bitrix.sitecorporate, bitrixcloud, bizproc, bizprocdesigner, blog, calendar, catalog, clouds, conversion, currency, cursor.bitrixbridge, fileman, form, forum, highloadblock, iblock, idea, landing, learning, lists, location, mail, main, messageservice, mobileapp, perfmon, photogallery, pull, report, rest, sale, search, security, sender, seo, simai.complexprop, socialservices, statistic, storeassist, subscribe, support, thebrainstech.copyiblock, translate, ui, vote, webservice, wiki, workflow
+
+== SITE TEMPLATES
+s1 |  | 0 | pks
+
+== VERSION
+8.0.25-15
+
+== VARIABLES
+character_set_server | utf8mb4
+collation_server | utf8mb4_0900_ai_ci
+innodb_buffer_pool_size | 9663676416
+innodb_file_per_table | ON
+innodb_flush_log_at_trx_commit | 0
+innodb_log_file_size | 67108864
+join_buffer_size | 16777216
+key_buffer_size | 2565865472
+long_query_time | 10.000000
+max_connections | 2000
+max_heap_table_size | 2308964352
+optimizer_switch | index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pus
+slow_query_log | OFF
+sort_buffer_size | 15728640
+sql_mode | NO_ENGINE_SUBSTITUTION
+table_open_cache | 131070
+tmp_table_size | 2308964352
+transaction_isolation | READ-COMMITTED
+wait_timeout | 28800
+
+== STATUS
+Created_tmp_disk_tables | 256237
+Created_tmp_tables | 141407211
+Innodb_buffer_pool_read_requests | 808982946472
+Innodb_buffer_pool_reads | 22372360
+Innodb_row_lock_waits | 17079
+Max_used_connections | 122
+Opened_tables | 1039783
+Questions | 2366353441
+Slow_queries | 0
+Table_locks_waited | 235
+Threads_connected | 18
+Uptime | 3841021
+
+== TOTAL (tables | data MB | index MB | free MB)
+904 | 91 | 41 | 591
+
+== ENGINES
+InnoDB | 904 | 132
+
+== COLLATIONS
+utf8mb4_0900_ai_ci | 869
+utf8_general_ci | 35
+
+== TOP 50 (table | engine | rows~ | data MB | index MB | free MB)
+b_sale_fuser | InnoDB | 115368 | 9.0 | 10.1 | 4.0
+b_stat_hit | InnoDB | 16654 | 12.0 | 0.3 | 8.0
+b_stat_guest | InnoDB | 7154 | 10.0 | 0.1 | 4.0
+b_stat_session | InnoDB | 7571 | 6.0 | 0.9 | 5.0
+b_stat_path | InnoDB | 9550 | 5.0 | 0.6 | 5.0
+b_search_content_stem | InnoDB | 40742 | 3.2 | 2.3 | 4.0
+b_stat_searcher_hit | InnoDB | 11151 | 4.0 | 0.4 | 5.0
+b_iblock_element | InnoDB | 217 | 4.3 | 0.2 | 4.0
+b_stat_page | InnoDB | 19176 | 3.0 | 1.3 | 12.0
+b_stat_referer_list | InnoDB | 1904 | 2.0 | 1.1 | 4.0
+b_search_content | InnoDB | 357 | 2.5 | 0.0 | 4.0
+b_search_content_text | InnoDB | 303 | 2.5 | 0.0 | 4.0
+b_sale_loc_name | InnoDB | 5342 | 1.5 | 0.7 | 4.0
+b_catalog_viewed_product | InnoDB | 10241 | 1.0 | 0.7 | 4.0
+b_sale_location | InnoDB | 4379 | 0.4 | 1.3 | 4.0
+b_stat_day_site | InnoDB | 356 | 1.5 | 0.0 | 4.0
+b_iblock_element_property | InnoDB | 4772 | 0.5 | 0.9 | 4.0
+b_iblock_element_iprop | InnoDB | 1265 | 1.0 | 0.1 | 4.0
+b_event_log | InnoDB | 163 | 1.0 | 0.0 | 4.0
+b_event | InnoDB | 61 | 1.0 | 0.0 | 4.0
+b_stat_session_data | InnoDB | 111 | 1.0 | 0.0 | 5.0
+b_iblock_2_index | InnoDB | 3635 | 0.3 | 0.3 | 0.0
+b_stat_page_adv | InnoDB | 5510 | 0.3 | 0.3 | 0.0
+b_stat_day | InnoDB | 322 | 0.5 | 0.0 | 4.0
+b_sale_loc_ext | InnoDB | 4902 | 0.2 | 0.3 | 0.0
+b_search_stem | InnoDB | 6287 | 0.3 | 0.2 | 0.0
+b_location_area | InnoDB | 6 | 0.4 | 0.0 | 0.0
+b_module_to_module | InnoDB | 752 | 0.1 | 0.2 | 0.0
+b_sale_order | InnoDB | 49 | 0.0 | 0.3 | 0.0
+b_calendar_event | InnoDB | 0 | 0.0 | 0.3 | 0.0
+b_stat_path_adv | InnoDB | 2216 | 0.1 | 0.1 | 0.0
+b_event_message | InnoDB | 85 | 0.3 | 0.0 | 0.0
+b_search_content_title | InnoDB | 2262 | 0.1 | 0.1 | 0.0
+b_conv_context_counter_day | InnoDB | 4063 | 0.3 | 0.0 | 0.0
+b_sale_basket | InnoDB | 165 | 0.1 | 0.1 | 0.0
+b_xml_tree | InnoDB | 1177 | 0.1 | 0.1 | 0.0
+b_rest_free_app | InnoDB | 1621 | 0.1 | 0.1 | 0.0
+b_mail_message_uid | InnoDB | 0 | 0.0 | 0.2 | 0.0
+b_file | InnoDB | 751 | 0.2 | 0.0 | 0.0
+b_forum_topic | InnoDB | 0 | 0.0 | 0.2 | 0.0
+b_forum_message | InnoDB | 0 | 0.0 | 0.2 | 0.0
+b_landing | InnoDB | 0 | 0.0 | 0.2 | 0.0
+b_mail_message | InnoDB | 0 | 0.0 | 0.2 | 0.0
+b_stat_adv_guest | InnoDB | 821 | 0.1 | 0.1 | 0.0
+b_event_type | InnoDB | 155 | 0.2 | 0.0 | 0.0
+b_sale_order_archive | InnoDB | 0 | 0.0 | 0.2 | 0.0
+b_xml_tree_import_1c | InnoDB | 871 | 0.1 | 0.1 | 0.0
+b_rating_vote | InnoDB | 0 | 0.0 | 0.1 | 0.0
+b_landing_block | InnoDB | 0 | 0.0 | 0.1 | 0.0
+b_user | InnoDB | 27 | 0.0 | 0.1 | 0.0
+
+== BY PREFIX (prefix | tables | MB)
+stat | 35 | 52
+sale | 146 | 29
+search | 14 | 12
+iblock | 33 | 9
+catalog | 53 | 4
+event | 7 | 3
+landing | 40 | 2
+bp | 44 | 2
+rating | 14 | 1
+ticket | 22 | 1
+forum | 26 | 1
+form | 17 | 1
+user | 24 | 1
+learn | 22 | 1
+mail | 29 | 1
+rest | 19 | 1
+calendar | 27 | 1
+blog | 17 | 1
+location | 11 | 1
+seo | 21 | 1
+sender | 42 | 1
+color | 1 | 0
+captcha | 1 | 0
+cache | 2 | 0
+entity | 1 | 0
+favorite | 1 | 0
+b24connector | 2 | 0
+filters | 1 | 0
+finder | 1 | 0
+app | 1 | 0
+
+== TOP DATA_FREE
+b_stat_path_cache | 483.0
+b_stat_page | 12.0
+b_stat_hit | 8.0
+b_stat_path | 5.0
+b_stat_session_data | 5.0
+b_stat_session | 5.0
+b_stat_searcher_hit | 5.0
+b_search_content_text | 4.0
+b_iblock_element_property | 4.0
+b_stat_guest | 4.0
+b_stat_day | 4.0
+b_sale_location | 4.0
+b_search_content_stem | 4.0
+b_stat_day_site | 4.0
+b_search_content | 4.0
+
+== event_log (count | min | max)
+184 | 09.12.2026 16:56:58 | 17.12.2026 13:23:00
+
+== event_log by type
+AGEC_BASKET_DEL | arturgolubev.ecommerce | 97
+AGEC_BASKET_ADD | arturgolubev.ecommerce | 50
+SECURITY_FILTER_XSS | security | 13
+SECURITY_FILTER_SQL | security | 10
+SITE_CHECKER_SUCCESS | main | 8
+SECURITY_FILTER_PHP | security | 2
+AGEC_ORDER_ADD | arturgolubev.ecommerce | 1
+AGEC_ORDER_YAAPI_SEND | arturgolubev.ecommerce | 1
+AGEC_ORDER_MAKE | arturgolubev.ecommerce | 1
+AGEC_ORDER_SENDED | arturgolubev.ecommerce | 1
+
+== fuser (all | no user | min upd | older 90d)
+120452 | 120426 | 09.04.2026 15:16:10 | 14
+
+== basket (all | no order | no order >30d | no order >90d | min)
+168 | 95 | 4 | 3 | 09.04.2026 15:16:10
+
+== fuser without basket and order
+120340
+
+== orders (count | min | max | last 30d)
+49 | 09.04.2026 15:16:10 | 09.12.2026 16:57:35 | 7
+
+== sale_order_change (count | min)
+252 | 09.04.2026 15:16:10
+
+== mail b_event (count | success | min)
+0 | 37 | 03.12.2026 14:09:54
+Y | 30 | 03.12.2026 01:04:40
+
+== viewed catalog (count | min)
+12151 | 05.12.2026 00:00:31
+
+== viewed sale (count)
+0
+
+== search_content by module
+main |  | 20
+iblock | 1 | 31
+blog | 1 | 1
+iblock | 14 | 9
+blog | 5 | 1
+iblock | 2 | 305
+blog | 8 | 1
+blog | 9 | 1
+
+== search phrase (count | min)
+ERR Mysql query error: (1054) Unknown column 'DATE_STAT' in 'field list'
+
+== stat guest/session/hit/path
+guest | 6577 | 13.11.2026 15:10:05
+session | 6846 | 13.12.2026 23:16:03
+hit | 16905 | 14.12.2026 00:00:01
+
+== stat options days
+
+== sec session (count | min)
+ERR Mysql query error: (1054) Unknown column 'DATE_ACTIVE' in 'field list'
+
+== sec filter mask/log
+0
+
+== perfmon
+hit | 0
+sql | 0
+err | 0
+
+== xml_tree
+1177
+
+== cache_tag
+0
+
+== captcha
+0
+
+== user (count | stored_auth | hit_auth)
+27 | 7 | 0
+
+== files (module | count | MB)
+iblock | 713 | 169
+main | 26 | 0
+sale | 8 | 0
+ | 2 | 0
+advertising | 3 | 0
+fileman | 1 | 0
+
+== undo
+0
+
+== agent errors in log (last 7d)
+SITE_CHECKER_SUCCESS |  | 7
+
+== iblock 4 props (count | multiple)
+165 | 14
+
+== iblock_element_property rows by iblock
+1 | 6
+2 | 4389
+4 | 91
+5 | 2
+14 | 36
+16 | 54
+
+== iblock 4 sections (all | active)
+49 | 44
+
+== facet index tables
+b_iblock_2_index | 3635
+b_iblock_2_index_val | 95
+
+== iblock 4 property index
+
+== iblock fields PROPERTY_INDEX
+2 | I
+15 | Y
+
+time 0.2s
+
+[cleanup] 404

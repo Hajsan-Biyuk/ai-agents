@@ -1,0 +1,24 @@
+home_m 1 done 0
+home_m 2 done 0
+section_m 1 done 0
+section_m 2 done 0
+card_m 1 done 0
+card_m 2 done 0
+v2_m 1 done 0
+v2_m 2 done 0
+news_m 1 done 0
+news_m 2 done 0
+home_d 1 done 0
+home_d 2 done 0
+card_d 1 done 0
+card_d 2 done 0
+v2_d 1 done 0
+v2_d 2 done 0
+card_d    score=86.00 fcp=0.97 lcp=2.23 tbt=18.00 cls=0.00 si=1.64 mb=3.36 | cls [0.0, 0.0]
+card_m    score=51.50 fcp=4.06 lcp=9.99 tbt=346.50 cls=0.00 si=12.91 mb=3.32 | cls [0.002, 0.002]
+home_d    score=73.50 fcp=0.99 lcp=2.64 tbt=8.75 cls=0.19 si=1.57 mb=5.49 | cls [0.186, 0.186]
+home_m    score=50.00 fcp=3.67 lcp=24.02 tbt=541.50 cls=0.00 si=5.49 mb=6.87 | cls [0.002, 0.002]
+news_m    score=51.00 fcp=3.82 lcp=21.45 tbt=465.00 cls=0.00 si=5.58 mb=6.75 | cls [0.002, 0.002]
+section_m score=53.00 fcp=4.73 lcp=13.23 tbt=384.50 cls=0.00 si=5.47 mb=3.25 | cls [0.002, 0.002]
+v2_d      score=94.50 fcp=0.96 lcp=1.11 tbt=16.25 cls=0.00 si=1.57 mb=3.15 | cls [0.002, 0.002]
+v2_m      score=68.00 fcp=3.66 lcp=3.86 tbt=410.50 cls=0.00 si=4.84 mb=3.15 | cls [0.002, 0.002]

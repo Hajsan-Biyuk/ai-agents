@@ -9,6 +9,7 @@ url() { case $1 in
   section_m) echo "$S/catalog/gipsokartonnye-materialy/gipsokarton/";;
   card_m|card_d) echo "$S/catalog/gipsokartonnye-materialy/gipsokarton/khabez/gipsokarton-standartnyy-2500kh1200kh12-5-mm-51-sht-pal-khabez/";;
   news_m) echo "https://simferopol.pksmarket.ru/";;
+  v2_m|v2_d) echo "$S/catalog/gipsokartonnye-materialy/gipsokarton/khabez/gipsokarton-standartnyy-2500kh1200kh9-5-mm-63-sht-pal-khabez/";;
 esac; }
 PAGES=${*:-home_m catalog_m section_m card_m news_m home_d card_d}
 for p in $PAGES; do
