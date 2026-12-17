@@ -1,0 +1,218 @@
+
+== PRICE TYPES (id | name | base | xml)
+1 | BASE | Y | 7c0f1b43-11ff-11e8-80e4-00155d146404
+5 | KRASNODAR | N | 4d175c12-487b-11f1-83ee-e0071bf704c3
+6 | MARIUPOL | N | 4d175c13-487b-11f1-83ee-e0071bf704c3
+
+== PRODUCTS IB2 active: all | no detail pic | no preview pic | no any pic | no detail text | no code
+261 | 16 | 16 | 16 | 14 | 0
+
+== PRICES active products per price type: type | with price>0 | zero/absent
+BASE | 157 | 104
+KRASNODAR | 109 | 152
+MARIUPOL | 29 | 232
+
+== QUANTITY active products: all | qty<=0 | available N | can buy zero
+261 | 168 | 0 | 0
+
+== REGION hidden (region elem | products hidden)
+760 | 16
+763 | 9
+768 | 9
+761 | 6
+762 | 11
+764 | 5
+773 | 6
+769 | 6
+772 | 6
+
+== IB15 cities (id | name | active | code)
+760 | Симферополь | Y | simferopol
+761 | Универсальный город | Y | not_city
+763 | Мариуполь | Y | mariupol
+768 | Краснодар | Y | krasnodar
+762 | Севастополь | N | sevastopol
+764 | Мелитополь | N | melitopol
+765 | Москва | N | moskva
+766 | Санкт-Петербург | N | sankt-peterburg-
+767 | Ростов-на-Дону | N | rostov-na-donu
+769 | Новороссийск | N | novorossiysk
+770 | Ставрополь | N | stavropol
+771 | Волгоград | N | volgograd
+772 | Сочи | N | sochi
+773 | Геленджик | N | gelendzhik
+
+== DUP names active
+Коньково-карнизная черепица,    Технониколь | 6
+Гибкая черепица, Оптима     Технониколь | 4
+Гибкая черепица многослойная, Кантри    Технониколь | 3
+Профиль ПП 60*27*3000 мм 0,45 мм  | 2
+Утеплитель XPS Комфорт 1185*585*20мм    Пеноплэкс | 2
+Утеплитель XPS EXTRA 250-L-1185х585х50mm   PROFIPLEX | 2
+Утеплитель Isobox экстралайт  1200*600*50мм   Технониколь | 2
+Профиль ПСН 50*40*3000 мм  0,5 мм  | 2
+Профиль ПС 50*50*3000 мм  0,5 мм  | 2
+Профиль ППН 27*28*3000 мм 0,6 мм  | 2
+Профиль ППН 27*28*3000 мм 0,45 мм  | 2
+Профиль ППН 27*28*3000 мм  0,5 мм  | 2
+Профиль ПП 60*27*3000 мм 0,60 мм  | 2
+OSB-ECO 12*1220*2440мм  ULTRALAM | 2
+Профиль ПП 60*27*3000 мм  0,5 мм  | 2
+
+== DUP codes
+
+== CODES ending with '-' (elements | sections)
+10 | 2
+
+== SECTIONS IB2: all | active | active without active products (incl. subsections) | no description | no picture
+49 | 44 | 7 | 44 | 0
+
+== EMPTY active sections (id | depth | name | code)
+1473 | 2 | Водосточная система | vodostochnaya-sistema
+1445 | 2 | Доска пола | doska-pola_1
+1451 | 2 | Перфекта (PERFEKTA) | perfekta-perfekta
+1453 | 2 | Технониколь | tekhnonikol
+1463 | 3 | Изобокс | izoboks_2
+1468 | 3 | Изобокс | izoboks_3
+1471 | 3 | Технониколь | tekhnonikol_2
+
+== SEO templates (iblock | entity | code | template)
+
+== SEO own templates on elements/sections count
+2 | S | SECTION_META_TITLE | 19
+2 | S | SECTION_META_DESCRIPTION | 21
+2 | S | ELEMENT_META_TITLE | 8
+2 | S | ELEMENT_META_DESCRIPTION | 9
+2 | S | ELEMENT_META_KEYWORDS | 1
+1 | E | ELEMENT_META_TITLE | 30
+1 | E | ELEMENT_META_DESCRIPTION | 30
+1 | E | ELEMENT_PAGE_TITLE | 30
+
+== 1C last changes (modified_by | count | last timestamp)
+5 | 259 | 16.12.2026 14:02:52
+1 | 21 | 26.11.2026 14:27:38
+
+== 1C prices updated (last price timestamp per type)
+1 | 16.12.2026 14:02:49 | 104
+5 | 16.12.2026 14:02:49 | 105
+6 | 16.12.2026 14:02:49 | 27
+
+== Products created last 120d by month
+2026-03 | 227 | 215
+2026-04 | 10 | 10
+2026-05 | 11 | 8
+2026-07 | 4 | 3
+2026-08 | 6 | 3
+2026-09 | 1 | 1
+2026-10 | 5 | 5
+2026-11 | 15 | 15
+2026-12 | 1 | 1
+
+== 1C options
+1C_IBLOCK_TYPE=-
+1C_SITE_LIST=-
+1C_INTERVAL=30
+1C_GROUP_PERMISSIONS=1
+1C_ELEMENT_ACTION=A
+1C_SECTION_ACTION=A
+1C_FILE_SIZE_LIMIT=204800
+1C_USE_ZIP=Y
+1C_USE_CRC=N
+1C_SKIP_ROOT_SECTION=N
+1C_FORCE_OFFERS=N
+1C_USE_OFFERS=Y
+1C_TRANSLIT_ON_ADD=Y
+1C_TRANSLIT_ON_UPDATE=Y
+
+== /upload/1c_catalog
+rests___2960abb6-eb8a-49dd-acb5-8922f35f7591.xml | 38468 | 2026-12-16 14:02
+v8_D5DA_24.zip | 2559 | 2026-12-16 14:02
+
+== MAIL b_event by event and status (last 45d)
+SALE_NEW_ORDER | Y | 4 | 09.12.2026 16:57:35
+SALE_STATUS_CHANGED_N | 0 | 4 | 09.12.2026 16:57:35
+SEND_FORM | Y | 11 | 15.12.2026 21:34:46
+STATISTIC_ACTIVITY_EXCEEDING | 0 | 33 | 17.12.2026 12:30:37
+STATISTIC_DAILY_REPORT | Y | 15 | 17.12.2026 09:00:04
+
+== MAIL templates active per used event
+SALE_NEW_ORDER | 1 | 1 | #EMAIL#
+SALE_STATUS_CHANGED_N | 1 | 0 | #EMAIL#
+SEND_FORM | 1 | 1 | #EMAIL#
+STATISTIC_ACTIVITY_EXCEEDING | 1 | 0 | #EMAIL_TO#
+STATISTIC_DAILY_REPORT | 1 | 1 | sales@pksmarket.ru
+
+== MAIL settings
+email_from=sales@pksmarket.ru
+all_bcc=p.mail@sheer82.ru
+send_mid=N
+fill_to_mail=N
+convert_mail_header=Y
+mail_gen_text_version=Y
+mail_additional_parameters=
+attach_images=N
+max_file_size=20000000
+mail_link_protocol=
+smtp(.settings)=null
+
+== MAIL senders
+0
+sale_email=sales@pksmarket.ru
+
+== ORDERS by month
+2026-04 | 11 | 0 | 30230
+2026-05 | 1 | 0 | 3940
+2026-06 | 4 | 0 | 5245
+2026-07 | 2 | 0 | 14400
+2026-09 | 5 | 0 | 51233
+2026-10 | 16 | 0 | 80465
+2026-11 | 6 | 0 | 59082
+2026-12 | 4 | 0 | 183940
+
+== ORDERS last 10 (id | date | status | price | paysystem | delivery)
+ERR Mysql query error: (1064) You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SYSTEM='N')
+    FROM b_sale_order o ORDER BY o.ID DESC LIMIT 10' at line 2
+
+== PAY SYSTEMS active
+2 | Наличные | cash | Y
+7 | Счет | bill | Y
+
+== DELIVERY active
+1 | Без доставки | \Bitrix\Sale\Delivery\Services\EmptyDeliveryService | Y
+3 | Самовывоз | \Bitrix\Sale\Delivery\Services\Configurable | Y
+
+== STAT hits per day last 7d (day | hits | sessions | guests | new guests)
+17.12.2026 | 2763 | 1068 | 1059 | 1019
+16.12.2026 | 6831 | 2000 | 1935 | 1851
+15.12.2026 | 2884 | 1768 | 1729 | 1661
+14.12.2026 | 3422 | 1940 | 1892 | 1804
+13.12.2026 | 3575 | 2142 | 2049 | 1960
+12.12.2026 | 3136 | 2164 | 2054 | 2006
+11.12.2026 | 3598 | 1815 | 1751 | 1705
+
+== STAT options
+
+== Exceptions in event log (30d)
+SITE_CHECKER_SUCCESS |  | 8
+
+== init.php includes / handlers
+34: define("LOG_FILENAME", $_SERVER["DOCUMENT_ROOT"]."/". date('Y_m_d') ."_user.log");
+37: define("SITE_URL", ((!empty($_SERVER['HTTPS'])) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']);
+38: define("SITE_PATH", $_SERVER['DOCUMENT_ROOT']);
+39: define("TMPL_URL", ((!empty($_SERVER['HTTPS'])) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/local/templates/pks');
+40: define("TMPL_PATH", $_SERVER['DOCUMENT_ROOT'] . '/local/templates/pks');
+41: define("CATALOG", 2);
+43: define("SOGLASIE", 'Я даю <a href="/soglasie/">согласие</a> на обработку моих персональных данных ООО «ПКС» (ИНН 9102301162) в целях обработки заявки и обратной
+52: AddEventHandler("sale", "OnOrderSave", "OrderMySave");
+94: AddEventHandler("sale", "OnOrderNewSendEmail", "OnOrderNewSendEmailHandler");
+256: AddEventHandler("iblock", "OnBeforeIBlockElementAdd", "DoNotAdd");
+263: AddEventHandler("iblock", "OnBeforeIBlockElementUpdate", "DoNotUpdate");
+277: AddEventHandler("iblock", "OnBeforeIBlockSectionUpdate", "DoNotSectionUpdate");
+292: define("CITIES_IBLOCK_ID", 15);
+295: include 'dadata.php';
+307: AddEventHandler("main", "onEndBufferContent", "replace_tags_citys");
+
+== error log files near root
+/var/www/u3460603/data/www/pksmarket.ru/2026_06_23_user.log | 7279 | 2026-06-23
+
+[cleanup] 404
