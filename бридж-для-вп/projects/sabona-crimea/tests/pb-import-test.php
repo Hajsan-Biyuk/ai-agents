@@ -651,6 +651,78 @@ $eq(
     "rerun: nothing new",
 );
 
+// --- Артикул с нулями (так на сайте с апреля) не обрезается ---
+$clean = $priv("clean_num_str");
+$eq(
+    [
+        $clean("00000002194"),
+        $clean("0055"),
+        $clean("2194.0"),
+        $clean("4.627088100543E+12"),
+        $clean("ЦБ-0001"),
+    ],
+    ["00000002194", "0055", "2194", "4627088100543", "ЦБ-0001"],
+    "clean_num_str keeps leading zeros",
+);
+$db_reset([
+    // апрельский оригинал: SKU с нулями, ACF guid — заглушка
+    29773 => [
+        "sku" => "00000002194",
+        "cats" => [455],
+        "name" => "Оригинал",
+        "meta" => ["guid" => "00000002194_provider"],
+    ],
+    // дубль от 27.11: нули обрезаны
+    31424 => [
+        "sku" => "2194",
+        "cats" => [409],
+        "name" => "Дубль 2194",
+        "meta" => [
+            "_sabona_pb_import" => "1",
+            "_sabona_pb_guid" => "2194_provider",
+        ],
+    ],
+]);
+$zero = $P::map_legacy_rows($legacy_headers, [
+    [
+        "1",
+        "00000002194",
+        "",
+        "",
+        "11111111-2222-3333-4444-555555555555",
+        "",
+        "instock",
+        "Оригинал из файла",
+        "5",
+        "",
+        "Каталог",
+        "Одноразовая посуда",
+        "ЭКО посуда",
+        "",
+    ],
+])["rows"];
+$eq($zero[0]["sku"], "00000002194", "legacy row keeps zeros");
+$rz = $P::import_legacy($zero, "publish", true);
+$eq(
+    [
+        array_column($rz["updated"], "id"),
+        count($rz["created"]),
+        $GLOBALS["db"][29773]["sku"],
+        $GLOBALS["db"][29773]["name"],
+        $GLOBALS["db"][31424]["name"],
+        count($GLOBALS["db"]),
+    ],
+    [[29773], 0, "00000002194", "Оригинал из файла", "Дубль 2194", 2],
+    "zero sku updates original, not the 27.11 duplicate",
+);
+$eq(
+    $P::map_rows(["Артикул", "Номенклатура"], [["0055", "x"]])["rows"][0][
+        "sku"
+    ],
+    "0055",
+    "form A keeps zeros too",
+);
+
 // --- Блок «А»: позиция без категории из словаря не создаётся ---
 $db_reset([]);
 $pb = $P::map_rows(

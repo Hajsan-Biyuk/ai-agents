@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sabona PB Import (MVP)
  * Description: Excel/CSV новинок ПБ + отдельный импорт старого шаблона Стаса. Автомап колонок, фото с Яндекс.Диска / локальные имена.
- * Version: 0.7.0
+ * Version: 0.7.1
  * Author: SHEER
  */
 
@@ -203,6 +203,10 @@ final class Sabona_PB_Import_MVP
     private static function clean_num_str($v)
     {
         $v = trim((string) $v);
+        // «00000018760» — артикул 1С, на сайте SKU хранится с нулями; без них товар не находится и создаётся дубль (27.11).
+        if (preg_match('/^\d+$/', $v)) {
+            return $v;
+        }
         if (preg_match('/^\d+\.0$/', $v)) {
             $v = substr($v, 0, -2);
         }
@@ -1736,7 +1740,7 @@ final class Sabona_PB_Import_MVP
         $photo_left = count(array_filter(array_map('intval', (array) get_option(self::OPT_PHOTO_QUEUE, []))));
         ?>
         <div class="wrap">
-            <h1>Импорт товаров (MVP 0.7.0)</h1>
+            <h1>Импорт товаров (MVP 0.7.1)</h1>
             <?php if ($error) : ?>
                 <div class="notice notice-error"><p><?php echo esc_html($error === 'nofile' ? 'Файл не выбран.' : ($error === 'nopreview' ? 'Сначала превью.' : $error)); ?></p></div>
             <?php endif; ?>
