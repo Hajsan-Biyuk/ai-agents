@@ -538,7 +538,7 @@ function runView() {
 }
 
 function finishRun() {
-  const { wk, d, start } = S.run;
+  const { wk, d, start, lastSet } = S.run;
   let sets = 0;
   let ton = 0;
   const prs = [];
@@ -552,7 +552,9 @@ function finishRun() {
   }
   delete S.run;
   if (!sets) return (save(), go('plan'));
-  last = { wk, d, date: today(), dur: Date.now() - start, ton: Math.round(ton), sets, prs };
+  const end = lastSet && Date.now() - lastSet > 30 * 6e4 ? lastSet : Date.now(); // забыли нажать «Завершить»
+  const date = new Date(start).toLocaleDateString('sv');
+  last = { wk, d, date, dur: end - start, ton: Math.round(ton), sets, prs };
   S.sessions = (S.sessions || []).filter((x) => x.wk !== wk || x.d !== d).concat(last);
   save();
   pickDay();
@@ -577,7 +579,7 @@ function doneView() {
     <p class="eyebrow">Тренировка завершена</p>
     <h1 class="q">${plan[r.d].title}: <span class="acc">готово</span></h1>
     <div class="stats">
-      <div><b>${mins(r.dur)}</b><span>время</span></div>
+      <button class="stat-edit" data-act="dur" data-v="${r.wk}-${r.d}" aria-label="Изменить время тренировки"><b>${mins(r.dur)}</b><span>время ✎</span></button>
       <div><b>${tons(r.ton)}</b><span>тоннаж</span></div>
       <div><b>${r.sets}</b><span>подходов</span></div>
       <div><b>${r.prs.length}</b><span>${r.prs.length ? 'новых рекордов' : 'рекордов'}</span></div>
@@ -781,7 +783,7 @@ function logView() {
         ? `<section class="panel"><h2>Тренировки</h2><div class="sess">${sessions
             .map(
               (x) =>
-                `<p><b>${ddmm(x.date)}</b> · неделя ${x.wk} · ${mins(x.dur)} · ${tons(x.ton)} · ${x.sets} подх.${
+                `<p><b>${ddmm(x.date)}</b> · неделя ${x.wk} · <button class="link" data-act="dur" data-v="${x.wk}-${x.d}" aria-label="Изменить время тренировки ${ddmm(x.date)}">${mins(x.dur)} ✎</button> · ${tons(x.ton)} · ${x.sets} подх.${
                   x.prs.length ? ` · <em>рекордов: ${x.prs.length}</em>` : ''
                 }</p>`,
             )
@@ -800,20 +802,56 @@ function logView() {
 }
 
 /* ---------- Таймер отдыха ---------- */
+let ac; // AudioContext создаём по нажатию на подход — иначе iOS не даст звук
+let lock; // экран не гаснет во время отдыха: в фоне iOS усыпляет приложение, сигнал не прозвучит
+const wake = (on) => {
+  lock?.release().catch(() => {});
+  lock = null;
+  if (on) navigator.wakeLock?.request('screen').then((l) => (lock = l), () => {});
+};
+const beep = (f, len, at = 0, vol = 0.4) => {
+  const t = ac.currentTime + at;
+  const o = ac.createOscillator();
+  const g = ac.createGain();
+  o.type = 'triangle';
+  o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + len + 0.05);
+};
 function timer(sec) {
   clearInterval(tId);
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'ambient'; // поверх музыки, не ставит её на паузу
+    ac ||= new (window.AudioContext || window.webkitAudioContext)();
+    ac.resume();
+    beep(440, 0.02, 0, 0.0002); // неслышный звук в момент нажатия «разблокирует» аудио на iOS
+  } catch {
+    ac = null;
+  }
+  wake(true);
   const end = Date.now() + sec * 1000;
   const label = timerEl.querySelector('span');
   label.textContent = 'Отдых';
+  timerEl.classList.remove('go');
   timerEl.hidden = false;
+  let said = sec;
   const tick = () => {
     const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     timerEl.querySelector('b').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     timerEl.style.setProperty('--p', left / sec);
+    if (ac && left && left <= 3 && left < said) beep(880, 0.12); // 3, 2, 1
+    said = left;
     if (left) return;
     clearInterval(tId);
+    if (ac) (beep(988, 0.18), beep(1319, 0.6, 0.2));
     label.textContent = 'Поехали!';
-    navigator.vibrate?.([200, 100, 200]);
+    timerEl.classList.add('go');
+    navigator.vibrate?.([200, 100, 200]); // Android; на iPhone вибрации из браузера нет
+    wake(false);
     tId = setTimeout(() => (timerEl.hidden = true), 2500);
   };
   tick();
@@ -1019,6 +1057,7 @@ document.addEventListener('click', (e) => {
       s.w ??= sg.w; // пусто — берём подсказку
       s.r ??= topOf(ds) || null;
     }
+    if (s.ok && S.run) S.run.lastSet = Date.now();
     save();
     // в режиме тренировки после последнего подхода — к следующему упражнению
     if (view === 'run' && s.ok && isDone(it) && cur < plan[day].items.length - 1) (cur++, scrollTo(0, 0));
@@ -1026,7 +1065,17 @@ document.addEventListener('click', (e) => {
     if (s.ok && ds.rest) timer(ds.rest);
     return;
   }
-  if (act === 'skip') return (clearInterval(tId), (timerEl.hidden = true));
+  if (act === 'skip') return (clearInterval(tId), (timerEl.hidden = true), wake(false));
+  if (act === 'dur') {
+    const x = S.sessions?.find((x) => `${x.wk}-${x.d}` === v);
+    if (!x) return;
+    const m = parseInt(prompt('Сколько длилась тренировка, минут?', Math.round(x.dur / 6e4)), 10);
+    if (!(m >= 1 && m <= 600)) return m ? alert('Введите от 1 до 600 минут.') : undefined;
+    x.dur = m * 6e4;
+    if (last?.wk === x.wk && last.d === x.d) ((last.dur = x.dur), (story = null), makeStory(last).then((b) => (story = b) && render()));
+    save();
+    return render();
+  }
   if (act === 'reset' && confirm('Удалить анкету, программу и журнал весов?')) {
     localStorage.removeItem(KEY);
     indexedDB.deleteDatabase('forma');

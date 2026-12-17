@@ -220,7 +220,7 @@ export function dose(it, p, week) {
   }
   const sets = (it.base && mass ? [3, 4, 4][p.level] : 3) + delta;
   const reps = it.base ? (mass ? (p.level && p.age < 50 ? '6–10' : '8–12') : '10–12') : mass ? '10–15' : '12–15';
-  const rest = (it.base ? (mass ? 120 : 75) : mass ? 75 : 45) + (p.age >= 50 ? 30 : 0);
+  const rest = it.base ? 180 : 120; // база — 3 мин, изоляция — 2 мин
   return { sets: Math.max(2, sets), reps, rest };
 }
 
@@ -303,7 +303,7 @@ const okBody = (x) =>
 const okSession = (x) =>
   okEntry({ ...x, sets: [] }) &&
   /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
-  num(x.dur, 0, 864e5) &&
+  num(x.dur, 0, 1e11) &&
   num(x.ton, 0, 1e7) &&
   num(x.sets, 0, 1000) &&
   Array.isArray(x.prs) &&

@@ -307,7 +307,8 @@ input::-webkit-inner-spin-button {
   gap: 8px;
 }
 
-.stats div {
+.stats div,
+.stats .stat-edit {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -316,6 +317,13 @@ input::-webkit-inner-spin-button {
   border-radius: 20px;
   background: rgb(18 18 23 / 70%);
   backdrop-filter: blur(10px);
+}
+
+.stats .stat-edit {
+  align-items: flex-start;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .stats b {
@@ -748,6 +756,29 @@ input::-webkit-inner-spin-button {
   transform: translateX(-50%);
   overflow: hidden;
   animation: up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.timer.go {
+  animation: flash 0.5s 3;
+}
+
+@keyframes flash {
+  50% {
+    border-color: var(--ac);
+    background: var(--ac);
+  }
+}
+
+.timer.go span,
+.timer.go b {
+  color: var(--tx);
+  animation: flash-tx 0.5s 3;
+}
+
+@keyframes flash-tx {
+  50% {
+    color: var(--on-ac);
+  }
 }
 
 .timer[hidden] {
@@ -1468,6 +1499,12 @@ input::-webkit-inner-spin-button {
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.sess .link {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
 }
 
 .link:hover {
