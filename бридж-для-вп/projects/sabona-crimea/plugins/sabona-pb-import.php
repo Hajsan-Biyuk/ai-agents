@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sabona PB Import (MVP)
  * Description: Excel/CSV новинок ПБ + отдельный импорт старого шаблона Стаса. Автомап колонок, фото с Яндекс.Диска / локальные имена.
- * Version: 0.6.4
+ * Version: 0.7.0
  * Author: SHEER
  */
 
@@ -55,6 +55,21 @@ final class Sabona_PB_Import_MVP
         return (is_array($saved) && $saved) ? $saved : self::default_category_map();
     }
 
+    /** Метка категории ПБ → ID по словарю (регистр, ё/е и пробелы не важны); 0 — нет в словаре. */
+    public static function pb_term_id($label, array $map)
+    {
+        $n = self::norm_cat($label);
+        if ($n === '') {
+            return 0;
+        }
+        foreach ($map as $k => $tid) {
+            if (self::norm_cat($k) === $n) {
+                return (int) $tid;
+            }
+        }
+        return 0;
+    }
+
     public static function menu()
     {
         add_submenu_page(
@@ -69,7 +84,9 @@ final class Sabona_PB_Import_MVP
 
     public static function synonyms()
     {
+        // Штрихкод первым: иначе синоним «код» заберёт колонку «Штрихкод».
         return [
+            'barcode' => ['штрихкод', 'штрих-код', 'barcode', 'ean'],
             'sku' => ['код', 'артикул', 'articul', 'sku', 'code'],
             'name' => ['номенклатура', 'название', 'наименование', 'name', 'title', 'товар'],
             'price' => ['цена с ндс', 'цена', 'price'],
@@ -77,7 +94,6 @@ final class Sabona_PB_Import_MVP
             'color' => ['цвет', 'color'],
             'size' => ['размер изделия , дхшхв', 'размер изделия', 'размер', 'габариты', 'дхшхв', 'size'],
             'pack_qty' => ['кол-во в упаковке', 'количество в упаковке', 'в упаковке', 'упаковка', 'pack'],
-            'barcode' => ['штрихкод', 'штрих-код', 'barcode', 'ean'],
             'vat' => ['ставка ндс', 'ндс', 'vat'],
             'status' => ['статус', 'status'],
             'photo_url' => ['ссылка на фото', 'url фото', 'photo url', 'ссылка'],
@@ -92,6 +108,55 @@ final class Sabona_PB_Import_MVP
         return preg_replace('/\s+/u', ' ', $h);
     }
 
+    /** Колонка под синонимы: сначала точное совпадение по их порядку, потом вхождение («цена» не заберёт «цена без ндс», если есть «цена с ндс»). */
+    public static function find_header(array $norm, array $used, array $syns)
+    {
+        foreach ([true, false] as $exact) {
+            foreach ($syns as $syn) {
+                foreach ($norm as $i => $nh) {
+                    if (isset($used[$i]) || $nh === '') {
+                        continue;
+                    }
+                    if ($exact ? $nh === $syn : mb_strpos($nh, $syn) !== false) {
+                        return $i;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Файл старого шаблона (GUID, Раздел 2–4) — его разбирает только блок «Б». */
+    public static function looks_legacy(array $headers)
+    {
+        foreach ($headers as $h) {
+            if (in_array(rtrim(self::norm_header($h), '*'), ['guid', 'раздел 2', 'раздел 3', 'раздел 4'], true)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** «Скрыть»: те же значения, что фильтр темы my_change_status_by_acf_skryt для WP All Import. */
+    public static function is_truthy($v)
+    {
+        return in_array(strtolower(trim((string) $v)), ['1', 'true', 'yes', 'on'], true);
+    }
+
+    /** «1 234,50» (в т.ч. с неразрывным пробелом) → 1234.5; не число → 0. */
+    public static function parse_price($raw)
+    {
+        $v = str_replace(',', '.', preg_replace('/[\s\x{00A0}]+/u', '', (string) $raw));
+        return is_numeric($v) ? round((float) $v, 2) : 0;
+    }
+
+    /** Реальный GUID 1С, а не заглушка «артикул_provider». */
+    public static function is_real_guid($guid)
+    {
+        $guid = (string) $guid;
+        return $guid !== '' && substr($guid, -9) !== '_provider';
+    }
+
     public static function map_rows(array $headers, array $rows)
     {
         $norm = [];
@@ -101,17 +166,10 @@ final class Sabona_PB_Import_MVP
         $column_map = [];
         $used = [];
         foreach (self::synonyms() as $field => $syns) {
-            foreach ($norm as $i => $nh) {
-                if (isset($used[$i]) || $nh === '') {
-                    continue;
-                }
-                foreach ($syns as $syn) {
-                    if ($nh === $syn || mb_strpos($nh, $syn) !== false) {
-                        $column_map[$field] = $i;
-                        $used[$i] = true;
-                        break 2;
-                    }
-                }
+            $i = self::find_header($norm, $used, $syns);
+            if ($i !== null) {
+                $column_map[$field] = $i;
+                $used[$i] = true;
             }
         }
         $unmapped = [];
@@ -213,8 +271,7 @@ final class Sabona_PB_Import_MVP
     public static function row_to_item(array $row, array $map)
     {
         $sku = self::clean_num_str(self::cell($row, $map, 'sku'));
-        $price_raw = str_replace([' ', ','], ['', '.'], self::cell($row, $map, 'price'));
-        $price = is_numeric($price_raw) ? round((float) $price_raw, 2) : 0;
+        $price = self::parse_price(self::cell($row, $map, 'price'));
         $barcode = self::clean_num_str(self::cell($row, $map, 'barcode'));
         $pack = self::clean_num_str(self::cell($row, $map, 'pack_qty'));
         $chars = [];
@@ -550,10 +607,21 @@ final class Sabona_PB_Import_MVP
         $file = $_FILES['pb_file'];
         try {
             $parsed = self::parse_upload($file);
+            if (self::looks_legacy($parsed['headers'])) {
+                throw new Exception('Это файл старого шаблона (есть колонки GUID / Раздел 2–4). Блок «А» его не разберёт: категории не найдутся, GUID и характеристики потеряются. Загрузите файл ниже, в блоке «Б. Старый шаблон».');
+            }
             $mapped = self::map_rows($parsed['headers'], $parsed['rows']);
         } catch (Exception $e) {
             wp_safe_redirect(add_query_arg(['page' => 'sabona-pb-import', 'error' => rawurlencode($e->getMessage())], admin_url('admin.php')));
             exit;
+        }
+        $cat_missing = [];
+        $map = self::category_map();
+        foreach ($mapped['rows'] as $row) {
+            if (!self::pb_term_id($row['category'], $map)) {
+                $label = $row['category'] !== '' ? $row['category'] : '(пусто)';
+                $cat_missing[$label] = ($cat_missing[$label] ?? 0) + 1;
+            }
         }
         set_transient('sabona_pb_import_preview_' . get_current_user_id(), [
             'headers' => $parsed['headers'],
@@ -563,6 +631,7 @@ final class Sabona_PB_Import_MVP
             'total' => count($mapped['rows']),
             'all_rows' => $mapped['rows'],
             'source_name' => sanitize_file_name($file['name']),
+            'cat_missing' => $cat_missing,
         ], 30 * MINUTE_IN_SECONDS);
         delete_transient('sabona_pb_import_result_' . get_current_user_id());
         wp_safe_redirect(add_query_arg(['page' => 'sabona-pb-import', 'step' => 'preview'], admin_url('admin.php')));
@@ -584,8 +653,13 @@ final class Sabona_PB_Import_MVP
         if (!in_array($status, ['draft', 'publish'], true)) {
             $status = 'draft';
         }
+        if (function_exists('set_time_limit')) {
+            @set_time_limit(0);
+        }
         $result = self::import($preview['all_rows'], $status);
         set_transient('sabona_pb_import_result_' . get_current_user_id(), $result, HOUR_IN_SECONDS);
+        // Повторное нажатие не запускает тот же файл ещё раз.
+        delete_transient('sabona_pb_import_preview_' . get_current_user_id());
         wp_safe_redirect(add_query_arg(['page' => 'sabona-pb-import', 'step' => 'done'], admin_url('admin.php')));
         exit;
     }
@@ -633,8 +707,8 @@ final class Sabona_PB_Import_MVP
                 }
             }
         }
-        if (!isset($column_map['sku']) || !isset($column_map['name'])) {
-            throw new Exception('Это не старый шаблон: нужны колонки «Артикул» и «Номенклатура».');
+        if (!isset($column_map['name']) || (!isset($column_map['sku']) && !isset($column_map['guid']))) {
+            throw new Exception('Это не старый шаблон: нужны колонки «Номенклатура» и «Артикул» или «GUID».');
         }
         $unmapped = [];
         foreach ($norm as $i => $nh) {
@@ -657,8 +731,7 @@ final class Sabona_PB_Import_MVP
     public static function legacy_row_to_item(array $row, array $map)
     {
         $sku = self::clean_num_str(self::cell($row, $map, 'sku'));
-        $price_raw = str_replace([' ', ','], ['', '.'], self::cell($row, $map, 'price'));
-        $price = is_numeric($price_raw) ? round((float) $price_raw, 2) : 0;
+        $price = self::parse_price(self::cell($row, $map, 'price'));
         $guid = self::cell($row, $map, 'guid');
         $photo = self::cell($row, $map, 'photo');
         $photo_url = '';
@@ -712,6 +785,7 @@ final class Sabona_PB_Import_MVP
             'characteristics' => self::parse_chars_html(self::cell($row, $map, 'chars_html')),
             'on_order' => $on_order,
             'hide' => self::cell($row, $map, 'hide'),
+            'hide_col' => isset($map['hide']),
             'format' => 'legacy',
         ];
     }
@@ -809,6 +883,7 @@ final class Sabona_PB_Import_MVP
             'товары для дома' => 'текстиль и расходники для гостиниц оптом',
             'коробки и ящики' => 'коробки, ящики и контейнеры для хранения',
             'коробки и ящики хранение' => 'коробки, ящики и контейнеры для хранения',
+            'мешки для мусора' => 'мешки и пакеты для мусора',
         ];
         if (isset($global[$n])) {
             $out[] = $global[$n];
@@ -863,7 +938,12 @@ final class Sabona_PB_Import_MVP
                 }
             }
         }
-        // 3) единственный термин с таким именем
+        // Ветка уже найдена, а имени в ней нет — не прыгаем в другую ветку
+        // (так товары уезжали в корневые дубли «Мешки для мусора», «Пакеты для льда» и т.п.).
+        if ($parent_id) {
+            return 0;
+        }
+        // 3) начало пути: единственный термин с таким именем
         $all = [];
         foreach ($norm_names as $nn) {
             foreach ($idx['by_norm'][$nn] ?? [] as $t) {
@@ -873,15 +953,13 @@ final class Sabona_PB_Import_MVP
         if (count($all) === 1) {
             return (int) reset($all)->term_id;
         }
-        // 4) если несколько — берём с parent=0 при старте пути, иначе самый «глубокий» среди детей prefer_root
-        if (!$parent_id) {
-            foreach ($all as $t) {
-                if (!(int) $t->parent) {
-                    return (int) $t->term_id;
-                }
+        // 4) несколько — только корневой; иначе не угадываем
+        foreach ($all as $t) {
+            if (!(int) $t->parent) {
+                return (int) $t->term_id;
             }
         }
-        return $all ? (int) reset($all)->term_id : 0;
+        return 0;
     }
 
     /**
@@ -890,15 +968,21 @@ final class Sabona_PB_Import_MVP
      */
     public static function resolve_category_path(array $path)
     {
+        return self::resolve_category_info($path)['id'];
+    }
+
+    /** То же + какие разделы пути на сайте не нашлись (для превью и отчёта). */
+    public static function resolve_category_info(array $path)
+    {
+        $out = ['id' => 0, 'missing' => []];
         if (!$path) {
-            return 0;
+            return $out;
         }
         $idx = self::cat_index();
         if (!$idx['by_id']) {
-            return 0;
+            return $out;
         }
         $parent = 0;
-        $found = 0;
         $root = 0;
         foreach ($path as $name) {
             $name = trim((string) $name);
@@ -908,15 +992,31 @@ final class Sabona_PB_Import_MVP
             $aliases = self::cat_segment_aliases($name, $parent, $idx);
             $id = self::cat_pick($aliases, $parent, $idx, $root);
             if (!$id) {
+                $out['missing'][] = $name;
                 continue;
             }
-            $found = $id;
+            $out['id'] = $id;
             $parent = $id;
             if (!$root) {
                 $root = $id;
             }
         }
-        return $found;
+        return $out;
+    }
+
+    /** «Раздел → категория» для превью: по одному разу на путь. */
+    public static function category_report(array $rows)
+    {
+        $report = [];
+        foreach ($rows as $row) {
+            $path = (array) ($row['category_path'] ?? []);
+            $key = implode(' → ', $path);
+            if (!isset($report[$key])) {
+                $report[$key] = self::resolve_category_info($path) + ['rows' => 0];
+            }
+            $report[$key]['rows']++;
+        }
+        return $report;
     }
 
     public static function handle_legacy_preview()
@@ -946,6 +1046,7 @@ final class Sabona_PB_Import_MVP
             'all_rows' => $mapped['rows'],
             'source_name' => sanitize_file_name($file['name']),
             'format' => 'legacy',
+            'cat_report' => self::category_report($mapped['rows']),
         ], 30 * MINUTE_IN_SECONDS);
         delete_transient('sabona_legacy_import_result_' . get_current_user_id());
         wp_safe_redirect(add_query_arg(['page' => 'sabona-pb-import', 'step' => 'legacy_preview'], admin_url('admin.php')));
@@ -1026,42 +1127,65 @@ final class Sabona_PB_Import_MVP
         $created = [];
         $updated = [];
         $skipped = [];
+        $warnings = [];
         $photo_queue = [];
         foreach ($rows as $item) {
             $sku = (string) ($item['sku'] ?? '');
             $name = (string) ($item['name'] ?? '');
-            if ($sku === '' || $name === '') {
-                $skipped[] = ['reason' => 'нет sku/name', 'item' => $item];
+            $guid = (string) ($item['guid'] ?? '');
+            $label = $sku !== '' ? $sku : $guid;
+            // Без артикула можно, если есть GUID: такие товары WP All Import тоже грузил.
+            if ($name === '' || ($sku === '' && $guid === '')) {
+                $skipped[] = ['reason' => 'нет названия или артикула/GUID', 'sku' => $label, 'detail' => $name];
                 continue;
             }
-            $existing_id = self::find_existing($sku, (string) ($item['guid'] ?? ''), (string) ($item['code'] ?? ''));
+            $existing_id = self::find_existing($sku, $guid, (string) ($item['code'] ?? ''));
+            if ($existing_id && self::guid_conflict($existing_id, $guid)) {
+                $skipped[] = ['reason' => 'артикул совпал с другим товаром (GUID разный) — строку не трогали', 'sku' => $label, 'detail' => 'ID ' . $existing_id . ' ≠ ' . $name];
+                continue;
+            }
             $ours = $existing_id && (
                 get_post_meta($existing_id, '_sabona_pb_import', true) === '1'
                 || get_post_meta($existing_id, '_sabona_legacy_import', true) === '1'
             );
             if ($existing_id && !$ours && !$update_existing) {
-                $skipped[] = ['reason' => 'уже есть на сайте (ID ' . $existing_id . '), не трогаем', 'sku' => $sku];
+                $skipped[] = ['reason' => 'уже есть на сайте, не трогаем (галочка «Обновлять» снята)', 'sku' => $label, 'detail' => 'ID ' . $existing_id];
                 continue;
             }
             $is_new = !$existing_id;
+            $path = (array) ($item['category_path'] ?? []);
+            $path_txt = $path ? implode(' → ', $path) : '(разделы пустые)';
+            $cat = self::resolve_category_info($path);
+            // Без категории WooCommerce положит товар в категорию по умолчанию («Горшки для цветов») — новый не создаём.
+            if (!$cat['id'] && $is_new) {
+                $skipped[] = ['reason' => 'раздел не найден на сайте — товар не создан', 'sku' => $label, 'detail' => $path_txt];
+                continue;
+            }
             $product = $existing_id ? wc_get_product($existing_id) : new WC_Product_Simple();
             if (!$product) {
-                $skipped[] = ['reason' => 'no product object', 'sku' => $sku];
+                $skipped[] = ['reason' => 'no product object', 'sku' => $label];
                 continue;
             }
             $product->set_name($name);
-            // Новые — выбранный статус. Уже опубликованные при обновлении не уводим в черновик.
+            // «Скрыть» = черновик, как фильтр темы для WP All Import. Иначе: новые — выбранный статус,
+            // уже опубликованные при обновлении не уводим в черновик.
+            $hide = self::is_truthy($item['hide'] ?? '');
             if ($is_new) {
-                $product->set_status($status);
+                $product->set_status($hide ? 'draft' : $status);
+            } elseif ($hide) {
+                $product->set_status('draft');
             } elseif ($status === 'publish') {
                 $product->set_status('publish');
             }
             $product->set_catalog_visibility('visible');
-            try {
-                $product->set_sku($sku);
-            } catch (Exception $e) {
-                $skipped[] = ['reason' => 'sku: ' . $e->getMessage(), 'sku' => $sku];
-                continue;
+            if ($sku !== '') {
+                try {
+                    $product->set_sku($sku);
+                } catch (Exception $e) {
+                    $other = (int) wc_get_product_id_by_sku($sku);
+                    $skipped[] = ['reason' => 'артикул уже занят другим товаром — строку не трогали', 'sku' => $label, 'detail' => $other ? 'ID ' . $other : $e->getMessage()];
+                    continue;
+                }
             }
             if (!empty($item['price'])) {
                 $product->set_regular_price((string) $item['price']);
@@ -1086,30 +1210,43 @@ final class Sabona_PB_Import_MVP
                 $product->set_description(implode('', $parts));
             }
 
-            $term_id = self::resolve_category_path((array) ($item['category_path'] ?? []));
-            if ($term_id > 0) {
-                $product->set_category_ids([$term_id]);
+            if ($cat['id']) {
+                $product->set_category_ids([$cat['id']]);
+            }
+            if ($cat['missing']) {
+                $warnings[] = [
+                    'reason' => $cat['id'] ? 'раздел не найден — товар в ближайшей найденной категории' : 'раздел не найден — категории товара не меняли',
+                    'sku' => $label,
+                    'detail' => $path_txt,
+                ];
             }
 
             $id = $product->save();
             if (!$id) {
-                $skipped[] = ['reason' => 'save failed', 'sku' => $sku];
+                $skipped[] = ['reason' => 'save failed', 'sku' => $label];
                 continue;
             }
             update_post_meta($id, '_sabona_legacy_import', '1');
-            update_post_meta($id, '_sabona_pb_guid', $item['guid'] ?? '');
+            update_post_meta($id, '_sabona_pb_guid', $guid);
             update_post_meta($id, '_sabona_pb_photo_hint', $item['photo'] ?? '');
+            // Поле guid, как у WP All Import: следующий импорт любым способом узнает товар.
+            if (self::is_real_guid($guid) && (string) get_post_meta($id, 'guid', true) === '') {
+                self::set_acf($id, 'guid', $guid);
+            }
             if (!empty($item['barcode_meta'])) {
                 update_post_meta($id, '_global_unique_id', $item['barcode_meta']);
             }
-            self::set_acf($id, 'артикул', $sku);
+            if ($sku !== '') {
+                self::set_acf($id, 'артикул', $sku);
+            }
             if (!empty($item['on_order'])) {
                 self::set_acf($id, 'в_наличии', (string) ($item['price'] ?: '1'));
             } else {
                 self::set_acf($id, 'в_наличии', '');
             }
-            if (!empty($item['hide'])) {
-                self::set_acf($id, 'skryt', $item['hide']);
+            // Колонка есть — пишем и пустое значение, чтобы снятое «Скрыть» не висело в поле.
+            if (!empty($item['hide_col']) || (string) ($item['hide'] ?? '') !== '') {
+                self::set_acf($id, 'skryt', (string) ($item['hide'] ?? ''));
             }
             $desc_raw = (string) ($item['description'] ?? '');
             if ($desc_raw !== '') {
@@ -1119,6 +1256,10 @@ final class Sabona_PB_Import_MVP
             $photo_files = (string) ($item['photo_files'] ?? '');
             if ($photo_files !== '') {
                 self::set_acf($id, 'ссылка_на_изображения', $photo_files);
+                $no_files = self::missing_photo_files($photo_files);
+                if ($no_files) {
+                    $warnings[] = ['reason' => 'нет файла фото в uploads/wpallimport/files — на сайте будет пустая картинка', 'sku' => $label, 'detail' => implode(', ', $no_files)];
+                }
             }
             $photo_url = (string) ($item['photo_url'] ?? '');
             if ($photo_url !== '') {
@@ -1128,7 +1269,7 @@ final class Sabona_PB_Import_MVP
                     $photo_queue[] = (int) $id;
                 }
             }
-            $entry = ['id' => $id, 'sku' => $sku, 'name' => $name, 'edit' => get_edit_post_link($id, '')];
+            $entry = ['id' => $id, 'sku' => $label, 'name' => $name, 'edit' => get_edit_post_link($id, '')];
             if ($is_new) {
                 $created[] = $entry;
             } else {
@@ -1144,13 +1285,29 @@ final class Sabona_PB_Import_MVP
             'created' => $created,
             'updated' => $updated,
             'skipped' => $skipped,
+            'warnings' => $warnings,
             'counts' => [
                 'created' => count($created),
                 'updated' => count($updated),
                 'skipped' => count($skipped),
+                'warnings' => count($warnings),
                 'photos_queued' => count($photo_queue),
             ],
         ];
+    }
+
+    /** Имена из «Фото», которых нет в uploads/wpallimport/files (оттуда фото берёт тема). */
+    private static function missing_photo_files($csv)
+    {
+        $upload = wp_upload_dir();
+        $dir = trailingslashit($upload['basedir']) . 'wpallimport/files/';
+        $out = [];
+        foreach (array_filter(array_map('trim', explode(',', (string) $csv))) as $f) {
+            if (!file_exists($dir . basename($f))) {
+                $out[] = $f;
+            }
+        }
+        return $out;
     }
 
     public static function import(array $rows, $status = 'draft')
@@ -1167,7 +1324,7 @@ final class Sabona_PB_Import_MVP
             $sku = (string) ($item['sku'] ?? '');
             $name = (string) ($item['name'] ?? '');
             if ($sku === '' || $name === '') {
-                $skipped[] = ['reason' => 'нет sku/name', 'item' => $item];
+                $skipped[] = ['reason' => 'нет названия или артикула', 'sku' => $sku, 'detail' => $name];
                 continue;
             }
             $existing_id = self::find_existing($sku, (string) ($item['guid'] ?? ''), (string) ($item['code'] ?? ''));
@@ -1176,10 +1333,17 @@ final class Sabona_PB_Import_MVP
                 || get_post_meta($existing_id, '_sabona_legacy_import', true) === '1'
             );
             if ($existing_id && !$ours) {
-                $skipped[] = ['reason' => 'уже есть на сайте (ID ' . $existing_id . '), не трогаем', 'sku' => $sku];
+                $skipped[] = ['reason' => 'уже есть на сайте, не трогаем', 'sku' => $sku, 'detail' => 'ID ' . $existing_id];
                 continue;
             }
             $is_new = !$existing_id;
+            $cat_label = trim((string) ($item['category'] ?? ''));
+            $term_id = self::pb_term_id($cat_label, $map);
+            // Без категории WooCommerce положит товар в категорию по умолчанию («Горшки для цветов») — новый не создаём.
+            if (!$term_id && $is_new) {
+                $skipped[] = ['reason' => 'категории нет в словаре — товар не создан', 'sku' => $sku, 'detail' => $cat_label !== '' ? $cat_label : '(пусто)'];
+                continue;
+            }
             $product = $existing_id ? wc_get_product($existing_id) : new WC_Product_Simple();
             if (!$product) {
                 $skipped[] = ['reason' => 'no product object', 'sku' => $sku];
@@ -1193,7 +1357,8 @@ final class Sabona_PB_Import_MVP
             try {
                 $product->set_sku($sku);
             } catch (Exception $e) {
-                $skipped[] = ['reason' => 'sku: ' . $e->getMessage(), 'sku' => $sku];
+                $other = (int) wc_get_product_id_by_sku($sku);
+                $skipped[] = ['reason' => 'артикул уже занят другим товаром — строку не трогали', 'sku' => $sku, 'detail' => $other ? 'ID ' . $other : $e->getMessage()];
                 continue;
             }
             if (!empty($item['price'])) {
@@ -1209,16 +1374,6 @@ final class Sabona_PB_Import_MVP
             }
             $product->set_description(implode('', $parts));
 
-            $label = trim((string) ($item['category'] ?? ''));
-            $term_id = 0;
-            if ($label !== '') {
-                foreach ($map as $k => $tid) {
-                    if (mb_strtolower($k) === mb_strtolower($label)) {
-                        $term_id = (int) $tid;
-                        break;
-                    }
-                }
-            }
             if ($term_id > 0) {
                 $product->set_category_ids([$term_id]);
             }
@@ -1274,32 +1429,60 @@ final class Sabona_PB_Import_MVP
         ];
     }
 
-    /** По SKU (штрихкод), затем по нашим меткам — черновики v0.1–0.3 создавались с SKU = код поставщика. */
+    /**
+     * Сначала GUID: поле guid от WP All Import и наша метка. У товаров WP All Import артикул бывает пустым
+     * (SKU случайный), а один артикул в файлах клиента бывает у разных товаров. Потом SKU, потом код поставщика
+     * (черновики v0.1–0.3 создавались с SKU = код поставщика).
+     */
     private static function find_existing($sku, $guid, $code)
     {
-        $id = (int) wc_get_product_id_by_sku($sku);
-        if ($id) {
-            return $id;
-        }
-        $meta = [];
         if ($guid !== '') {
-            $meta[] = ['key' => '_sabona_pb_guid', 'value' => $guid];
+            $id = self::find_by_meta(['guid', '_sabona_pb_guid'], $guid);
+            if ($id) {
+                return $id;
+            }
         }
-        if ($code !== '') {
-            $meta[] = ['key' => '_sabona_pb_code', 'value' => $code];
+        if ($sku !== '') {
+            $id = (int) wc_get_product_id_by_sku($sku);
+            if ($id) {
+                return $id;
+            }
         }
-        if (!$meta) {
-            return 0;
+        return $code !== '' ? self::find_by_meta(['_sabona_pb_code'], $code) : 0;
+    }
+
+    /** Товар (не в корзине) с одним из ключей = значение; при дублях — самый старый. */
+    private static function find_by_meta(array $keys, $value)
+    {
+        $meta = ['relation' => 'OR'];
+        foreach ($keys as $key) {
+            $meta[] = ['key' => $key, 'value' => (string) $value];
         }
-        $meta['relation'] = 'OR';
         $found = get_posts([
             'post_type' => 'product',
             'post_status' => 'any',
             'posts_per_page' => 1,
             'fields' => 'ids',
+            'orderby' => 'ID',
+            'order' => 'ASC',
+            'no_found_rows' => true,
+            'suppress_filters' => true,
             'meta_query' => $meta,
         ]);
         return $found ? (int) $found[0] : 0;
+    }
+
+    /** У найденного товара свой настоящий GUID, и он не тот, что в строке, — значит это другой товар с тем же артикулом. */
+    private static function guid_conflict($product_id, $guid)
+    {
+        if (!self::is_real_guid($guid)) {
+            return false;
+        }
+        $have = array_filter([
+            (string) get_post_meta($product_id, 'guid', true),
+            (string) get_post_meta($product_id, '_sabona_pb_guid', true),
+        ], [__CLASS__, 'is_real_guid']);
+        return $have && !in_array($guid, $have, true);
     }
 
     private static function set_acf($post_id, $name, $value)
@@ -1502,6 +1685,43 @@ final class Sabona_PB_Import_MVP
         wp_send_json_success(['left' => count($queue), 'log' => $log]);
     }
 
+    /** «Родитель → Категория» для превью. */
+    private static function term_path_name($term_id)
+    {
+        $idx = self::cat_index();
+        $out = [];
+        $guard = 0;
+        $term_id = (int) $term_id;
+        while ($term_id && isset($idx['by_id'][$term_id]) && $guard++ < 20) {
+            $t = $idx['by_id'][$term_id];
+            array_unshift($out, $t->name);
+            $term_id = (int) $t->parent;
+        }
+        return implode(' → ', $out);
+    }
+
+    /** Пропуски и предупреждения импорта: по причинам, с примерами. */
+    private static function render_report(array $result)
+    {
+        foreach (['skipped' => 'Пропущено', 'warnings' => 'Предупреждения'] as $key => $title) {
+            if (empty($result[$key])) {
+                continue;
+            }
+            $groups = [];
+            foreach ((array) $result[$key] as $r) {
+                $detail = isset($r['detail']) ? (string) $r['detail'] : '';
+                $groups[(string) ($r['reason'] ?? '')][] = trim((string) ($r['sku'] ?? '') . ($detail !== '' ? ' — ' . $detail : ''));
+            }
+            echo '<p><strong>' . esc_html($title) . ':</strong></p><ul style="list-style:disc;margin-left:20px">';
+            foreach ($groups as $reason => $list) {
+                $uniq = array_values(array_unique($list));
+                echo '<li>' . esc_html($reason) . ': <strong>' . count($list) . '</strong><br><small>'
+                    . esc_html(implode('; ', array_slice($uniq, 0, 15))) . (count($uniq) > 15 ? ' …' : '') . '</small></li>';
+            }
+            echo '</ul>';
+        }
+    }
+
     public static function render()
     {
         if (!current_user_can('manage_woocommerce')) {
@@ -1516,7 +1736,7 @@ final class Sabona_PB_Import_MVP
         $photo_left = count(array_filter(array_map('intval', (array) get_option(self::OPT_PHOTO_QUEUE, []))));
         ?>
         <div class="wrap">
-            <h1>Импорт товаров (MVP 0.6.4)</h1>
+            <h1>Импорт товаров (MVP 0.7.0)</h1>
             <?php if ($error) : ?>
                 <div class="notice notice-error"><p><?php echo esc_html($error === 'nofile' ? 'Файл не выбран.' : ($error === 'nopreview' ? 'Сначала превью.' : $error)); ?></p></div>
             <?php endif; ?>
@@ -1524,8 +1744,10 @@ final class Sabona_PB_Import_MVP
             <hr>
             <h2>А. Новинки поставщика (ПБ и похожие)</h2>
             <p>Файл поставщика с колонками вроде «Код», «Номенклатура», «Ссылка на фото», «Цена с НДС». Колонки плагин узнаёт сам, фото тянет с Яндекс.Диска.</p>
+            <p><strong>Файл старого шаблона (GUID, Раздел 1–4) сюда не грузить — только в блок «Б» ниже.</strong> Позиции, чьей категории нет в словаре, не создаются.</p>
             <?php if ($result && !empty($result['ok'])) : ?>
                 <div class="notice notice-success"><p>ПБ: создано <?php echo (int) $result['counts']['created']; ?>, обновлено <?php echo (int) $result['counts']['updated']; ?>, пропущено <?php echo (int) $result['counts']['skipped']; ?>, фото в очередь: <?php echo (int) ($result['counts']['photos_queued'] ?? 0); ?>.</p></div>
+                <?php self::render_report($result); ?>
                 <?php if (!empty($result['created'])) : ?>
                     <ul><?php foreach (array_slice($result['created'], 0, 40) as $row) : ?>
                         <li><a href="<?php echo esc_url($row['edit']); ?>"><?php echo esc_html($row['sku'] . ' — ' . $row['name']); ?></a></li>
@@ -1614,6 +1836,13 @@ final class Sabona_PB_Import_MVP
                 <?php if (!empty($preview['unmapped'])) : ?>
                     <p>Не сопоставлены: <?php echo esc_html(implode(', ', wp_list_pluck($preview['unmapped'], 'header'))); ?></p>
                 <?php endif; ?>
+                <?php if (!empty($preview['cat_missing'])) :
+                    $bits = [];
+                    foreach ($preview['cat_missing'] as $label => $n) {
+                        $bits[] = '«' . $label . '» — ' . (int) $n;
+                    } ?>
+                    <div class="notice notice-warning inline"><p><strong><?php echo (int) array_sum($preview['cat_missing']); ?> из <?php echo (int) $preview['total']; ?> позиций — категории нет в словаре</strong>: новые из них не создадутся, уже созданные этим импортом обновятся без смены категории. <?php echo esc_html(implode('; ', $bits)); ?></p></div>
+                <?php endif; ?>
                 <table class="widefat striped"><thead><tr><th>SKU (штрихкод)</th><th>Название</th><th>Цена</th><th>Кат.</th><th>Фото</th><th>Описание</th><th>Характеристики</th></tr></thead><tbody>
                 <?php foreach ($preview['rows'] as $row) :
                     $bits = [];
@@ -1624,7 +1853,8 @@ final class Sabona_PB_Import_MVP
                         <td><?php echo esc_html($row['sku']); ?></td>
                         <td><?php echo esc_html($row['name']); ?></td>
                         <td><?php echo esc_html((string) $row['price']); ?></td>
-                        <td><?php echo esc_html($row['category']); ?></td>
+                        <td><?php $tid = self::pb_term_id($row['category'], $map);
+                            echo esc_html($row['category'] . ($tid ? ' → ' . self::term_path_name($tid) : ' — нет в словаре')); ?></td>
                         <td><?php if (!empty($row['photo_url'])) : ?><a href="<?php echo esc_url($row['photo_url']); ?>" target="_blank" rel="noopener"><?php echo self::is_yandex_disk($row['photo_url']) ? 'Я.Диск' : 'ссылка'; ?></a><?php else : ?>—<?php endif; ?></td>
                         <td><?php echo $row['description'] !== '' ? esc_html(mb_substr($row['description'], 0, 80)) . '…' : '—'; ?></td>
                         <td><?php echo esc_html(implode('; ', $bits)); ?></td>
@@ -1642,9 +1872,10 @@ final class Sabona_PB_Import_MVP
 
             <hr style="margin:40px 0">
             <h2>Б. Старый шаблон (макросы Стаса)</h2>
-            <p>Отдельный файл. Колонки: <strong>Артикул, Фото, GUID*, Описание, Номенклатура*, Цена, Характеристики, Раздел 1–4</strong>. Фото — имена файлов из <code>/uploads/wpallimport/files/</code> или ссылка на Я.Диск. Категории ищет по названиям разделов.</p>
+            <p>Отдельный файл. Колонки: <strong>Артикул, Фото, GUID*, Описание, Номенклатура*, Цена, Характеристики, Раздел 1–4</strong>. Фото — имена файлов из <code>/uploads/wpallimport/files/</code> или ссылка на Я.Диск. Колонки узнаёт по названиям, порядок колонок не важен. Категории ищет по названиям разделов; новый товар, чей раздел на сайте не найден, не создаётся. Товар узнаёт по GUID, потом по артикулу. «Скрыть» = true → черновик.</p>
             <?php if ($legacy_result && !empty($legacy_result['ok'])) : ?>
-                <div class="notice notice-success"><p>Старый шаблон<?php echo !empty($legacy_result['source_name']) ? ' («' . esc_html($legacy_result['source_name']) . '»)' : ''; ?>: создано <?php echo (int) $legacy_result['counts']['created']; ?>, обновлено <?php echo (int) $legacy_result['counts']['updated']; ?>, пропущено <?php echo (int) $legacy_result['counts']['skipped']; ?>, фото в очередь: <?php echo (int) ($legacy_result['counts']['photos_queued'] ?? 0); ?><?php echo !empty($legacy_result['update_existing']) ? ' · с обновлением существующих' : ''; ?>.</p></div>
+                <div class="notice notice-success"><p>Старый шаблон<?php echo !empty($legacy_result['source_name']) ? ' («' . esc_html($legacy_result['source_name']) . '»)' : ''; ?>: создано <?php echo (int) $legacy_result['counts']['created']; ?>, обновлено <?php echo (int) $legacy_result['counts']['updated']; ?>, пропущено <?php echo (int) $legacy_result['counts']['skipped']; ?>, предупреждений <?php echo (int) ($legacy_result['counts']['warnings'] ?? 0); ?>, фото в очередь: <?php echo (int) ($legacy_result['counts']['photos_queued'] ?? 0); ?><?php echo !empty($legacy_result['update_existing']) ? ' · с обновлением существующих' : ''; ?>.</p></div>
+                <?php self::render_report($legacy_result); ?>
                 <?php if (!empty($legacy_result['created'])) : ?>
                     <p><strong>Созданные (первые 40):</strong></p>
                     <ul><?php foreach (array_slice($legacy_result['created'], 0, 40) as $row) : ?>
@@ -1688,7 +1919,34 @@ final class Sabona_PB_Import_MVP
                 <?php if (!empty($legacy_preview['unmapped'])) : ?>
                     <p>Не сопоставлены: <?php echo esc_html(implode(', ', wp_list_pluck($legacy_preview['unmapped'], 'header'))); ?></p>
                 <?php endif; ?>
-                <table class="widefat striped"><thead><tr><th>Артикул</th><th>Название</th><th>Цена</th><th>Разделы</th><th>Фото</th><th>Описание</th><th>Хар-ки</th></tr></thead><tbody>
+                <?php
+                $cat_report = (array) ($legacy_preview['cat_report'] ?? []);
+                $bad = [];
+                $part = [];
+                foreach ($cat_report as $p => $r) {
+                    $p = $p !== '' ? $p : '(разделы пустые)';
+                    if (!$r['id']) {
+                        $bad[] = $p . ' — ' . (int) $r['rows'];
+                    } elseif ($r['missing']) {
+                        $part[] = $p . ' → «' . self::term_path_name($r['id']) . '» — ' . (int) $r['rows'];
+                    }
+                }
+                if ($bad) : ?>
+                    <div class="notice notice-error inline"><p><strong>Раздел не найден на сайте</strong> — новые товары из этих строк не создадутся, у существующих категории не изменятся: <?php echo esc_html(implode('; ', $bad)); ?></p></div>
+                <?php endif;
+                if ($part) : ?>
+                    <div class="notice notice-warning inline"><p><strong>Раздел найден не до конца</strong> — товар ляжет в ближайшую найденную категорию: <?php echo esc_html(implode('; ', $part)); ?></p></div>
+                <?php endif; ?>
+                <?php if ($cat_report) : ?>
+                    <details style="margin:8px 0"><summary>Все разделы файла → категории сайта (<?php echo count($cat_report); ?>)</summary>
+                        <table class="widefat striped" style="max-width:960px"><thead><tr><th>Разделы в файле</th><th>Категория сайта</th><th>Строк</th></tr></thead><tbody>
+                        <?php foreach ($cat_report as $p => $r) : ?>
+                            <tr><td><?php echo esc_html($p !== '' ? $p : '(пусто)'); ?></td><td><?php echo $r['id'] ? esc_html(self::term_path_name($r['id'])) . ($r['missing'] ? ' <em>(не до конца)</em>' : '') : '<strong>не найдено</strong>'; ?></td><td><?php echo (int) $r['rows']; ?></td></tr>
+                        <?php endforeach; ?>
+                        </tbody></table>
+                    </details>
+                <?php endif; ?>
+                <table class="widefat striped"><thead><tr><th>Артикул</th><th>Название</th><th>Цена</th><th>Разделы</th><th>Категория сайта</th><th>Фото</th><th>Описание</th><th>Хар-ки</th></tr></thead><tbody>
                 <?php foreach ($legacy_preview['rows'] as $row) :
                     $bits = [];
                     foreach ($row['characteristics'] as $p) {
@@ -1704,6 +1962,8 @@ final class Sabona_PB_Import_MVP
                         <td><?php echo esc_html($row['name']); ?></td>
                         <td><?php echo esc_html((string) $row['price']); ?></td>
                         <td><?php echo esc_html($path); ?></td>
+                        <td><?php $r = $cat_report[implode(' → ', (array) $row['category_path'])] ?? null;
+                            echo ($r && $r['id']) ? esc_html(self::term_path_name($r['id'])) : '<strong>не найдено</strong>'; ?></td>
                         <td><?php echo $photo_cell; ?></td>
                         <td><?php echo $row['description'] !== '' ? esc_html(mb_substr(wp_strip_all_tags($row['description']), 0, 80)) . '…' : '—'; ?></td>
                         <td><?php echo $bits ? esc_html(implode('; ', array_slice($bits, 0, 3))) : ($row['chars_html'] !== '' ? 'HTML' : '—'); ?></td>
@@ -1715,7 +1975,7 @@ final class Sabona_PB_Import_MVP
                     <?php wp_nonce_field('sabona_legacy_import_run'); ?>
                     <p><label>Статус новых товаров <select name="product_status"><option value="draft" selected>Черновик</option><option value="publish">Опубликовать</option></select></label></p>
                     <p><label><input type="checkbox" name="update_existing" value="1"> Обновлять товары, которые уже есть на сайте (по артикулу)</label></p>
-                    <p class="description">Артикул = SKU. Фото по имени файла → поле темы. Описание и характеристики — из шаблона. Без галочки существующие пропускаются; с галочкой — обновляются название, цена, описание, характеристики, категории, фото, наличие. Колонка «Статус наличия» решает витрину: instock очищает поле «в_наличии» («В наличии»), available to order пишет туда цену («Под заказ»). Цифра в колонке «Наличие» не перебивает статус, цена в этой колонке флагом не считается.</p>
+                    <p class="description">Артикул = SKU. Фото по имени файла → поле темы. Описание и характеристики — из шаблона. Без галочки существующие пропускаются; с галочкой — обновляются название, цена, описание, характеристики, категории, фото, наличие. «Скрыть» = true уводит товар в черновик. Колонка «Статус наличия» решает витрину: instock очищает поле «в_наличии» («В наличии»), available to order пишет туда цену («Под заказ»). Цифра в колонке «Наличие» не перебивает статус, цена в этой колонке флагом не считается.</p>
                     <p><button class="button button-primary">Импортировать старый шаблон: <?php echo (int) $legacy_preview['total']; ?> позиций</button></p>
                 </form>
             <?php endif; ?>
