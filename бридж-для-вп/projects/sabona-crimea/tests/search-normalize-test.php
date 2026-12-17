@@ -93,4 +93,40 @@ $eq(
     "escape",
 );
 
+// Метаполя: EXISTS по всему postmeta → IN по нужным полям (фрагмент из SQL ASL 4.14.5 на бою, 17.12).
+$m = function ($sql) {
+    return sabona_search_meta_sql($sql, "wp_posts", "wp_postmeta");
+};
+$keys = "meta_key IN ('артикул','_sku','описание','_global_unique_id')";
+$eq(
+    $m(
+        "OR ( wp_terms.name LIKE '%тарелка%' ) OR ( EXISTS (SELECT 1 FROM wp_postmeta WHERE (( wp_postmeta.meta_value LIKE '%тарелка%' )) AND wp_posts.ID = wp_postmeta.post_id) )) )",
+    ),
+    "OR ( wp_terms.name LIKE '%тарелка%' ) OR ( wp_posts.ID IN (SELECT post_id FROM wp_postmeta WHERE $keys AND (( wp_postmeta.meta_value LIKE '%тарелка%' ))) )) )",
+    "meta exists → in",
+);
+// Несколько слов в одном EXISTS и два EXISTS подряд.
+$eq(
+    $m(
+        "EXISTS (SELECT 1 FROM wp_postmeta WHERE (( wp_postmeta.meta_value LIKE '%крышка%' ) OR ( wp_postmeta.meta_value LIKE '%500%' )) AND wp_posts.ID = wp_postmeta.post_id) AND EXISTS (SELECT 1 FROM wp_postmeta WHERE (( wp_postmeta.meta_value LIKE '%a%' )) AND wp_posts.ID = wp_postmeta.post_id)",
+    ),
+    "wp_posts.ID IN (SELECT post_id FROM wp_postmeta WHERE $keys AND (( wp_postmeta.meta_value LIKE '%крышка%' ) OR ( wp_postmeta.meta_value LIKE '%500%' ))) AND wp_posts.ID IN (SELECT post_id FROM wp_postmeta WHERE $keys AND (( wp_postmeta.meta_value LIKE '%a%' )))",
+    "multi words",
+);
+// Кавычка и «AND wp_posts.ID» внутри значения не ломают разбор.
+$eq(
+    $m(
+        "EXISTS (SELECT 1 FROM wp_postmeta WHERE (( wp_postmeta.meta_value LIKE '%д\\'Арт AND wp_posts.ID = x%' )) AND wp_posts.ID = wp_postmeta.post_id)",
+    ),
+    "wp_posts.ID IN (SELECT post_id FROM wp_postmeta WHERE $keys AND (( wp_postmeta.meta_value LIKE '%д\\'Арт AND wp_posts.ID = x%' )))",
+    "meta escaped quote",
+);
+// Уже ограничено полями или чужой формат — не трогаем.
+$sql =
+    "EXISTS (SELECT 1 FROM wp_postmeta WHERE wp_postmeta.meta_key = 'x' AND (( wp_postmeta.meta_value LIKE '%a%' )) AND wp_posts.ID = wp_postmeta.post_id)";
+$eq($m($sql), $sql, "meta_key filter untouched");
+$sql =
+    "NOT EXISTS ( SELECT * FROM wp_term_relationships as xt WHERE xt.object_id = wp_posts.ID )";
+$eq($m($sql), $sql, "other exists untouched");
+
 echo "OK $ok\n";
