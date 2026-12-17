@@ -16,8 +16,9 @@ $skTelText = '+7 (8652) 33-40-41';
 				<img src="<?= SK_PATH ?>/img/ic-burger.svg" alt="" width="24" height="24">
 			</button>
 			<ul class="sk-header__list">
-<?php foreach (sk_home_list('TOP_MENU') as $m): ?>
-				<li class="sk-header__item"><a class="sk-header__link" href="<?= $m['desc'] ?: '#' ?>"><?= $m['text'] ?></a></li>
+<?php // посадочная может задать своё меню (якоря по блокам) константой SK_LANDING_MENU до header.php
+foreach (defined('SK_LANDING_MENU') ? SK_LANDING_MENU : sk_home_list('TOP_MENU') as $m): ?>
+				<li class="sk-header__item"><a class="sk-header__link<?= strpos((string) $m['desc'], '#') === 0 ? ' sk-js-scroll' : '' ?>" href="<?= $m['desc'] ?: '#' ?>"><?= $m['text'] ?></a></li>
 			<?php endforeach; ?>
 			</ul>
 

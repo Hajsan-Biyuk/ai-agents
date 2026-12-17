@@ -56,12 +56,11 @@ $select = function ($code, $label, $id) use ($fp, $arResult) {
   $input("MATERIAL", "Материал в смете", "sklb-material", 'type="text" placeholder="Производитель и марка, если есть" maxlength="200"', true);
   ?>
 		<div class="sk-form__item sklb-form__full">
-			<span class="sk-form__label">Смета, ведомость или спецификация</span>
 			<label class="skl-file">
 				<input class="skl-file__input skl-js-file" type="file" name="PROPERTY_FILE_<?= $fp[
     	"FILE"
-    ] ?>_0" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png,.zip,.rar" data-empty="Прикрепить файл (PDF, XLSX) — необязательно">
-				<span class="skl-file__name">Прикрепить файл (PDF, XLSX) — необязательно</span>
+    ] ?>_0" accept=".pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png,.zip,.rar" data-empty="+&nbsp; Прикрепить смету, ведомость или спецификацию (PDF, XLSX)">
+				<span class="skl-file__name">+&nbsp; Прикрепить смету, ведомость или спецификацию (PDF, XLSX)</span>
 			</label>
 		</div>
 	</div>

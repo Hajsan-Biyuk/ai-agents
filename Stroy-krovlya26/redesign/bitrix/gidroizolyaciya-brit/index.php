@@ -9,6 +9,12 @@ if (isset($_GET["skl_preview"]) && ($_GET["skl_preview"] === "1" || $_GET["skl_p
 }
 if (SKL_PUBLIC || (isset($_COOKIE["skl_preview"]) && $_COOKIE["skl_preview"] === "1")) {
 	define("SK_LANDING", "brit"); // шапка прозрачная поверх первого экрана, без хлебных крошек и h1 страницы
+	define("SK_LANDING_MENU", [ // меню шапки — якоря по блокам (макет Figma 182:103)
+		["text" => "Замена в смете", "desc" => "#sklb-replace"],
+		["text" => "Линейка Брит", "desc" => "#sklb-line"],
+		["text" => "Объекты", "desc" => "#sklb-obj"],
+		["text" => "Расчёт", "desc" => "#skl-calc"],
+	]);
 } else {
 	define("ERROR_404", "Y");
 }

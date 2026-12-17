@@ -26,7 +26,21 @@ foreach ($line as $i => $r) {
 		'cta' => !empty($r[5]), 'btn' => isset($r[6]) ? $h($r[6]) : '', 'pic' => $r[3] ? 'https://stroy-krovlya26.ru/upload/iblock/' . $pics[$r[3]] : ''];
 }
 $O = [];
-foreach (['Капремонт кровли МКД', 'Школа или детский сад', 'Жилой комплекс, фундамент'] as $n) $O[] = ['name' => $n, 'text' => '', 'pic' => ''];
+foreach (['Капремонт кровли МКД', 'Школа или детский сад', 'Жилой комплекс, фундамент'] as $n) $O[] = ['name' => $n, 'rows' => [['Где', '—'], ['Объём', '— м²'], ['Марка', '—'], ['Поставка', '—']], 'pic' => ''];
+// картинки из макета (_figma/brit/web), если папка есть — как после update-landing-brit-figma.php
+$W = __DIR__ . '/../_figma/brit/web/';
+if (is_dir($W)) {
+	$W = 'file://' . realpath($W) . '/';
+	$P['HERO_IMAGE'] = ['src' => $W . 'brit-hero.jpg', 'm' => $W . 'brit-hero.jpg'];
+	$P['FORM_IMAGE'] = ['src' => $W . 'brit-form.jpg', 'm' => $W . 'brit-form.jpg'];
+	$st = ['step-0-c59dda.jpg', 'step-1-36b730.jpg', 'step-2-af494e.jpg', 'step-3-7c220f.jpg', 'advantage-3-28ecce.jpg', 'advantage-5-c89831.jpg'];
+	$app = glob(substr($W, 7) . 'application-*.jpg'); $rea = glob(substr($W, 7) . 'reason-*.jpg'); $prod = glob(substr($W, 7) . 'product-*.jpg');
+	$map = ['steps' => array_slice($st, 0, 4), 'us' => [$st[0], $st[2], $st[1], $st[4], $st[3], $st[5]], 'process' => [$st[0], $st[2], $st[1], $st[4], $st[3]],
+		'why' => array_map('basename', $rea), 'types' => array_map('basename', $app)];
+	foreach ($map as $sec => $fs) foreach ($fs as $i => $f) if (isset($S[$sec][$i])) $S[$sec][$i]['pic'] = $W . $f;
+	foreach ($L as $i => $l) $L[$i]['pic'] = $W . basename($prod[$i]);
+	foreach ([0, 2, 3] as $k => $i) $O[$k]['pic'] = $W . basename($app[$i]);
+}
 $FIX = ['ID' => 1, 'IBLOCK_ID' => 60, 'P' => $P, 'S' => $S, 'LINE_IBLOCK' => 61, 'LINE' => $L, 'OBJ_IBLOCK' => 62, 'OBJ' => $O, 'FORM_IBLOCK' => 63,
 	'FORM_PROPS' => ['COMPANY' => 11, 'PHONE' => 12, 'REGION' => 13, 'OBJECT' => 14, 'VOLUME' => 15, 'MATERIAL' => 16, 'FILE' => 17, 'PAGE' => 18]];
 class CPHPCache { function InitCache() { return true; } function GetVars() { return $GLOBALS['FIX']; } }

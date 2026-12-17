@@ -2,7 +2,7 @@
     die();
 }
 /**
- * Посадочная «Битумная рулонная гидроизоляция Брит» (PDF-прототип, дизайн как у landing-braas.php) — /gidroizolyaciya-brit/.
+ * Посадочная «Битумная рулонная гидроизоляция Брит» (Figma 182:103 «БРИТ — гидроизоляция», общие блоки — как у landing-braas.php) — /gidroizolyaciya-brit/.
  * Тексты — инфоблок «Посадочная: гидроизоляция Брит» (info, landing-brit): элемент без раздела — поля страницы, разделы — списки блоков.
  * Марки — ИБ landing-brit-line (окно «Характеристики» — fancybox), объекты — ИБ landing-brit-objects,
  * форма — инфоблок-форма landing-brit-calc (reCAPTCHA и Telegram — общие обработчики сайта для типа forms).
@@ -83,7 +83,7 @@ function sklb_data()
         "FORM_PROPS" => [],
     ];
     $cache = new CPHPCache();
-    if ($cache->InitCache(86400, "sklb_brit1_" . SK_V, "/sklb_brit")) {
+    if ($cache->InitCache(86400, "sklb_brit2_" . SK_V, "/sklb_brit")) {
         return $d = $cache->GetVars();
     }
     if (!CModule::IncludeModule("iblock") || !$cache->StartDataCache()) {
@@ -160,7 +160,7 @@ function sklb_data()
                     "text" => $text($e, "PREVIEW_TEXT"),
                     "text2" => $text($e, "DETAIL_TEXT"),
                     "pic" => $e["PREVIEW_PICTURE"]
-                        ? sklb_pic($e["PREVIEW_PICTURE"], 200)
+                        ? sklb_pic($e["PREVIEW_PICTURE"], 600)
                         : "",
                 ];
             }
@@ -232,25 +232,21 @@ function sklb_data()
             $v = function ($k) use ($e) {
                 return trim((string) $e["PROPERTY_" . $k . "_VALUE"]);
             };
-            $rows = [];
-            if ($v("CITY") !== "") {
-                $rows[] = "Где <b>" . $v("CITY") . "</b>";
-            }
-            if ($v("VOLUME") !== "") {
-                $rows[] =
-                    "Объём <b>" .
-                    number_format((float) $v("VOLUME"), 0, ",", " ") .
-                    " м²</b>";
-            }
-            if ($v("BRAND") !== "") {
-                $rows[] = "Марка <b>" . $v("BRAND") . "</b>";
-            }
-            if ($v("TERM") !== "") {
-                $rows[] = "Поставка <b>" . $v("TERM") . "</b>";
-            }
+            // все четыре строки, пустое — прочерк (как в макете)
+            $vol = $v("VOLUME");
             $d["OBJ"][] = [
                 "name" => $e["NAME"],
-                "text" => implode("<br>", $rows),
+                "rows" => [
+                    ["Где", $v("CITY") ?: "—"],
+                    [
+                        "Объём",
+                        ($vol !== ""
+                            ? number_format((float) $vol, 0, ",", " ")
+                            : "—") . " м²",
+                    ],
+                    ["Марка", $v("BRAND") ?: "—"],
+                    ["Поставка", $v("TERM") ?: "—"],
+                ],
                 "pic" => $e["PREVIEW_PICTURE"]
                     ? sklb_pic($e["PREVIEW_PICTURE"], 1040)
                     : "",
@@ -339,16 +335,49 @@ $card = function ($pre, $mod) use ($t) {
 					<p class="skl-card__text"><?= $t($pre . "_TEXT") ?></p>
 				</div>
 				<?php if ($t($pre . "_BTN") !== ""): ?>
-				<a class="sk-btn sk-btn--dark skl-card__btn sk-js-scroll" href="<?= $t(
-        $pre . "_LINK",
-    ) ?: "#skl-calc" ?>"><?= $t($pre . "_BTN") ?></a>
+				<a class="sk-btn skl-card__btn sk-js-scroll" href="<?= $t($pre . "_LINK") ?:
+        "#skl-calc" ?>"><?= $t($pre . "_BTN") ?></a>
 				<?php endif; ?>
 			</div>
 <?php
 };
+// Шаги с круглой картинкой: «Замена в смете» (4) и «Как мы работаем» (5)
+$steps = function (array $rows, $mod = "") {
+    if (!$rows) {
+        return;
+    } ?>
+			<ol class="sklb-steps<?= $mod ?>">
+				<?php foreach ($rows as $i => $s): ?>
+				<li class="sklb-step">
+					<?php if ($s["pic"]): ?><img class="sklb-step__pic" src="<?= $s[
+    "pic"
+] ?>" alt="" width="210" height="210" loading="lazy"><?php endif; ?>
+					<span class="sklb-step__num"><?= sprintf("%02d", $i + 1) ?></span>
+					<h3 class="sklb-step__title"><?= $s["name"] ?></h3>
+					<span class="sklb-bar" aria-hidden="true"></span>
+					<p class="sklb-step__text"><?= $s["text"] ?></p>
+				</li>
+				<?php endforeach; ?>
+			</ol>
+<?php
+};
+// Ссылка карточки марки: окно характеристик или к форме
+$more = function ($s) {
+    if ($s["specs"]) {
+        return '<button class="sklb-card__more" type="button" data-fancybox data-src="#sklb-spec-' .
+            $s["id"] .
+            '" data-options=\'{"touch":false}\'>' .
+            ($s["btn"] ?: "Характеристики") .
+            '&nbsp;<span aria-hidden="true">→</span></button>';
+    }
+    return '<a class="sklb-card__more sk-js-scroll" href="#skl-calc">' .
+        ($s["btn"] ?: "Запросить характеристики") .
+        '&nbsp;<span aria-hidden="true">→</span></a>';
+};
 $heroPic = $img("HERO_IMAGE");
-$replacePic = $img("REPLACE_IMAGE");
 $formPic = $img("FORM_IMAGE");
+$lineCards = array_values(array_filter($D["LINE"], fn($s) => !$s["cta"]));
+$lineWide = array_values(array_filter($D["LINE"], fn($s) => $s["cta"]));
 ?>
 <main class="sk-scope sk-main skl sklb">
 	<?php if ($admin && $D["ID"]): ?>
@@ -361,7 +390,7 @@ $formPic = $img("FORM_IMAGE");
 		<?php if ($heroPic): ?>
 		<picture>
 			<source media="(max-width: 767px)" srcset="<?= $img("HERO_IMAGE", "m") ?>">
-			<img class="skl-bg" src="<?= $heroPic ?>" alt="" width="1920" height="1000" fetchpriority="high">
+			<img class="skl-bg" src="<?= $heroPic ?>" alt="" width="1920" height="990" fetchpriority="high">
 		</picture>
 		<?php endif; ?>
 		<div class="sk-container skl-hero__inner">
@@ -409,102 +438,97 @@ $formPic = $img("FORM_IMAGE");
 		</div>
 	</section>
 
-	<section class="skl-store sklb-replace" id="sklb-replace">
-		<?php if ($replacePic): ?>
-		<img class="skl-bg" src="<?= $replacePic ?>" srcset="<?= $img(
-      "REPLACE_IMAGE",
-      "m",
-  ) ?> 800w, <?= $replacePic ?> 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy">
-		<?php endif; ?>
-		<div class="sk-container skl-store__inner">
-			<?= $badge($t("REPLACE_BADGE")) ?>
-			<h2 class="skl-title skl-title--big"><?= $t("REPLACE_TITLE") ?></h2>
-			<p class="skl-store__text"><?= $t("REPLACE_TEXT") ?></p>
-			<?php if ($steps = $items("steps")): ?>
-			<ol class="skl-steps">
-				<?php foreach ($steps as $i => $s): ?>
-				<li class="skl-step">
-					<div class="skl-step__head"><span class="skl-step__num"><?= sprintf(
-         "%02d",
-         $i + 1,
-     ) ?></span><span class="skl-bar" aria-hidden="true"></span></div>
-					<h3 class="skl-step__title"><?= $s["name"] ?></h3>
-					<p class="skl-step__text"><?= $s["text"] ?></p>
-				</li>
-				<?php endforeach; ?>
-			</ol>
-			<?php endif; ?>
-			<?php if ($rows = $items("compare")): ?>
-			<div class="sklb-cmp">
-				<h3 class="sklb-cmp__title"><?= $t("CMP_TITLE") ?></h3>
-				<?php if ($t("CMP_NOTE") !== ""): ?><p class="sklb-cmp__note"><?= $t(
-    "CMP_NOTE",
+	<section class="sk-section sk-section--dark sklb-replace" id="sklb-replace">
+		<div class="sk-container">
+			<?php if ($t("REPLACE_BADGE") !== ""): ?><p class="sklb-kicker"><?= $t(
+    "REPLACE_BADGE",
 ) ?></p><?php endif; ?>
-				<div class="sklb-cmp__scroll">
-					<table class="sklb-cmp__table">
-						<thead>
-							<tr>
-								<th scope="col">Параметр</th>
-								<th scope="col"><?= $t("CMP_COL1") ?: "Брит Премиум" ?></th>
-								<th scope="col"><?= $t("CMP_COL2") ?: "Материал из вашей сметы" ?></th>
-							</tr>
-						</thead>
-						<tbody>
-							<?php foreach ($rows as $r): ?>
-							<tr>
-								<th scope="row"><?= $r["name"] ?></th>
-								<td data-label="<?= $t("CMP_COL1") ?: "Брит Премиум" ?>"><?= $r["text"] ?></td>
-								<td data-label="<?= $t("CMP_COL2") ?: "Материал из вашей сметы" ?>"><?= $r["text2"] !== ""
-            ? $r["text2"]
-            : '<span class="sklb-blank"><span class="sklb-sr">заполним по вашей смете</span></span>' ?></td>
-							</tr>
-							<?php endforeach; ?>
-						</tbody>
-					</table>
-				</div>
-			</div>
-			<?php endif; ?>
-			<a class="sk-btn sk-js-scroll skl-store__btn" href="#skl-calc"><?= $t(
-       "REPLACE_BTN",
-   ) ?:
-       "Сравнить с моей сметой" ?></a>
+			<h2 class="skl-title sklb-replace__title"><?= $t("REPLACE_TITLE") ?></h2>
+			<?php if ($t("REPLACE_TEXT") !== ""): ?><p class="skl-lead"><?= $t(
+    "REPLACE_TEXT",
+) ?></p><?php endif; ?>
+			<?php $steps($items("steps")); ?>
 		</div>
 	</section>
 
-	<section class="sk-section skl-why sklb-why">
+	<?php if ($rows = $items("compare")):
+     $c1 = $t("CMP_COL1") ?: "Брит Премиум";
+     $c2 = $t("CMP_COL2") ?: "Материал из вашей сметы"; ?>
+	<section class="sk-section sklb-cmp">
+		<div class="sk-container">
+			<h2 class="skl-title"><?= $t("CMP_TITLE") ?></h2>
+			<?php if ($t("CMP_NOTE") !== ""): ?><p class="skl-lead sklb-cmp__note"><?= $t(
+    "CMP_NOTE",
+) ?></p><?php endif; ?>
+			<table class="sklb-cmp__table">
+				<thead>
+					<tr>
+						<th scope="col">Параметр</th>
+						<th scope="col"><?= $c1 ?></th>
+						<th scope="col"><?= $c2 ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ($rows as $r): ?>
+					<tr>
+						<th scope="row"><?= $r["name"] ?></th>
+						<td data-label="<?= $c1 ?>"><?= $r["text"] ?></td>
+						<td data-label="<?= $c2 ?>"><?= $r["text2"] !== ""
+          ? $r["text2"]
+          : '<span aria-hidden="true">—</span><span class="sklb-sr">заполним по вашей смете</span>' ?></td>
+					</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+			<a class="sk-btn sk-js-scroll sklb-btn" href="#skl-calc"><?= $t("REPLACE_BTN") ?:
+       "Сравнить с моей сметой" ?></a>
+		</div>
+	</section>
+	<?php
+ endif; ?>
+
+	<section class="sk-section sk-section--gray sklb-why">
 		<div class="sk-container">
 			<h2 class="skl-title"><?= $t("WHY_TITLE") ?: "Почему Брит" ?></h2>
 			<?php if ($t("WHY_TEXT") !== ""): ?><p class="skl-lead"><?= $t(
     "WHY_TEXT",
 ) ?></p><?php endif; ?>
-			<ul class="skl-why__grid">
+			<ul class="sklb-why__grid">
 				<?php foreach ($items("why") as $i => $s): ?>
-				<li class="skl-why__item">
-					<?php if ($s["pic"]): ?><img class="skl-why__icon" src="<?= $s[
+				<li class="sklb-why__item">
+					<?php if ($s["pic"]): ?><img class="sklb-why__pic" src="<?= $s[
     "pic"
-] ?>" alt="" width="82" height="82" loading="lazy"><?php else: ?><span class="sklb-num" aria-hidden="true"><?= sprintf(
+] ?>" alt="" width="116" height="116" loading="lazy"><?php else: ?><span class="sklb-num" aria-hidden="true"><?= sprintf(
     "%02d",
     $i + 1,
 ) ?></span><?php endif; ?>
-					<h3 class="skl-why__title"><?= $s["name"] ?></h3>
-					<p class="skl-why__text"><?= $s["text"] ?></p>
+					<h3 class="sklb-why__title"><?= $s["name"] ?></h3>
+					<span class="sklb-bar" aria-hidden="true"></span>
+					<p class="sklb-why__text"><?= $s["text"] ?></p>
 				</li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
 	</section>
 
-	<section class="sk-section sk-section--gray skl-est sklb-types" id="sklb-types">
+	<section class="sk-section sklb-types" id="sklb-types">
 		<div class="sk-container">
 			<h2 class="skl-title"><?= $t("TYPES_TITLE") ?: "Для каких объектов" ?></h2>
 			<?php if ($t("TYPES_TEXT") !== ""): ?><p class="skl-lead"><?= $t(
     "TYPES_TEXT",
 ) ?></p><?php endif; ?>
-			<ul class="skl-est__grid">
+			<ul class="sklb-types__grid">
 				<?php foreach ($items("types") as $s): ?>
-				<li class="skl-est__item">
-					<h3 class="skl-est__title"><?= $s["name"] ?></h3>
-					<p class="skl-est__text"><?= $s["text"] ?></p>
+				<li class="sklb-types__item">
+					<?= $s["pic"]
+         ? '<img class="sklb-types__pic" src="' .
+             $s["pic"] .
+             '" alt="' .
+             $s["name"] .
+             '" width="517" height="270" loading="lazy">'
+         : $ph("sklb-types__pic") ?>
+					<h3 class="sklb-types__title"><?= $s["name"] ?></h3>
+					<p class="sklb-types__text"><?= $s["text"] ?></p>
 				</li>
 				<?php endforeach; ?>
 			</ul>
@@ -519,10 +543,10 @@ $formPic = $img("FORM_IMAGE");
 				<li class="skl-us__item">
 					<?php if ($s["pic"]): ?><span class="skl-us__pic"><img src="<?= $s[
     "pic"
-] ?>" alt="" width="205" height="205" loading="lazy"></span><?php endif; ?>
+] ?>" alt="" width="188" height="188" loading="lazy"></span><?php endif; ?>
 					<div class="skl-us__body">
 						<h3 class="skl-us__title"><?= $s["name"] ?></h3>
-						<span class="skl-bar" aria-hidden="true"></span>
+						<span class="sklb-bar" aria-hidden="true"></span>
 						<p class="skl-us__text"><?= $s["text"] ?></p>
 					</div>
 				</li>
@@ -538,66 +562,76 @@ $formPic = $img("FORM_IMAGE");
     "LINE_TEXT",
 ) ?></p><?php endif; ?>
 			<?= $editLink($D["LINE_IBLOCK"], "Марки: добавить, убрать, изменить") ?>
-			<?php if ($D["LINE"]): ?>
+			<?php if ($lineCards): ?>
 			<ul class="sklb-line__grid">
-				<?php foreach ($D["LINE"] as $s): ?>
-				<li class="sklb-card<?= $s["cta"] ? " sklb-card--cta" : "" ?>">
-					<?php if ($s["pic"]): ?>
-					<span class="sklb-card__pic"><img src="<?= $s["pic"] ?>" alt="<?= $s[
-    "name"
-] ?>" width="300" height="300" loading="lazy"></span>
-					<?php elseif (!$s["cta"]): ?>
-					<?= $ph("sklb-card__pic") ?>
-					<?php endif; ?>
-					<h3 class="sklb-card__name"><?= $s["name"] ?></h3>
-					<p class="sklb-card__text"><?= $s["text"] ?></p>
-					<?php if ($s["meta"] !== ""): ?><p class="sklb-card__meta"><?= $s[
-    "meta"
-] ?></p><?php endif; ?>
-					<p class="sklb-card__price"><?= $s["price"] !== ""
-         ? $s["price"]
-         : "Цена по запросу" ?></p>
-					<?php if ($s["specs"] && !$s["cta"]): ?>
-					<button class="sklb-card__more" type="button" data-fancybox data-src="#sklb-spec-<?= $s[
-         "id"
-     ] ?>" data-options='{"touch":false}'><?= $s["btn"] ?:
-     "Характеристики" ?>&nbsp;<span aria-hidden="true">→</span></button>
-					<?php else: ?>
-					<a class="sklb-card__more sk-js-scroll" href="#skl-calc"><?= $s["btn"] ?:
-         ($s["cta"]
-             ? "Подобрать под задачу"
-             : "Запросить характеристики") ?>&nbsp;<span aria-hidden="true">→</span></a>
-					<?php endif; ?>
+				<?php foreach ($lineCards as $s): ?>
+				<li class="sklb-card">
+					<?= $s["pic"]
+         ? '<img class="sklb-card__pic" src="' .
+             $s["pic"] .
+             '" alt="' .
+             $s["name"] .
+             '" width="382" height="245" loading="lazy">'
+         : $ph("sklb-card__pic") ?>
+					<div class="sklb-card__body">
+						<div class="sklb-card__info">
+							<h3 class="sklb-card__name"><?= $s["name"] ?></h3>
+							<p class="sklb-card__text"><?= $s["text"] ?></p>
+							<?php if ($s["meta"] !== ""): ?><p class="sklb-card__meta"><?= $s[
+           "meta"
+       ] ?></p><?php endif; ?>
+						</div>
+						<div class="sklb-card__buy">
+							<p class="sklb-card__price"><?= $s["price"] !== ""
+           ? $s["price"]
+           : "Цена по запросу" ?></p>
+							<?= $more($s) ?>
+						</div>
+					</div>
 				</li>
 				<?php endforeach; ?>
 			</ul>
 			<?php endif; ?>
-			<div class="skl-center"><a class="sk-btn sk-js-scroll" href="#skl-calc"><?= $t(
-       "LINE_BTN",
-   ) ?:
-       "Получить цену для объекта" ?></a></div>
+			<?php foreach ($lineWide as $s): ?>
+			<div class="sklb-wide">
+				<?php if ($s["pic"]): ?><img class="sklb-wide__pic" src="<?= $s[
+    "pic"
+] ?>" alt="<?= $s["name"] ?>" width="330" height="220" loading="lazy"><?php endif; ?>
+				<div class="sklb-wide__body">
+					<h3 class="sklb-wide__name"><?= $s["name"] ?></h3>
+					<p class="sklb-wide__text"><?= $s["text"] ?></p>
+					<p class="sklb-wide__price"><?= $s["price"] !== ""
+         ? $s["price"]
+         : "Цена по запросу" ?></p>
+					<a class="sk-btn sk-js-scroll" href="#skl-calc"><?= $s["btn"] ?:
+         "Подобрать под задачу" ?></a>
+				</div>
+			</div>
+			<?php endforeach; ?>
+			<a class="sk-btn sk-js-scroll sklb-btn" href="#skl-calc"><?= $t("LINE_BTN") ?:
+       "Получить цену для объекта" ?></a>
 		</div>
 	</section>
 
 	<?php if ($D["OBJ"]): ?>
-	<section class="sk-section skl-obj sklb-obj">
+	<section class="sk-section sklb-obj" id="sklb-obj">
 		<div class="sk-container">
 			<h2 class="skl-title"><?= $t("OBJ_TITLE") ?></h2>
 			<?= $editLink($D["OBJ_IBLOCK"], "Объекты: добавить, убрать, изменить") ?>
-			<ul class="skl-obj__grid">
+			<ul class="sklb-obj__grid">
 				<?php foreach ($D["OBJ"] as $s): ?>
-				<li class="skl-obj__item">
+				<li class="sklb-obj__item">
 					<?= $s["pic"]
-         ? '<img class="skl-obj__img" src="' .
+         ? '<img class="sklb-obj__pic" src="' .
              $s["pic"] .
              '" alt="' .
              $s["name"] .
-             '" width="517" height="380" loading="lazy">'
-         : $ph("skl-obj__img") ?>
-					<h3 class="skl-obj__title"><?= $s["name"] ?></h3>
-					<?php if ($s["text"] !== ""): ?><div class="skl-obj__text"><?= $s[
-    "text"
-] ?></div><?php endif; ?>
+             '" width="517" height="290" loading="lazy">'
+         : $ph("sklb-obj__pic") ?>
+					<h3 class="sklb-obj__title"><?= $s["name"] ?></h3>
+					<dl class="sklb-obj__rows">
+						<?php foreach ($s["rows"] as $r): ?><div><dt><?= $r[0] ?></dt><dd><?= $r[1] ?></dd></div><?php endforeach; ?>
+					</dl>
 				</li>
 				<?php endforeach; ?>
 			</ul>
@@ -606,21 +640,12 @@ $formPic = $img("FORM_IMAGE");
 	<?php endif; ?>
 
 	<?php if ($process = $items("process")): ?>
-	<section class="sk-section sk-section--gray sklb-process">
+	<section class="sk-section sk-section--dark sklb-process">
 		<div class="sk-container">
 			<h2 class="skl-title"><?= $t("PROCESS_TITLE") ?></h2>
-			<ol class="sklb-process__list">
-				<?php foreach ($process as $i => $s): ?>
-				<li class="skl-step">
-					<div class="skl-step__head"><span class="skl-step__num"><?= sprintf(
-         "%02d",
-         $i + 1,
-     ) ?></span><span class="skl-bar" aria-hidden="true"></span></div>
-					<h3 class="skl-step__title"><?= $s["name"] ?></h3>
-					<p class="skl-step__text"><?= $s["text"] ?></p>
-				</li>
-				<?php endforeach; ?>
-			</ol>
+			<?php $steps($process, " sklb-steps--5"); ?>
+			<a class="sk-btn sk-js-scroll sklb-btn" href="#skl-calc"><?= $t("HERO_BTN_CALC") ?:
+       "Отправить смету на расчёт" ?></a>
 		</div>
 	</section>
 	<?php endif; ?>
