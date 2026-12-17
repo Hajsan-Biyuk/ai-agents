@@ -14,6 +14,9 @@ ws.onmessage = (e) => {
 };
 await new Promise((r) => (ws.onopen = r));
 await send('Network.enable'); await send('Runtime.enable'); await send('Page.enable');
+// CDP_COOKIE="имя=значение" — поставить cookie на домен страницы перед открытием.
+if (process.env.CDP_COOKIE) { const [n, v] = process.env.CDP_COOKIE.split('='); await send('Network.setCookie', { name: n, value: v, url }); }
+else { await send('Network.clearBrowserCookies'); }
 await send('Page.navigate', { url });
 await new Promise((r) => setTimeout(r, +waitMs));
 const ev = await send('Runtime.evaluate', { returnByValue: true, expression: `JSON.stringify({
