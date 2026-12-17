@@ -41,7 +41,11 @@ h = (
 # wp_footer(1) печатается раньше скриптов подвала
 i = h.find('<script id="swv-js"')
 must(i > 0, "swv-js")
-h = h[:i] + out["footer"] + h[i:]
+h = h[:i] + out["footer"]["cf7_schemas"] + h[i:]
+# personal_js — после скриптов подвала (wp_footer 100)
+i = h.rfind("</body>")
+must(i > 0, "</body>")
+h = h[:i] + out["footer"]["personal_js"] + h[i:]
 m = re.search(r'<script id="advanced-reviews-script-js"[^>]*></script>', h)
 must(m, "reviews js")
 h = (
@@ -61,4 +65,6 @@ h = (
     + h[m.start() :]
 )
 dst.write_text(h, encoding="utf-8")
-print(dst, "формы", ids, "вставлено байт", len(out["footer"]))
+print(
+    dst, "формы", ids, "вставлено байт", {k: len(v) for k, v in out["footer"].items()}
+)

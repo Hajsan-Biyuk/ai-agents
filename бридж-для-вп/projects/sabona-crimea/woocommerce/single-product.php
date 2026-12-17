@@ -374,54 +374,8 @@ if ( class_exists( 'Advanced_Reviews_Database' ) ) {
 
 <?php echo do_shortcode( '[advanced_reviews]' ); ?>
 
-<?php
-// === Блок "Ранее смотрели" ===
-$viewed_products = array();
-
-// Получаем ID просмотренных товаров из куки WooCommerce
-if ( ! empty( $_COOKIE['woocommerce_recently_viewed'] ) ) {
-    $viewed_products = explode( '|', wp_unslash( $_COOKIE['woocommerce_recently_viewed'] ) );
-    $viewed_products = array_filter( array_map( 'absint', $viewed_products ) );
-}
-
-// Убираем из списка текущий товар, чтобы он не дублировался
-if ( ! empty( $viewed_products ) && ( $current_id = get_the_ID() ) ) {
-    $viewed_products = array_diff( $viewed_products, array( $current_id ) );
-}
-
-if ( ! empty( $viewed_products ) ) :
-
-    // Создаём свой запрос
-    $recently_viewed_query = new WP_Query( array(
-        'post_type'           => 'product',
-        'post__in'            => $viewed_products,
-        'posts_per_page'      => 4,
-        'no_found_rows'       => true,
-        'ignore_sticky_posts' => true,
-        'orderby'             => 'post__in',
-    ) );
-
-    if ( $recently_viewed_query->have_posts() ) : ?>
-        <section class="recommendations viewed-products">
-            <div class="container">
-                <div class="title-section">Ранее смотрели</div>
-                <ul class="slider-catalog">
-                    <?php while ( $recently_viewed_query->have_posts() ) : $recently_viewed_query->the_post(); ?>
-                        <?php global $product; ?>
-                        <li>
-                            <?php include 'sect_prod-woo.php'; ?>
-                        </li>
-                    <?php endwhile; ?>
-                </ul>
-            </div>
-        </section>
-
-        <?php
-        wp_reset_postdata();
-    endif;
-
-endif;
-?>
+<?php // «Ранее смотрели» подгружает mu-plugins/sabona-speed.php: страница кешируется, а история просмотров у каждого своя. ?>
+<div id="sabona-viewed" data-product-id="<?php echo (int) get_the_ID(); ?>"></div>
 <?php if(!empty(get_field('рекомендуемые_товары'))){
 	$posts = array(
 		'post_type'   => 'product',
