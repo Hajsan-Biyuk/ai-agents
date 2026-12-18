@@ -1,1 +1,1 @@
-&copy; <?=date('Y', time())?> RichComfort<br>ИП Авакян Александр Георгиевич, ИНН 234803461240
+&copy; <?=date('Y', time())?> RichComfort<br>ООО «СТАНДАРТ», ИНН 2308112367

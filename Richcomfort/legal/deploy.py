@@ -4,7 +4,7 @@
 
 python3 -I Richcomfort/legal/deploy.py [--dry]
 Через «Командную PHP-строку» админки (бридж не пишет в корень и /local/php_interface).
-Изменяемые файлы сверяются по md5 с копиями в backup/2026-12-15-legal; после записи —
+Изменяемые файлы сверяются по md5 с копиями прошлой выкладки (BACKUP); после записи —
 проверка страниц, при ошибке всё возвращается как было (файлы и галочка LICENCE_CHECKED).
 """
 
@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RC = ROOT.parent
-BACKUP = RC / "backup" / "2026-12-15-legal"
+# 18.12.2026 оператор сменён с ИП Авакян на ООО «СТАНДАРТ» — копии боевых файлов до смены
+BACKUP = RC / "backup" / "2026-12-18-ooo"
 
 # путь на сайте → исходник
 FILES = {
@@ -31,18 +32,21 @@ FILES = {
     "/include/footer/copy.php": ROOT / "include/footer/copy.php",
     "/include/licenses_detail.php": ROOT / "include/licenses_detail.php",
 }
-INN = "234803461240"
+INN = "2308112367"
+OLD_INN = "234803461240"
 CONSENT = "/soglasie-na-obrabotku-personalnyh-dannyh/"
 CHECKS = [
     {
         "path": "/privacy-policy/",
         "status": 200,
-        "has": ['id="pagetitle"', INN, CONSENT],
+        "has": ['id="pagetitle"', INN, CONSENT, "ООО «СТАНДАРТ»"],
+        "not": [OLD_INN],
     },
     {
         "path": CONSENT,
         "status": 200,
-        "has": ['id="pagetitle"', INN, "/privacy-policy/"],
+        "has": ['id="pagetitle"', INN, "/privacy-policy/", "ООО «СТАНДАРТ»"],
+        "not": [OLD_INN],
     },
     {
         "path": "/",
@@ -53,12 +57,13 @@ CHECKS = [
             'href="/privacy-policy/"',
             'href="' + CONSENT + '"',
         ],
+        "not": [OLD_INN],
     },
     {
         "path": "/ajax/form.php?id=155",
         "status": 200,
         "has": ["(ИНН " + INN + ")", 'href="' + CONSENT + '"'],
-        "not": ['checked name="licenses_popup"'],
+        "not": ['checked name="licenses_popup"', OLD_INN],
     },
     {
         "path": "/include/licenses_detail.php",
