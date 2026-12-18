@@ -48,6 +48,17 @@ $eq(
     '<img loading="lazy" src="/wp-content/uploads/wpallimport/files/ЦБ-2.jpg" alt="b">',
     "state across chunks",
 );
+// Карточка: фото галереи и миниатюры не откладываем, похожие товары — да
+$first = true;
+$eq(
+    sabona_img_lazy($p1 . $p1 . $p2, $first, [
+        "/wp-content/uploads/wpallimport/files/ЦБ-1.jpg",
+    ]),
+    '<img fetchpriority="high" src="/wp-content/uploads/wpallimport/files/ЦБ-1.jpg" alt="a" title="a">' .
+        $p1 .
+        '<img loading="lazy" src="/wp-content/uploads/wpallimport/files/ЦБ-2.jpg" alt="b">',
+    "card gallery kept",
+);
 $eq(
     sabona_img_lazy("<p>нет картинок</p><image:image>"),
     "<p>нет картинок</p><image:image>",
