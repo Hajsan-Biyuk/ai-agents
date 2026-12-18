@@ -1,0 +1,88 @@
+/* Новогоднее оформление pksmarket.ru (18.12.2026), по образцу profintellect.ru, без снега.
+   Подключается в header.php только при галочке UF_NEW_YEAR в «Настройках сайта» (askaron.settings).
+   Вся декорация — псевдоэлементы: разметку шаблона не трогаем, без файла сайт как был. */
+
+/* Шапочка Деда Мороза на букве «П» логотипа. Мех белый с золотой обводкой — иначе пропадёт на белой шапке сайта. */
+.header .logo {
+  position: relative;
+}
+.header .logo::before {
+  content: "";
+  position: absolute;
+  left: -4%;
+  top: 0;
+  width: 31%;
+  aspect-ratio: 32 / 26;
+  transform: translateY(-56%) rotate(-10deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath d='M4 20 C8 9 15 3 25 5 C27 9 26 13 23 16 L22 20 Z' fill='%23b51411'/%3E%3Cpath d='M14 5.5 C19 4 23 4.5 25 5 C26 9 25.5 12 23 15 C23 11 20 7 14 5.5 Z' fill='%238a0f0d'/%3E%3Ccircle cx='26' cy='7' r='3.4' fill='%23fff' stroke='%23d7b56d' stroke-width='.8'/%3E%3Crect x='2' y='18' width='23' height='6' rx='3' fill='%23fff' stroke='%23d7b56d' stroke-width='.8'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* Ветки с шарами висят под фиксированной шапкой по бокам и стоят на месте при прокрутке.
+   Ширина — поле сбоку от контента (контейнер сайта: 1140 / 1360 / 1560 px) плюс небольшой заход на контент. */
+.header {
+  --ny-side: calc((100vw - 1140px) / 2);
+}
+@media (min-width: 1450px) {
+  .header {
+    --ny-side: calc((100vw - 1360px) / 2);
+  }
+}
+@media (min-width: 1650px) {
+  .header {
+    --ny-side: calc((100vw - 1560px) / 2);
+  }
+}
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.header::before {
+  left: 0;
+  width: clamp(100px, calc(var(--ny-side) + 50px), 460px);
+  aspect-ratio: 1064 / 616;
+  background-image: url("../img/ny/ng-corner.webp");
+  background-position: left top;
+}
+.header::after {
+  right: 0;
+  width: clamp(80px, calc(var(--ny-side) + 20px), 400px);
+  aspect-ratio: 953 / 1383;
+  max-height: 60vh;
+  background-image: url("../img/ny/ng-branch.webp");
+  background-position: right top;
+}
+
+/* Гирлянда на верхней границе подвала: место под неё — отступом, чтобы не закрывала кнопки и пагинацию над подвалом. */
+.footer {
+  --ny-garland: clamp(56px, 7vw, 120px);
+  position: relative;
+  margin-top: calc(var(--ny-garland) * 0.5);
+  padding-top: calc(var(--ny-garland) * 0.5 + 40px);
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: var(--ny-garland);
+  transform: translateY(-50%);
+  background: url("../img/ny/ng-garland.webp") center top / auto 100% repeat-x;
+  pointer-events: none;
+}
+
+/* На планшете и телефоне поля сбоку нет — ветки висели бы над товарами; остаются шапочка и гирлянда. */
+@media (max-width: 1199.98px) {
+  .header::before,
+  .header::after {
+    display: none;
+  }
+}
