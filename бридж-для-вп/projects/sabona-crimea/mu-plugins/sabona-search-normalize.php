@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sabona — поиск без учёта дефисов и пробелов
  * Description: Ajax Search Lite: «РК35», «РК 35», «рк-35» находят «РК-35(М)» — название и запрос сравниваются без пробелов, дефисов и скобок. Метаполя — только артикул, SKU, описание и штрихкод вместо всех (поиск был ~8 с).
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Sheer
  */
 
@@ -129,15 +129,12 @@ add_filter(
     function ($sql, $args = null) {
         global $wpdb;
         $phrase = isset($args["s"]) ? $args["s"] : "";
-        // shortcut: пока проверяем на бою — только с заголовком X-Sabona-Search-Test, потом убрать.
-        if (!empty($_SERVER["HTTP_X_SABONA_SEARCH_TEST"])) {
-            $sql = sabona_search_meta_sql(
-                $sql,
-                $wpdb->posts,
-                $wpdb->postmeta,
-                "sabona_search_meta_ids",
-            );
-        }
+        $sql = sabona_search_meta_sql(
+            $sql,
+            $wpdb->posts,
+            $wpdb->postmeta,
+            "sabona_search_meta_ids",
+        );
         return sabona_search_normalize_sql($sql, $wpdb->posts, $phrase);
     },
     10,
