@@ -2,25 +2,21 @@
 
 python3 -I asl_query.py out.json запрос1 запрос2 … → время, всего найдено, топ-10 ID.
 Формат запроса снят из браузера (поле поиска в шапке), 17.12.2026.
-SABONA_SEARCH_TEST=1 — с заголовком X-Sabona-Search-Test (новая логика метаполей до включения всем).
+Запросы по одному с паузой 3 с: 18.12.2026 Hostland заблокировал IP после 3 параллельных тяжёлых запросов.
 """
 
 import json
-import os
 import re
 import sys
 import time
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Content-Type": "application/x-www-form-urlencoded",
 }
-if os.environ.get("SABONA_SEARCH_TEST"):
-    HEADERS["X-Sabona-Search-Test"] = "1"
 
 OPTS = (
     "customset[]=product&asl_gen[]=excerpt&asl_gen[]=content&asl_gen[]=title"
@@ -59,8 +55,11 @@ def one(q):
 
 
 out, qs = Path(sys.argv[1]), sys.argv[2:]
-with ThreadPoolExecutor(3) as ex:
-    res = dict(ex.map(one, qs))
+res = {}
+for i, q in enumerate(qs):
+    if i:
+        time.sleep(3)
+    res[q] = one(q)[1]
 out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 for q, r in res.items():
     print(f"{q!r:24} {r['sec']:6}s  всего={r['full']}  топ={r['ids'][:10]}")
