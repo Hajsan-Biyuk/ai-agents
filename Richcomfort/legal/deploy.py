@@ -25,8 +25,11 @@ BACKUP = RC / "backup" / "2026-12-18-ooo"
 # путь на сайте → исходник
 FILES = {
     "/privacy-policy/index.php": ROOT / "privacy-policy/index.php",
+    "/privacy-policy/.section.php": ROOT / "privacy-policy/.section.php",
     "/soglasie-na-obrabotku-personalnyh-dannyh/index.php": ROOT
     / "soglasie-na-obrabotku-personalnyh-dannyh/index.php",
+    "/soglasie-na-obrabotku-personalnyh-dannyh/.section.php": ROOT
+    / "soglasie-na-obrabotku-personalnyh-dannyh/.section.php",
     "/include/licenses_text.php": ROOT / "include/licenses_text.php",
     "/include/footer/confidentiality.php": ROOT / "include/footer/confidentiality.php",
     "/include/footer/copy.php": ROOT / "include/footer/copy.php",
@@ -39,13 +42,25 @@ CHECKS = [
     {
         "path": "/privacy-policy/",
         "status": 200,
-        "has": ['id="pagetitle"', INN, CONSENT, "ООО «СТАНДАРТ»"],
+        "has": [
+            'id="pagetitle"',
+            INN,
+            CONSENT,
+            "ООО «СТАНДАРТ»",
+            'font_13">Политика конфиденциальности',
+        ],
         "not": [OLD_INN],
     },
     {
         "path": CONSENT,
         "status": 200,
-        "has": ['id="pagetitle"', INN, "/privacy-policy/", "ООО «СТАНДАРТ»"],
+        "has": [
+            'id="pagetitle"',
+            INN,
+            "/privacy-policy/",
+            "ООО «СТАНДАРТ»",
+            'font_13">Согласие на обработку персональных данных',
+        ],
         "not": [OLD_INN],
     },
     {
