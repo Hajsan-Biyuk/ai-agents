@@ -24,10 +24,19 @@ $ym =
 $eq(
     sabona_img_lazy($logo . $p1 . $p2 . $ym),
     $logo .
-        '<img fetchpriority="high" src="/wp-content/uploads/wpallimport/files/ЦБ-1.jpg" alt="a" title="a">' .
+        $p1 .
         '<img loading="lazy" src="/wp-content/uploads/wpallimport/files/ЦБ-2.jpg" alt="b">' .
         $ym,
-    "first high, rest lazy, theme and external untouched",
+    "first as is, rest lazy, theme and external untouched",
+);
+// Главная: первой — высокий приоритет
+$first = true;
+$eq(
+    sabona_img_lazy($logo . $p1 . $p2, $first, [], true),
+    $logo .
+        '<img fetchpriority="high" src="/wp-content/uploads/wpallimport/files/ЦБ-1.jpg" alt="a" title="a">' .
+        '<img loading="lazy" src="/wp-content/uploads/wpallimport/files/ЦБ-2.jpg" alt="b">',
+    "front page: first high",
 );
 $eq(
     sabona_img_lazy($wp . $p1),
@@ -35,8 +44,9 @@ $eq(
         '<img loading="lazy" src="/wp-content/uploads/wpallimport/files/ЦБ-1.jpg" alt="a" title="a">',
     "existing loading kept and counts as first",
 );
+$first = true;
 $eq(
-    sabona_img_lazy("<IMG\nsrc='/wp-content/uploads/x.png'>"),
+    sabona_img_lazy("<IMG\nsrc='/wp-content/uploads/x.png'>", $first, [], true),
     "<img fetchpriority=\"high\"\nsrc='/wp-content/uploads/x.png'>",
     "case, newline, single quotes",
 );
@@ -54,7 +64,7 @@ $eq(
     sabona_img_lazy($p1 . $p1 . $p2, $first, [
         "/wp-content/uploads/wpallimport/files/ЦБ-1.jpg",
     ]),
-    '<img fetchpriority="high" src="/wp-content/uploads/wpallimport/files/ЦБ-1.jpg" alt="a" title="a">' .
+    $p1 .
         $p1 .
         '<img loading="lazy" src="/wp-content/uploads/wpallimport/files/ЦБ-2.jpg" alt="b">',
     "card gallery kept",

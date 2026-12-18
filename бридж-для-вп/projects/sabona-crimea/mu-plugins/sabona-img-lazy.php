@@ -1,18 +1,18 @@
 <?php
 /**
  * Plugin Name: Sabona — отложенная загрузка картинок
- * Description: Тема выводит фото из /wp-content/uploads/ (товары из импорта — оригиналы до 900 КБ) без loading="lazy". Первой такой картинке страницы (баннер главной, фото карточки, первый товар) ставит fetchpriority="high", остальным — loading="lazy". Где loading уже есть — не трогает. Фото галереи карточки товара не откладывает (миниатюра под фото иначе сдвигает вёрстку). Шаблоны темы не меняет.
+ * Description: Тема выводит фото из /wp-content/uploads/ (товары из импорта — оригиналы до 900 КБ) без loading="lazy". Первую такую картинку страницы (баннер главной, фото карточки, первый товар) не откладывает, на главной ставит ей fetchpriority="high" (баннер лёгкий; тяжёлым оригиналам товаров приоритет на медленном телефоне мешает стилям), остальным — loading="lazy". Где loading уже есть — не трогает. Фото галереи карточки товара не откладывает (миниатюра под фото иначе сдвигает вёрстку). Шаблоны темы не меняет.
  */
 
 if (!defined("ABSPATH")) {
     exit();
 }
 
-function sabona_img_lazy($html, &$first = true, $keep = [])
+function sabona_img_lazy($html, &$first = true, $keep = [], $high = false)
 {
     $out = preg_replace_callback(
         "~<img\b[^>]*>~i",
-        function ($m) use (&$first, $keep) {
+        function ($m) use (&$first, $keep, $high) {
             $tag = $m[0];
             if (
                 !preg_match(
@@ -28,7 +28,10 @@ function sabona_img_lazy($html, &$first = true, $keep = [])
             if (preg_match("~\s(loading|fetchpriority)=~i", $tag)) {
                 return $tag;
             }
-            if (!$was_first && in_array($src[1], $keep, true)) {
+            if (
+                ($was_first && !$high) ||
+                (!$was_first && in_array($src[1], $keep, true))
+            ) {
                 return $tag;
             }
             $attr = $was_first ? 'fetchpriority="high"' : 'loading="lazy"';
@@ -75,8 +78,9 @@ add_action(
         }
         $first = true;
         $keep = sabona_img_lazy_gallery();
-        ob_start(function ($html) use (&$first, $keep) {
-            return sabona_img_lazy($html, $first, $keep);
+        $high = is_front_page();
+        ob_start(function ($html) use (&$first, $keep, $high) {
+            return sabona_img_lazy($html, $first, $keep, $high);
         });
     },
     1,
