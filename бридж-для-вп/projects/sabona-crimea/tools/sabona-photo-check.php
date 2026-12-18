@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Sabona — проверка фото товаров (разовый, только чтение)
- * Description: Временный REST sabona-photo/v1 с ключом SEO Agent Bridge: scan — сверяет ACF «ссылка_на_изображения» всех товаров со списком файлов uploads/wpallimport/files (без записи), selfdelete. После 20.12.2026 маршруты не регистрируются.
+ * Description: Временный REST sabona-photo/v1 с ключом SEO Agent Bridge: scan — сверяет ACF «ссылка_на_изображения» всех товаров со списком файлов uploads/wpallimport/files (без записи), find — ищет файлы с заданными именами по всей uploads (без записи), selfdelete. После 20.12.2026 маршруты не регистрируются.
  */
 
 if (!defined("ABSPATH")) {
@@ -25,7 +25,7 @@ final class Sabona_Photo_Check
         ) {
             return;
         }
-        foreach (["scan", "selfdelete"] as $action) {
+        foreach (["scan", "find", "selfdelete"] as $action) {
             register_rest_route("sabona-photo/v1", "/" . $action, [
                 "methods" => "POST",
                 "callback" => [__CLASS__, $action],
@@ -142,6 +142,54 @@ final class Sabona_Photo_Check
             }
         }
         return ["sum" => $sum, "items" => $items];
+    }
+
+    /** Ключ сравнения: имя без расширения, без регистра. */
+    public static function stem($name)
+    {
+        return mb_strtolower(pathinfo((string) $name, PATHINFO_FILENAME));
+    }
+
+    /** find {names: [...]} — где в uploads лежат файлы с такими именами (без регистра и расширения) + архивы. */
+    public static function find(WP_REST_Request $r)
+    {
+        @set_time_limit(240);
+        $want = [];
+        foreach ((array) $r->get_param("names") as $n) {
+            $s = self::stem($n);
+            if ($s !== "") {
+                $want[$s] = (string) $n;
+            }
+        }
+        $base = WP_CONTENT_DIR . "/uploads";
+        $found = $archives = [];
+        $seen = 0;
+        $it = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator(
+                $base,
+                FilesystemIterator::SKIP_DOTS,
+            ),
+            RecursiveIteratorIterator::LEAVES_ONLY,
+            RecursiveIteratorIterator::CATCH_GET_CHILD,
+        );
+        foreach ($it as $f) {
+            $seen++;
+            $name = $f->getFilename();
+            $rel = substr($f->getPathname(), strlen($base) + 1);
+            if (preg_match('~\.(zip|rar|7z|tar|gz)$~i', $name)) {
+                $archives[] = [$rel, $f->getSize()];
+            }
+            $s = self::stem($name);
+            if (isset($want[$s])) {
+                $found[$want[$s]][] = [$rel, $f->getSize()];
+            }
+        }
+        return [
+            "files_seen" => $seen,
+            "asked" => count($want),
+            "found" => $found,
+            "archives" => $archives,
+        ];
     }
 
     public static function selfdelete()
