@@ -1,7 +1,7 @@
 <?define("STATISTIC_SKIP_ACTIVITY_CHECK", "true");?>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");?>
 <?if(\Bitrix\Main\Loader::includeModule('aspro.max')):?>
-	<?if($_POST["ELEMENT_ID"]):?>
+	<?if($_POST["ELEMENT_ID"] && $USER->IsAuthorized()): // 18.12 склады — только авторизованным?>
 		<?$elementID = $_POST["ELEMENT_ID"];?>
 		<?if($_POST["OFFERS_ID"])
 		{
