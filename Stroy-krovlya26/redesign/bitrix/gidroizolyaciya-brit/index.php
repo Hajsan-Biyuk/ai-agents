@@ -2,7 +2,7 @@
 // Посадочная «Битумная рулонная гидроизоляция Брит» (PDF-прототип, стиль /naturalnaya-cherepica/). Разметка — /bitrix/templates/shop/sk/landing-brit.php,
 // тексты — инфоблоки «Посадочная: гидроизоляция Брит», «…: линейка», «…: объекты». Не индексируется (noindex), в sitemap не добавлять.
 // Флаг: ?skl_preview=1 — показать себе (cookie на 30 дней), ?skl_preview=0 — скрыть. Остальным — 404, пока SKL_PUBLIC = false.
-define("SKL_PUBLIC", false); // true — открыть всем (только по команде)
+define("SKL_PUBLIC", true); // открыто всем 18.12.2026; false — снова только по ?skl_preview=1
 if (isset($_GET["skl_preview"]) && ($_GET["skl_preview"] === "1" || $_GET["skl_preview"] === "0")) {
 	setcookie("skl_preview", $_GET["skl_preview"], time() + 86400 * 30, "/gidroizolyaciya-brit/");
 	$_COOKIE["skl_preview"] = $_GET["skl_preview"];
