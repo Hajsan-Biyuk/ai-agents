@@ -2106,6 +2106,10 @@ if ($arResult['CATALOG'] && $arParams['USE_GIFTS_MAIN_PR_SECTION_LIST'] == 'Y' &
 
 <script>
 $(document).ready(function () {
+	// 18.12: копии слайдов slick (infinite) fancybox брал в галерею — «2/13» при 6 фото и пустые миниатюры. Копия — не фото, клик по ней не уводит на файл
+	$('.slider-for').on('init reInit', function () {
+		$(this).find('.slick-cloned a[data-fancybox]').removeAttr('data-fancybox').on('click', false);
+	});
 		$('.slider-for').slick({
 		arrows: true,
 		dots: false,

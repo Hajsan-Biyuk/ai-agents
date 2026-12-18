@@ -19,8 +19,6 @@ SHEET = "Арматура"
 # кириллица, похожая на латиницу (в артикулах и «Cовременный»)
 LAT = str.maketrans("АВСЕНКМОРТХаеорсхук", "ABCEHKMOPTXaeopcxyk")
 CYR = str.maketrans("ABCEHKMOPTXaeopcx", "АВСЕНКМОРТХаеорсх")
-# Новые коллекции — латиницей, как прежние 33 коллекции Rush («Gozo», «Thira»)
-COLLECTION_FIX = {"PALM": "Palm", "Victoria": "VICTORIA"}
 DROP = {
     "Товары в этой коллекции (не для заливки)",
     "Глубина, мм",
@@ -67,11 +65,8 @@ def fix_cyr_word(s: str) -> str:
 
 
 def collection_name(raw: str) -> str:
-    raw = re.sub(r"\s+", " ", (raw or "").strip())
-    m = re.search(r"\(([A-Za-z][A-Za-z .\-]*)\)\s*$", raw)
-    if m:  # «Маврикий (Mauritius)» → «Mauritius»
-        raw = m.group(1).strip()
-    return COLLECTION_FIX.get(raw, raw)
+    # как у поставщика в файле («Симпл (Simple)», «PALM») — решение заказчика 18.12, латиницу из скобок не вытаскивать
+    return re.sub(r"\s+", " ", (raw or "").strip())
 
 
 def clean_description(text: str) -> str:
