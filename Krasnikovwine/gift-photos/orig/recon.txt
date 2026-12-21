@@ -1,0 +1,52 @@
+== свойства-файлы ИБ 4
+31 MORE_PHOTO «Картинки» multiple=Y active=Y
+32 FILES «Файлы» multiple=Y active=Y
+== товары
+#20259 kazarinaldi_grissini_mini_s_kartofelem_i_rozmarinom_100_gr «Казаринальди Гриссини мини с картофелем и розмарином 100 гр (Casa Rinaldi Grisparty mini Patate e Rosmarino)» active=Y section=30683 xml=45f6426d-f95… изм. 20.12.2026 12:52:09 кем=2
+   preview: #45825 /upload/iblock/964/d0m8if29z9vtern1cx4suh1tgnrwm0zi.png 200x200 52КБ
+   detail:  #45826 /upload/iblock/964/d0m8if29z9vtern1cx4suh1tgnrwm0zi.png 200x200 52КБ
+#20044 korzina_podarochnaya_bolshaya «Корзина подарочная Большая (Large gift basket)» active=Y section=38 xml=51058fa5-982… изм. 20.12.2026 12:50:18 кем=2
+   preview: -
+   detail:  -
+#20048 korzina_podarochnaya_ded_moroz_bolshaya «Корзина подарочная Дед Мороз Большая (Gift basket large Ded Moroz)» active=Y section=38 xml=6c7ebfd1-e33… изм. 20.12.2026 12:50:24 кем=2
+   preview: -
+   detail:  -
+#20049 korzina_podarochnaya_ded_moroz_malaya «Корзина подарочная Дед Мороз Малая (Gift basket Small Ded Moroz)» active=Y section=38 xml=6c7ebfd2-e33… изм. 20.12.2026 12:50:24 кем=2
+   preview: -
+   detail:  -
+#20046 korzina_podarochnaya_malaya «Корзина подарочная Малая (Medium gift basket)» active=Y section=38 xml=6c7ebfcf-e33… изм. 20.12.2026 12:50:24 кем=2
+   preview: -
+   detail:  -
+#20047 korzina_podarochnaya_mini «Корзина подарочная Мини (Mini gift basket)» active=Y section=38 xml=6c7ebfd0-e33… изм. 20.12.2026 12:50:24 кем=2
+   preview: -
+   detail:  -
+#20050 korzina_podarochnaya_sanki «Корзина подарочная Санки (Gift basket Sled)» active=Y section=38 xml=6c7ebfd3-e33… изм. 20.12.2026 12:50:24 кем=2
+   preview: -
+   detail:  -
+#20045 korzina_podarochnaya_srednyaya «Корзина подарочная Средняя (Medium gift basket)» active=Y section=38 xml=6c7ebfce-e33… изм. 20.12.2026 12:50:24 кем=2
+   preview: -
+   detail:  -
+== все корзины/сани в ИБ 4
+#1781 N s1497 alekhandro_sanlukar_mansanilya_vino_likernoe_kheres_0_75_l «Алехандро Санлукар Мансанилья вино ликерное (херес) 0,75 л» detail=-
+#17871 Y s230 volfbyern_mansanilya_kask_finish_viski_shotlandskiy_odnosolodovyy_0_7_l_237 «Волфбёрн Мансанилья Каск Финиш виски шотландский односолодовый 0,7 л в п/у (Wolfburn Manzanilla Сask Finsh in gift box)» detail=19652
+#20044 Y s38 korzina_podarochnaya_bolshaya «Корзина подарочная Большая (Large gift basket)» detail=-
+#20048 Y s38 korzina_podarochnaya_ded_moroz_bolshaya «Корзина подарочная Дед Мороз Большая (Gift basket large Ded Moroz)» detail=-
+#20049 Y s38 korzina_podarochnaya_ded_moroz_malaya «Корзина подарочная Дед Мороз Малая (Gift basket Small Ded Moroz)» detail=-
+#20046 Y s38 korzina_podarochnaya_malaya «Корзина подарочная Малая (Medium gift basket)» detail=-
+#20047 Y s38 korzina_podarochnaya_mini «Корзина подарочная Мини (Mini gift basket)» detail=-
+#20050 Y s38 korzina_podarochnaya_sanki «Корзина подарочная Санки (Gift basket Sled)» detail=-
+#20045 Y s38 korzina_podarochnaya_srednyaya «Корзина подарочная Средняя (Medium gift basket)» detail=-
+#18192 Y s597 makarena_mansanilya_vino_kreplenoe_kheres_0_75_l_411 «Макарена Мансанилья вино крепленое херес (Lustau Macarena Manzanilla)» detail=37269
+#18216 Y s597 tio_toto_mansanilya_vino_kreplenoe_kheres_0_75_l_4037 «Тио Тото Мансанилья вино крепленое (херес) (Tio Toto Manzanilla)» detail=37314
+== опции обмена 1С (картинки)
+1C_DETAIL_RESIZE=Y
+1C_GENERATE_PREVIEW=Y
+1C_PREVIEW_WIDTH=100
+1C_PREVIEW_HEIGHT=100
+1C_DETAIL_WIDTH=300
+1C_DETAIL_HEIGHT=300
+1C_ELEMENT_ACTION=N
+1C_SKIP_ROOT_SECTION=N
+1C_USE_IBLOCK_PICTURE_SETTINGS=N
+
+[cleanup] 404
