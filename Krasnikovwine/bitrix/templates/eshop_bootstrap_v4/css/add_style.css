@@ -604,3 +604,15 @@ input.min-price, input.max-price{
 	text-decoration: none;
 	opacity: .75;
 }
+
+/* Sheer 21.12.2026: кнопка слайда главной, открывающая окно («Собрать подарочный набор»), — на телефоне компактная справа, не закрывает текст баннера */
+@media only screen and (max-width: 480px) {
+	body .slider-billbord .btn-main.fancybox {
+		left: auto;
+		right: 10px;
+		bottom: 6px;
+		height: 30px;
+		padding: 0 10px;
+		font-size: 11px;
+	}
+}

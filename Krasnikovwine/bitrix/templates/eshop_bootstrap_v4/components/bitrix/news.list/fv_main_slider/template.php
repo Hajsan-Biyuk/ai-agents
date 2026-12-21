@@ -29,10 +29,16 @@ $detect = new MobileDetect;
 			}
 		}
 	?>
+	<?
+		// Sheer 21.12.2026: текст кнопки — свойство «Текст кнопки» (пусто — ЗАРЕЗЕРВИРОВАТЬ); ссылка «#id» открывает окно на странице (#modal-gift в footer.php)
+		$link = (string)$arItem['PROPERTIES']['LINK']['VALUE'];
+		$btnText = trim((string)$arItem['PROPERTIES']['BTN_TEXT']['VALUE']);
+		$isModal = $link !== '' && $link[0] === '#';
+	?>
 	<li id="<?php echo $this->GetEditAreaId($arItem['ID']); ?>">
 		<div class="slider-billbord__item" nostyle="background-image: url('<?php echo $src; ?>');">
 		    <img data-lazy="<?php echo $src; ?>" />
-			<a href="<?=$arItem['PROPERTIES']['LINK']['VALUE']?>" class="btn-main">ЗАРЕЗЕРВИРОВАТЬ</a>
+			<a href="<?=htmlspecialcharsbx($link)?>" class="btn-main<?=$isModal ? ' fancybox' : ''?>"<?=$isModal ? ' service="' . htmlspecialcharsbx($arItem['NAME']) . '"' : ''?>><?=$btnText !== '' ? htmlspecialcharsbx($btnText) : 'ЗАРЕЗЕРВИРОВАТЬ'?></a>
 		</div>
 	</li>
 	<?endforeach;?>

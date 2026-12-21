@@ -1,0 +1,14 @@
+/index.php: оригинал
+/bitrix/templates/eshop_bootstrap_v4/components/bitrix/news.list/fv_main_slider/template.php: оригинал
+/bitrix/templates/eshop_bootstrap_v4/footer.php: оригинал
+/bitrix/templates/eshop_bootstrap_v4/css/add_style.css: оригинал
+копии: /home/v/vvttimfx/krasnikovwine.ru/public_html/bitrix/php_interface/include/kw_gift_backup_20261221
+свойство BTN_TEXT создано, ID 95
+записан /index.php
+записан /bitrix/templates/eshop_bootstrap_v4/components/bitrix/news.list/fv_main_slider/template.php
+записан /bitrix/templates/eshop_bootstrap_v4/footer.php
+записан /bitrix/templates/eshop_bootstrap_v4/css/add_style.css
+кеш /s1/ сброшен
+OK
+
+[cleanup] 404

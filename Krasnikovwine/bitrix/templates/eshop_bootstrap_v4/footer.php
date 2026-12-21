@@ -167,7 +167,46 @@
 			</div>
 		</div>
 	</div>
-	
+
+	<!-- Sheer 21.12.2026: «Собрать подарочный набор» — кнопка слайдов главной (ссылка #modal-gift) -->
+	<div id="modal-gift" class="modal-block">
+		<div class="modal-wrap">
+			<div class="form-block">
+				<form class="js-form">
+					<input name="action" type="hidden" value="send-form"/>
+					<input name="form-name" type="hidden" value="gift"/>
+					<input name="form-title" type="hidden" value="Собрать подарочный набор"/>
+					<input name="service" type="hidden" value=""/>
+					<div class="title-form">Оставьте свои контактные данные</div>
+					<div class="descr-form">Соберём подарочный набор под Ваш бюджет — менеджер свяжется с Вами</div>
+					<div class="item-form">
+						<input name="u-name" type="text" placeholder="Имя" required="required">
+					</div>
+					<div class="item-form">
+						<input name="u-phone" type="text" placeholder="Телефон" class="input-phone" required="required">
+					</div>
+					<div class="item-form">
+						<textarea name="u-msg" placeholder="Какой набор / бюджет" style="height: 90px; padding: 14px 22px; resize: vertical;"></textarea>
+					</div>
+					<button class="btn-main" type="submit">Отправить</button>
+					<div class="checkbox">
+						<label>
+							<input type="checkbox" required="required"/>
+							<span>Я даю <a href="/soglasie/">согласие на обработку моих персональных данных</a> ООО "Красников Вайн" в целях обработки заявки. <a href="/privacy/">Политика обработки персональных данных</a></span>
+						</label>
+					</div>
+					<div class="checkbox">
+						<label>
+							<input type="checkbox"/>
+							<span>Я согласен получать от ООО "Красников Вайн" информацию об акциях, дегустациях и новых поступлениях по телефону, в SMS и мессенджерах на указанный номер.</span>
+						</label><br>
+						<span>Вы можете отозвать своё согласие, написав на почту <a href="mailto:sale@krasnikovwine.ru">sale@krasnikovwine.ru</a></span>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
 	<div id="modal-check-phone" class="modal-block">
 		<div class="modal-wrap">
 			<div class="form-block">

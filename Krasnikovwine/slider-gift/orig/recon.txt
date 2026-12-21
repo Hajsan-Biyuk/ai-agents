@@ -1,0 +1,315 @@
+== IB 5 props
+40 LINK Ссылка S active=Y
+57 MOBILE Мобильный баннер F active=Y
+IB: Слайдер code= type=news
+== IB 5 elements
+20071 | Y | sort 0 | Кавалан Классик — Согрейтесь зимой | code  | 2000x1064 /upload/iblock/a52/0phb0tm8ipvkg6l3tzed9htl5rsrxsy6.jpg | link /catalog/krepkie_napitki/viski_razdel/tayvan/kavalan_viski_tayvanskiy_odnosolodovyy_0_5_l_237/ | mob  | from  to  | prev 
+5337 | N | sort 0 | Шампанское | code shampanskoe | 2020x1060 /upload/iblock/54b/ig3z1ey596195tvwf451daczywzvyei0.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/zhaume_serra_kava_vino_igristoe_bryut_beloe_0_75_l_440/ | mob 38277 | from  to  | prev 
+20072 | Y | sort 1 | Кавалан Концертмастер — Тёплый вечер | code  | 2000x1064 /upload/iblock/794/rhv15bh1ze9it2ssotabb8jvsbil0eph.jpg | link /catalog/krepkie_napitki/viski_razdel/tayvan/kavalan_kontsertmaster_port_finish_viski_tayvan_0_5_l_237/ | mob  | from  to  | prev 
+19121 | Y | sort 1 | конфеты | code konfety | 1280x680 /upload/iblock/3fc/vsjatepkv9xfv80ve4go7rqka4m9s1hf.webp | link /catalog/bakaleya/konfety/ | mob 38337 | from  to  | prev 
+5184 | N | sort 1 | Кристаль | code kristal | 1940x1273 /upload/iblock/2e3/tzqsql0vs48ryyag4vlwpi50soqpr71n.webp | link https://krasnikovwine.ru/manufacturer/xxx | mob 38265 | from  to  | prev 
+347 | N | sort 1 | аперль | code 2 | 1024x521 /upload/iblock/2ea/f160rifcb4uq2ycw54if8bl2v2v94c1l.webp | link https://krasnikovwine.ru/catalog/likery/aperol_aperitiv_sp_nap_0_7_l_270_podolsk/ | mob  | from  to  | prev 
+19079 | Y | sort 2 | Игристые вина | code catalog/likery | 1280x680 /upload/iblock/47b/s7e86fgmkh08yq1mv0a0vf4so1d04dbp.jpg | link /catalog/likery/ | mob 43313 | from  to  | prev 
+339 | N | sort 2 | Бельстар -30 | code slayd-1 | 830x450 /upload/iblock/b1a/hfgt7wax0aaa0k1amb3tphldtlfhxo8s.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/italiya_igr/veneto_igristoe/belstar_prosekko_bryut_vino_igristoe_beloe_bryut_0_75_l_442_mbg/ | mob  | from  to  | prev 
+19337 | N | sort 4 | ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤv | code -v | 1280x680 /upload/iblock/a8c/2eruvhwnhxgiqch35p3pz7cevcrmvuu3.jpg | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/italiya_igr/veneto_igristoe/deon_prosekko_ekstra_dray_vino_igristoe_sukhoe_beloe_0_75_l_440/ | mob 43037 | from  to  | prev 
+17682 | N | sort 10 | Премиальные напитки | code premialnye-napitki | 1280x681 /upload/iblock/20a/onj07uomggkudttsgnx83rc6unnex0cn.jpg | link https://krasnikovwine.ru/catalog/vino/ | mob 21599 | from  to  | prev 
+4861 | N | sort 499 | Jaume Serra Garcia Carrion | code jaume-serra-garcia-carrion | 860x451 /upload/iblock/c45/9k7049f67gu2vhqz773enamsymbo6cfk.webp | link https://krasnikovwine.ru/search/index.php?q=jaume+serra | mob 38241 | from  to  | prev 
+19555 | Y | sort 500 | Пино Нуар | code pino-nuar | 1280x680 /upload/iblock/7ee/gpthbtt0runb43vo2uomuz4c1m5eehgy.jpg | link /catalog/shampanskoe_i_igristye_vina/rossiya/villa_di_alma_kol_fondo_pino_nuar_vino_igristoe_ekstra_bryut_rozovoe_0_75_l_4402/ | mob 44337 | from  to  | prev 
+19554 | N | sort 500 | Блаш Мираж | code blash-mirazh | 1280x680 /upload/iblock/300/qwc54lvulqt4px5s3u1owmxljk0lq13w.jpg | link https://krasnikovwine.ru/catalog/vino/rossiya_vine/krym_vine/blash_mirazh_vino_polusukhoe_beloe_0_75_l_4011/ | mob 44333 | from  to  | prev 
+19398 | Y | sort 500 | Арлетт Блендед виски купажированный | code arlett-blended-viski-kupazhirovannyy | 1280x680 /upload/iblock/7fa/s6pk47hoj9wssglrjuf8kjvua9ru1go6.jpg | link /catalog/krepkie_napitki/viski_razdel/frantsiya_whisky/arlett_blended_viski_kupazhirovannyy_0_7_l_237/ | mob 43524 | from  to  | prev 
+19302 | Y | sort 500 | Тепло в бокале | code tepo-v-bokale | 1280x680 /upload/iblock/cac/710ga2p2viq2awrjblt881ywph1rvgi4.jpg | link /catalog/vino/ | mob 42727 | from  to  | prev 
+19301 | N | sort 500 | Белое вино | code beloe-vino | 1280x680 /upload/iblock/d80/ghdenbzpejrohq9d9jjx8md3tzd00rq7.jpg | link https://krasnikovwine.ru/catalog/vino/ | mob 42721 | from  to  | prev 
+18455 | N | sort 500 | Игристое Валерий Захарьин Багрянец Победы | code igristoe-valeriy-zakharin-bagryanets-pobedy | 830x450 /upload/iblock/33a/uo4911oaedhd6d7gods11o372dihbpw0.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/rossiya/valeriy_zakharin_bagryanets_pobedy_vino_igristoe_bryut_krasnoe_v_tubuse_0_75_l_440/ | mob 38325 | from  to  | prev 
+18040 | N | sort 500 | Игристые напитки | code igristye-napitki | 1280x681 /upload/iblock/83d/exdyiz1pwfxmldwq8g3rb201dxhw2gr8.jpg | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/ | mob 21602 | from  to  | prev 
+17679 | N | sort 500 | Новые вкусы сидра | code novye-vkusy-sidra | 1280x681 /upload/iblock/52f/h5gn4ajxioemlhs2uxtdtjhklw4d52ib.jpg | link https://krasnikovwine.ru/bakaleya/slaboalkogolnaya_produktsiya/ | mob 21591 | from  to  | prev 
+16568 | N | sort 500 | Виски | code viski | 846x450 /upload/iblock/41e/h1je01wh2wdc4sn4f8jc2ao6760ek57f.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/viski_razdel/ | mob 38322 | from  to  | prev 
+16411 | Y | sort 500 | Икра | code ikra | 2499x1329 /upload/iblock/71e/jxv5z5boytsl3f63h0ktd9810f264aux.webp | link /catalog/bakaleya/ | mob 38319 | from  to  | prev 
+16289 | N | sort 500 | A.Bartel Brut Champagne | code a-bartel-brut-champagne | 900x450 /upload/iblock/034/43fo2mdw8n7vgf74f0k0rztf0fw6kox1.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/frantsiya_champagne/shampan/a_bartel_vino_igristoe_vyderzhannoe_bryut_beloe_0_75_l_440_mos_obl/ | mob 38316 | from  to  | prev 
+16288 | N | sort 500 | А. Бартель Розе | code a-bartel-roze | 900x450 /upload/iblock/a16/uax35cbyyger5ihy9458o318ox1l6y5p.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/frantsiya_champagne/shampan/a_bartel_roze_vino_igristoe_vyderzhannoe_bryut_rozovoe_0_75_l_440/ | mob 38313 | from  to  | prev 
+16287 | N | sort 500 | Грюэ Селекшн | code gryue-selekshn | 900x450 /upload/iblock/f31/cx9zsa1p2x37n5en12f610us11c2vp7o.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/frantsiya_champagne/gryue_selekshn_igristoe_vino_bryut_beloe_0_75_l_440/ | mob 38310 | from  to  | prev 
+15985 | N | sort 500 | Патеррия | code paterriya | 1600x1200 /upload/iblock/573/1fuk1qx2z1gkq983l08cy2pjsv1hrid7.webp | link https://krasnikovwine.ru/bakaleya/pashtety/ | mob 38307 | from  to  | prev 
+15984 | N | sort 500 | Бакалея | code bakaleya | 720x450 /upload/iblock/7b1/oeaxmzpi0hcnh8qpksc1og3af2voc1px.webp | link https://krasnikovwine.ru/bakaleya-catalog/ | mob 38304 | from  to  | prev 
+6914 | N | sort 500 | Жаков | code zhakov | 1920x1080 /upload/iblock/a3d/flnuomgw801xbt8z0jb91g36n1iyj91i.webp | link https://krasnikovwine.ru/manufacturer/b8f7ff305e34a79f86aac3c727f729c0 | mob 38301 | from  to  | prev 
+6877 | N | sort 500 | Сикоры | code sikory | 1920x1080 /upload/iblock/a78/0grbxy58d1lofizjhir87ekwzl8a3m2o.webp | link https://krasnikovwine.ru/manufacturer/755b5b162b5d7acddebe9c92096ccce5 | mob 38298 | from  to  | prev 
+5611 | N | sort 500 | Собер баш | code sober-bash | 1987x1080 /upload/iblock/936/gh284fmtclec237c53o3twkazpo8ssly.webp | link https://krasnikovwine.ru/catalog/vino/filter/manufacturer-is-43f0cb6b9674a7d7fabdf51403140033/apply/ | mob 38295 | from  to  | prev 
+5568 | N | sort 500 | Пиво | code pivo | 860x483 /upload/iblock/94d/d2nwf6x85m17mf227o1ql1icduuzqkaw.webp | link https://krasnikovwine.ru/catalog/slaboalkogolnaya_produktsiya/filter/strana-is-ab6ded102ea9ad64685989a9eb0c9c47-or-0c7439fa93f08e68aba08270bea02f35-or-68b071075daf5d536a61564598b32b99/apply/ | mob 38292 | from  to  | prev 
+5561 | N | sort 500 | Виски Арлетт | code viski-arlett | 1920x1080 /upload/iblock/e39/1kkt4zj53dgiy6dxf1tiisfpewfgk7tz.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/filter/manufacturer-is-30cf28ad1cd80db63111b205145dbedc/apply/ | mob 38289 | from  to  | prev 
+5528 | N | sort 500 | Лох Ломонд | code lokh-lomond | 1920x1080 /upload/iblock/c10/il10vd8jditgw12h9lo4o105z7pprqpa.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/filter/manufacturer-is-451b5947e92b4268e18b84d724ced723/apply/ | mob 38286 | from  to  | prev 
+5483 | N | sort 500 | Игристое фонте | code igristoe-fonte | 1920x1080 /upload/iblock/c52/wxty609oayj2n88qvsdgxtzua1g1st6f.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/filter/manufacturer-is-c4c94a8adbbde2062bdf04351a04a73f/apply/ | mob 38283 | from  to  | prev 
+5453 | N | sort 500 | Jack  | code jack- | 1920x1080 /upload/iblock/fe6/wu4m9chpv24tzbwig5gmsjoeksb6qcih.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/viski_razdel/ssha_whisky/dzhek_deniel_s_tennessi_viski_0_7_l_237_logistik_treyd/ | mob 38280 | from  to  | prev 
+5336 | N | sort 500 | Ликер | code liker1 | 2020x1060 /upload/iblock/904/zgs4me5i4r5jp5vhk2hnv4dvsnxz822e.webp | link https://krasnikovwine.ru/catalog/skidki/ | mob 38274 | from  to  | prev 
+5334 | N | sort 500 | Perignon | code perignon | 625x439 /upload/iblock/b4d/1k5aznyjp75t5wt0nszp3q2whpehm2l4.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/frantsiya_champagne/shampan/dom_perinon_vintazh_2012_igristoe_vino_bryut_beloe_0_75_l_p_u_440/ | mob 38271 | from  to  | prev 
+5277 | N | sort 500 | Моэт | code moet | 1068x471 /upload/iblock/84f/50p0kxjisms1m7h50s2xrwxaqapsatoc.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/filter/manufacturer-is-60923a364c4dd3d916e181a597393097/apply/ | mob 38268 | from  to  | prev 
+5160 | N | sort 500 | Мартини Асти | code martini-asti | 1000x641 /upload/iblock/097/71rqwdx56yvgfzj0rk6oh1w77vlf3rbb.jpeg | link https://krasnikovwine.ru/catalog/net_v_nalichii/martini_asti_vino_igristoe_0_75_l_440/ | mob 10003 | from  to  | prev 
+5061 | N | sort 500 | Сикоры вино | code sikory-vino | 1920x1080 /upload/iblock/483/s126fz7ducd3tsiwdjrb4maox8e45y2i.webp | link https://krasnikovwine.ru/search/index.php?q=%D1%81%D0%B8%D0%BA%D0%BE%D1%80%D1%8B | mob 38262 | from  to  | prev 
+5060 | N | sort 500 | Абрау Дюрсо | code abrau-dyurso | 1024x681 /upload/iblock/64c/ncqr8nnma4dacusb5duu3clp8fw4tybf.webp | link https://krasnikovwine.ru/search/index.php?q=%D0%B0%D0%B1%D1%80%D0%B0%D1%83 | mob 38259 | from  to  | prev 
+5058 | N | sort 500 | Корона Экстра пиво (Corona Extra) | code korona-ekstra-pivo-corona-extra | 860x572 /upload/iblock/0ac/ijkbbvzr7vfxr88uu4b3559l11gr9bj7.webp | link https://krasnikovwine.ru/catalog/slaboalkogolnaya_produktsiya/pivo/pivo_meksiki/korona_ekstra_pivnoy_napitok_svetlyy_0_355_l_520_diskaunter/ | mob 38256 | from  to  | prev 
+4948 | N | sort 500 | Triple sec LUXARDO | code triple-sec-luxardo | 2672x1604 /upload/iblock/160/8p1w22vlkfx49j65x2p9bhpa8cqz2mt7.webp | link https://krasnikovwine.ru/catalog/likery/lyuksardo_triplum_tripl_sek_oranzh_liker_krepkiy_0_75_l_21213/ | mob 38253 | from  to  | prev 
+4921 | N | sort 500 | Дегустация 16.08.2022 | code degustatsiya-16-08-2022 | 2596x1468 /upload/iblock/b7d/ruhlbep1zcvdpzs0uw60fgtxa1f11a69.webp | link https://krasnikovwine.ru/events/ | mob 38250 | from  to  | prev 
+4893 | N | sort 500 | Drappier | code drappier | 1280x720 /upload/iblock/bd2/87kfmm3y4g82jzx4euzm6lgh7mm9eysd.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/frantsiya_champagne/shampan/drape_kart_d_or_shampanskoe_bryut_beloe_0_75_l_452/ | mob 38247 | from  to  | prev 
+4862 | N | sort 500 | Tullibardin whisky | code tullibardin-whisky | 1755x1000 /upload/iblock/fb3/5rezr745nzsr6ifjjicxu6pgr87k3kln.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/filter/manufacturer-is-8508d596d602afedbdc1e35e349381fb/apply/ | mob 38244 | from  to  | prev 
+4782 | N | sort 500 | Вина Никиты Абалихина | code vina-nikity-abalikhina | 8136x4328 /upload/iblock/d98/q4v1bflfyn47tajvisgie121p749374r.webp | link https://krasnikovwine.ru/search/index.php?q=%D0%B0%D0%B1%D0%B0%D0%BB%D0%B8%D1%85%D0%B8%D0%BD | mob 38238 | from  to  | prev 
+4769 | N | sort 500 | Сидр и пиво от Try Wild | code sidr-i-pivo-ot-try-wild | 5000x3333 /upload/iblock/309/k04oa23t12bme0z1s2atvapcgpqtk54t.jpeg | link https://krasnikovwine.ru/catalog/sidr_i_pivo/ | mob 7353 | from  to  | prev 
+4588 | N | sort 500 | Натуральное вино  | code naturalnoe-vino- | 2048x1421 /upload/iblock/344/av31nhgwfod2w0fk11fataew2q66ctbr.webp | link https://krasnikovwine.ru/catalog/vino/ispaniya_vino/kataloniya_vino/fanni_adams_kalcheral_dayvyershn_vino_stolovoe_sukhoe_beloe_0_75_l_403/ | mob 38235 | from  to  | prev 
+4587 | N | sort 500 | 14 февраля | code 14-fevralya | 2048x1365 /upload/iblock/eaf/uhqdakn1ca8m7q7utrq56ttbwxuhk17a.webp | link https://krasnikovwine.ru/catalog/shampanskoe_i_igristye_vina/belstar_prosekko_bryut_vino_igristoe_beloe_bryut_0_75_l_442_mbg/ | mob 38232 | from  to  | prev 
+4554 | N | sort 500 | Макаллан  | code makallan- | 860x573 /upload/iblock/ac7/8viqafy3fpdg1w54cxkhyxcr57od0pv6.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/viski_razdel/shotlandiya/filter/manufacturer-is-2fc89b00c4383fca1f0f656053128415/apply/ | mob 38229 | from  to  | prev 
+4420 | N | sort 500 | Jim Beam | code jim-beam | 2020x1060 /upload/iblock/daf/offe72h2tf9d4134tumtyigkqj7b02o6.webp | link https://krasnikovwine.ru/manufacturer/ad0aa46411697a4d7093433808325c70 | mob 38226 | from  to  | prev 
+4419 | N | sort 500 | Водка чистые росы | code vodka-chistye-rosy | 2020x1060 /upload/iblock/0ac/617q8sfcb9ad2myxnjoxpujrn579y84e.webp | link https://krasnikovwine.ru/manufacturer/ff2b2faa4fdb6bb5e7fad6612b4e70bc | mob 38224 | from  to  | prev 
+4418 | N | sort 500 | Spey | code spey | 2020x1060 /upload/iblock/02f/1o14vkp2bxdznzh4gqcuviojvxyfa8u6.webp | link https://krasnikovwine.ru/manufacturer/e2f4720b81e285dcaaaeaf06960aefd4 | mob 38222 | from  to  | prev 
+4346 | N | sort 500 | Дегустация вина 23  октябрья 2021 | code degustatsiya-vina-24-sentyabra-2021 | 1872x1108 /upload/iblock/04f/flpn7yd3ddzs8jhg5p2shq46ik885toe.webp | link https://krasnikovwine.ru/events/#modal-subscribe | mob 38220 | from  to  | prev 
+4281 | N | sort 500 | Нирвана | code nirvana | 2020x1060 /upload/iblock/25e/0v5quuy3rkw8b86cc05shj9685esyeep.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/viski_razdel/indiya/nirvana_viski_indiyskiy_odnosolodovyy_0_7_l_237/ | mob 38217 | from  to  | prev 
+4280 | N | sort 500 | Инама | code inama | 2020x1060 /upload/iblock/f31/5f2rvvcdpsn50271cxqdfe3o8fzbl47g.webp | link https://krasnikovwine.ru/manufacturer/6264bc8a573e54ef5320574a34a2c44a | mob 38214 | from  to  | prev 
+4279 | N | sort 500 | Каттос | code kattos | 2020x1060 /upload/iblock/4b6/c6t1q732r17uyhh7ygv8o675rkac7l5w.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/viski_razdel/shotlandiya/katto_s_viski_shotlandskiy_kupazhirovannyy_1_l_237/ | mob 38211 | from  to  | prev 
+4266 | N | sort 500 | Коньяк | code konyak | 2020x1060 /upload/iblock/9a9/4km1b84y1s2l8rcq3z10leri0stcs2fc.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/konyak_/filter/manufacturer-is-cfe66e45f079e804d248abaffc6259ab/apply/ | mob 38208 | from  to  | prev 
+4255 | N | sort 500 | Виски Италия | code viski-italiya | 2020x1060 /upload/iblock/ced/fib6cuyw2ezxssiz1bjy8cnr4zcj1ft4.webp | link https://krasnikovwine.ru/catalog/krepkie_napitki/viski_razdel/italiya_whisky/ | mob 38206 | from  to  | prev 
+4230 | N | sort 500 | Di Leonardo | code di-leonardo | 2020x1060 /upload/iblock/281/59304p7zui597jtl6d9a2cfrgv0kz0f8.webp | link https://krasnikovwine.ru/catalog/vino/filter/strana-is-7f3bc5f044e0b1c1c3250ebafb53f68a/manufacturer-is-b0e00684f26b73c75d48f6762d7b6870/apply/ | mob 38204 | from  to  | prev 
+4196 | N | sort 500 | Поступление бокалов | code postuplenie-bokalov | 1024x804 /upload/iblock/acb/kgeqny6wfxbmpfvxw6yksf86f6vftrai.webp | link https://krasnikovwine.ru/bakaleya/posuda_i_aksessuary_dlya_vina/ | mob  | from  to  | prev 
+4195 | N | sort 500 | Cattos | code cattos | 1440x900 /upload/iblock/906/02yjvsnsu4zg4144z6bb6rkj0jmxowiz.webp | link https://krasnikovwine.ru/search/index.php?q=%D0%BA%D0%B0%D1%82%D1%82%D0%BE | mob 38199 | from  to  | prev 
+19080 | Y | sort 510 | Паштет | code pashtet | 2499x1329 /upload/iblock/e70/h17eznjmc4altyr0yj54yt1ubvjxliih.webp | link /catalog/bakaleya/pashtety/ | mob 38334 | from  to  | prev 
+== index.php
+md5 70fb493cfe01fab320660656390d4ee5
+�агазинов в Крыму</h1>
+</div>
+<div class="billbord">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8">
+				 <?$APPLICATION->IncludeComponent(
+	"bitrix:news.list",
+	"fv_main_slider",
+	Array(
+		"KW_DEVICE" => (new \Bitrix\Conversion\Internals\MobileDetect)->isMobile() ? "mobile" : "desktop", // шаблон берёт картинку по устройству — свой кеш на тип
+		"IBLOCK_ID" => "5",
+		"IBLOCK_TYPE" => "news",
+		"NEWS_COUNT" => "10",
+		"PROPERTY_CODE" => array("LINK"),
+		"SET_BROWSER_TITLE" => "N",
+		"SET_TITLE" => "N",
+		"SORT_BY1" => "SORT",
+		"SORT_ORDER1" => "ASC"
+	),
+$component
+);?>
+			</div>
+			<div class="col-lg-4 billbord__right">
+				<div class="banner banner_1">
+					 <?$APPLICATION->IncludeComponent(
+	"bitrix:main.include",
+	"",
+	Array(
+		"AREA_FILE_SHOW" => "file",
+		"PATH" => SITE_DIR."include/main/banner_1.php"
+	),
+Array(
+	'ACTIVE_COMPONENT' => 'N'
+)
+);?>
+				</div>
+				<div class="banner banner_2">
+					 <?$APPLICATION->IncludeComponent(
+	"bitrix:main.include",
+	"",
+	Array(
+		"AREA_FILE_SHOW" => "file",
+		"PATH" => SITE_DIR."include/main/banner_2.php"
+	)
+);?>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="products">
+	<div class="container">
+		<div class="tabs">
+			<div class="tabs__item">
+ <a href="#tab1">Акции месяца</a>
+			</div>
+			<div class="tabs__item">
+ <a href="#tab2">Местные вина</a>
+			</div>
+			<div class="tabs__item active">
+ <a href="#tab3">Европейские вина</a>
+			</div>
+			<div class="tabs__item">
+ <a href="#tab4">Крепкие напитки</a>
+			</div>
+			<div class="tabs__item">
+ <a href="#tab5">Бестселлеры</a>
+			</div>
+			<div class="tabs__circle">
+			</div>
+		</div>
+		<div class="tab-container">
+			<div class="tab-pane" id="tab1">
+				 <?
+				$arrFilter['SECTION_CODE'] = array('aktsii_mesyatsa');
+				$APPLICATION->IncludeComponent(
+					"bitrix:catalog.section",
+					"fv_sliders",
+					$_catalog_param,
+					$component
+				);
+			?>
+			</div>
+			<div class="tab-pane" id="tab2">
+				 <?
+				$arrFilter['SECTION_CODE'] = array('mestnye_vina');
+				$APPLICATION->IncludeComponent(
+					"bitrix:catalog.section",
+					"fv_sliders",
+					$_catalog_param,
+					$component
+				);
+			?>
+			</div>
+			<div class="tab-pane active" id="tab3">
+				 <?
+				$arrFilter['SECTION_CODE'] = array('evropeyskie_vina');
+				$APPLICATION->IncludeComponent(
+					"bitrix:catalog.section",
+					"fv_sliders",
+					$_catalog_param,
+		
+== ajax.php
+md5 2eb7d8218ab8d6b9fab797fc0e2e8e7c len 3735
+<?php
+define("NO_KEEP_STATISTIC", true); // Не собираем стату по действиям AJAX
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
+if(isset($_REQUEST['action']) && !empty($_REQUEST['action'])){
+	switch($_REQUEST['action']){
+		case 'send-form':
+			header("Content-type: application/json; charset=utf-8");
+			echo sendForm($_REQUEST['param']);
+		break;
+		case 'check-phone':
+			header("Content-type: application/json; charset=utf-8");
+			echo checkPhone($_REQUEST);
+		break;
+		case 'check-phone-code':
+			header("Content-type: application/json; charset=utf-8");
+			echo checkPhoneCode($_REQUEST);
+		break;
+	}
+}
+
+function checkPhoneCode($param){
+	$reply = array(
+		'status' => 'error',//success
+		'fields' => array(),
+		'msg' => '',
+	);
+	
+	if(isset($param['usr_code']) && !empty($param['usr_code'])){
+		if($param['usr_code'] == $_SESSION['UF_SMS_CODE']){
+			$reply['status'] = 'success';
+		}
+		else{
+			$reply['msg'] = 'Неверный код';
+		}
+	}
+	
+	return json_encode($reply);
+}
+
+function checkPhone($param){
+	$reply = array(
+		'status' => 'error',//success
+		'fields' => array(),
+		'msg' => '',
+	);
+	
+	$phone = strip_tags(trim($param['usr_tel']));
+	$phone = preg_replace("/[^0-9]/", '', $phone);
+	$phone = preg_replace('/^8/', '7', $phone);
+	
+	$reply['phone'] = $phone;
+	
+	if(!empty($phone) && strlen($phone) == 11){
+		if(strtotime($_SESSION['UF_SMS_CODE_TIME']) < strtotime('-2 minutes')){
+			$SMS_CODE = random_number(5);
+			$_SESSION['UF_SMS_CODE'] = $SMS_CODE;
+			$_SESSION['UF_SMS_CODE_TIME'] = date('d.m.Y H:i:s');
+			send_sms(['to' => $phone, 'sms' => 'Номер заказа: ' . $SMS_CODE]);
+			$reply['status'] = 'success';
+			$reply['msg'] = 'Одноразовый пароль отправлен';// . (strtotime('0 minutes') - strtotime($_SESSION['UF_SMS_CODE_TIME'])) . ' сек.';
+		}
+		else{
+			$reply['status'] = 'success';
+			$reply['msg'] = 'Одноразовый пароль отправлен';// . (strtotime('0 minutes') - strtotime($_SESSION['UF_SMS_CODE_TIME'])) . ' сек.';
+		}
+	}
+	else{
+		$reply['msg'] = 'Неверный телефон';
+	}
+	
+	return json_encode($reply);
+}
+
+function sendForm($param){
+	$form_param = array();
+	foreach($param as $elem){
+		$form_param[$elem['name']] = $elem['value'];
+	}
+	
+	$reply = array(
+		'status' => 'success',//error
+		'fields' => array(),
+		'msg' => 'Ваше сообщение успешно отправлено',
+		//'param' => $form_param,
+	);
+	switch($form_param['form-name']){
+		// case 'consult':
+			// //$phone = \Bitrix\Main\UserPhoneAuthTable::normalizePhoneNumber($form_param['your-tel']);
+			// if(empty($form_param['u-phone'])){
+				// $reply['status'] = 'error';
+				// $reply['fields'][] = 'your-tel';
+				// $reply['msg'] = 'error your tel';
+			// }
+			// else{
+				// $reply['status'] = 'success';
+			// }
+		// break;
+	}
+	
+	if($reply['status'] == 'success'){
+		$form_title = $form_param['form-title'];
+		if (class_exists('KwTg')) KwTg::form($form_title, $form_param); // Sheer 16.12.2026: заявка → Telegram
+		unset($form_param['action']);
+		unset($form_param['form-name']);
+		unset($form_param['form-title']);
+		unset($form_param['g-recaptcha-response']);
+		
+		\Bitrix\Main\Mail\Event::send(array(
+			"EVENT_NAME" => "SEND_FORM",
+			"LID" => "s1",
+			"C_FIELDS" => array(
+				'EMAIL' => COption::GetOptionString("main", "email_from"),
+				'TITLE' => $form_title,
+				'FIELDS' => implode('<br> ', $form_param),
+			),
+		));
+	}
+	
+	return json_encode($reply);
+	
+}
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_after.php");
+?>
+== md5
+footer.php 493c1ec89dd1c2e16de0ffb3aa53aff2 14457 2026-12-16 15:02
+header.php 7960da05b3f3f3050be5975d502f5816 15272 2026-12-16 15:02
+js/common.js 795301c8a07393278a6a74ad5eb82b09 10160 2026-12-16 16:27
+js/app.js 188cd4e6950f2c1c989e8ab4d9499c6c 9488 2026-12-16 15:02
+components/bitrix/news.list/fv_main_slider/template.php cee8e9b081e58870a8f5ed44791ac9b6 1491 2022-05-13 13:55
+template_styles.css 01db3a9cd80d787f1bc7a81cd16200e5 8858 2025-01-29 15:18
+styles.css d41d8cd98f00b204e9800998ecf8427e 0 2024-08-30 15:50
+== css with slider-billbord
+/bitrix/templates/eshop_bootstrap_v4/css/add_style.css 3d6533518d644cc91c954524b213756e 10593
+/bitrix/templates/eshop_bootstrap_v4/css/main.css 7d747f57ba1861411714007fec7d2cfa 61371
+/bitrix/templates/eshop_bootstrap_v4/css/media.css 0deab0deb9f6248c935e038d97cf3cdd 30766
+/bitrix/templates/eshop_bootstrap_v4/components/bitrix/news.list/fv_main_slider/template.php cee8e9b081e58870a8f5ed44791ac9b6 1491
+
+[cleanup] 404
