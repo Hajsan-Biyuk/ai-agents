@@ -150,6 +150,9 @@ class TZ_Messages {
 			'your-message' => 'Сообщение',
 			'your-subject' => 'Тема',
 			'your-title' => 'Услуга / страница',
+			'branch' => 'Филиал',
+			'doctor' => 'Врач',
+			'service' => 'Услуга',
 			'your-rezult' => 'Квиз',
 			'url-adress' => 'Страница',
 		);
