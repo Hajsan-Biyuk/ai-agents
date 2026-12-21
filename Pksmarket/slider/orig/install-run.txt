@@ -1,0 +1,12 @@
+ny27-vygoda created ID 1296
+ny27-dostavka created ID 1297
+ny27-assortiment created ID 1298
+old 1241 -> N: ok
+old 1242 -> N: ok
+old 1243 -> N: ok
+tmp dir removed: yes
+ACTIVE 1296 sort=1 "НГ-2027 Выгода" IMG=/upload/iblock/d32/sbrj9f8xfm5whzo7ikf0ituy6b37uqpq.png 2560x688 IMG_MOB=/upload/iblock/b6b/pquyum5ttuoyqgid2bmlu51e3d5rzdm4.png 1290x1590 btn="Узнать цены" /catalog/ region=768,760,763
+ACTIVE 1297 sort=2 "НГ-2027 Доставка" IMG=/upload/iblock/3b7/juuznhqkobn06h8hhqw1lpgpzm2pv1z2.png 2560x688 IMG_MOB=/upload/iblock/526/d8csvx3nnv9y10py8mw74reqhjutxbdo.png 1290x1590 btn="Рассчитать доставку" /delivery/ region=768,760,763
+ACTIVE 1298 sort=3 "НГ-2027 Ассортимент" IMG=/upload/iblock/c0e/p3dznxaz338l2hojmbvfrzecdvq7eh8r.png 2560x688 IMG_MOB=/upload/iblock/88d/ssn9e677o0ubqjn36nd25yy8wyln7yqh.png 1290x1590 btn="Выбрать материалы" /catalog/ region=768,760,763
+
+[cleanup] 404

@@ -1,0 +1,103 @@
+EL 1241 [Y] sort=1 code= sect= "поставка"
+  IMG=1735 /upload/iblock/6f6/z48nacrms7tltsaga2onu481x4mvjd7h.png 1280x344 102K
+  IMG_MOB=1736 /upload/iblock/854/byhuq5o9djveo2fqnw36g68ipemnh0uy.png 645x795 630K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["760","763","768"]
+EL 1242 [Y] sort=2 code= sect= "строителям"
+  IMG=1737 /upload/iblock/500/njj65hbyerq8bkzccorawesbld76n6xt.png 1280x344 105K
+  IMG_MOB=1738 /upload/iblock/8d0/4dk6jap8xodv8vxhbj3f8tpk108y2n23.png 645x795 606K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["760","763","768"]
+EL 1243 [Y] sort=3 code= sect= "доставка"
+  IMG=1739 /upload/iblock/607/e7g0kww6e13qwbp2vd9idn3o2bjrqlbx.png 1280x344 85K
+  IMG_MOB=1740 /upload/iblock/7b5/a5is8oy3nyz4by2bwhs9dsum3hp61y03.png 645x795 429K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["760","763","768"]
+EL 326 [N] sort=500 code= sect= "ВК Блок газобетон универсальный город"
+  IMG=1082 /upload/iblock/b12/rh6munw0g3efa503wtjiylbmnwlgac8p.png 2340x555 761K
+  IMG_MOB=1075 /upload/iblock/48c/llk7zdpbnzbks9k8lgxi4ft9osp54fq7.png 645x795 335K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["761","771","765","767","766","770"]
+EL 1013 [N] sort=500 code= sect= "Гибкая черепица Краснодар"
+  IMG=1650 /upload/iblock/396/primik2svovfcrh0s56u8y5xvufhsr2l.png 2340x630 1397K
+  IMG_MOB=1651 /upload/iblock/d5c/73n3d21ogdjwis5dq0lhldgyle93aoc3.png 648x800 507K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["768","773","769","772"]
+EL 1014 [N] sort=500 code= sect= "Утеплитель Краснодар"
+  IMG=1652 /upload/iblock/127/oq6xmyf2mgcf0i8j0h2ykgadv97zvs97.png 2340x630 432K
+  IMG_MOB=1653 /upload/iblock/ad1/q7zjzky81ixzrakxhhkyocwxh2bauuyv.png 648x800 316K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["768","773","769","772"]
+EL 1015 [N] sort=500 code= sect= "Крым ОСБ"
+  IMG=1660 /upload/iblock/a84/nek2afoze3rpl31lhj0dg43axccoxotb.png 2344x632 1704K
+  IMG_MOB=1661 /upload/iblock/a3d/5gp0zm3q73svvrw58es1gzy0vo97hdzg.png 648x800 378K
+  BTN_TITLE=Все акции
+  BTN_LINK=/sales/
+  REGION=["760","762"]
+EL 1016 [N] sort=500 code= sect= "Техниколь Крым"
+  IMG=1658 /upload/iblock/5e0/5fuh1lwxri6l2c82pb4487kf93pg011b.png 2344x632 875K
+  IMG_MOB=1659 /upload/iblock/756/0db699nvmyz89d3nh9wmqs2ut5p2oron.png 648x800 376K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["760","762"]
+EL 1017 [N] sort=500 code= sect= "Крым Церезит"
+  IMG=1656 /upload/iblock/2a1/6ro5bem18bqzr2381777puf3iqus0bx4.png 2344x632 1522K
+  IMG_MOB=1657 /upload/iblock/ce9/3qt9qxpz1hyzo4kffbzngh12z0ha222k.png 648x800 586K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["760","762"]
+EL 1018 [N] sort=500 code= sect= "ОСБ Мариуполь"
+  IMG=1662 /upload/iblock/4a1/ttyzai2q99u62tz83p6rfbc35corfro7.png 2344x632 1269K
+  IMG_MOB=1663 /upload/iblock/bb1/nthljkn2e160bqf233gv4803u3v038ot.png 648x800 549K
+  BTN_TITLE=Все акции
+  BTN_LINK=/sales/
+  REGION=["763","764"]
+EL 1019 [N] sort=500 code= sect= "Шифер Мариуполь"
+  IMG=1664 /upload/iblock/582/sf35h9k9l9685jvo54x2zcil0mynaynv.png 2344x632 1615K
+  IMG_MOB=1665 /upload/iblock/a64/z4k5flk1xtwkkvr2tthr2y5kuflga1jw.png 648x800 457K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["763","764"]
+EL 1202 [N] sort=500 code= sect= "Газоблок Мариуполь"
+  IMG=1666 /upload/iblock/c06/i5h4yctj0z8h367s9vo9bgjvxhazik0t.png 2344x632 938K
+  IMG_MOB=1667 /upload/iblock/ea7/j62yxgsfxlvijn71ifuyc7qxjpptg1ad.png 648x800 396K
+  BTN_TITLE=Перейти в каталог
+  BTN_LINK=/catalog/
+  REGION=["763","764"]
+EL 777 [N] sort=600 code= sect= "ОСБ Краснодар"
+  IMG=1654 /upload/iblock/131/t56oypcqrk4zandooz1jvcpp91eixt7d.png 2172x724 1889K
+  IMG_MOB=1655 /upload/iblock/451/kuuseh99kg5osxlrb2yag61243s2efxd.png 648x800 444K
+  BTN_TITLE=Все акции
+  BTN_LINK=/sales/
+  REGION=["768","773","769","772"]
+
+isMobile: /var/www/u3460603/data/www/pksmarket.ru/local/php_interface/init.php:216
+function isMobile(){
+	$detect = new MobileDetect;
+	return $detect->isMobile();
+}
+
+getCurrentCityInfo: /var/www/u3460603/data/www/pksmarket.ru/local/php_interface/init.php:343
+function getCurrentCityInfo(){
+	CModule::IncludeModule('iblock');
+	$cities = [];
+	$res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', '=CODE' => $_SESSION['CITIES_SLUG']], false, false, ['*', 'PROPERTY_TAGS', 'PROPERTY_LINK', 'PROPERTY_PRICE_ID']);
+	if($city = $res->GetNext()){
+		if($city['CODE'] == 'not_city') $city['NAME'] = $_SESSION['USER_SELECTED_CITY_NAME'];
+		return $city;
+	}
+}
+
+== /include/main-section-billbord.php: IBLOCK 4? Y main_slider? N
+
+== /include/sales-billbord.php: IBLOCK 4? N main_slider? N
+
+== /include/section-delivery-billbord.php: IBLOCK 4? N main_slider? N
+
+[cleanup] 404
