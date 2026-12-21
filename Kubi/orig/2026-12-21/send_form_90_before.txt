@@ -1,0 +1,21 @@
+TPL	{"ID":"90","EVENT_NAME":"SEND_FORM","ACTIVE":"Y","EMAIL_FROM":"#DEFAULT_EMAIL_FROM#","EMAIL_TO":"info@kub1000.ru","SUBJECT":"#SITE_NAME#: #TITLE#","BODY_TYPE":"html","BCC":"#BCC#","REPLY_TO":"","CC":""}
+TPL_MD5_MESSAGE	2fe4884d67a483df56af2efc391d3660
+MAIL ajax.php (send)	To=info@kub1000.ru	BCC=vorontsova@attikarus.ru	From=sales@kub1000.ru
+MAIL ajax.php (file)	To=info@kub1000.ru	BCC=-	From=sales@kub1000.ru
+MAIL ajaxbuy.php	To=info@kub1000.ru	BCC=vorontsova@attikarus.ru, info@attikarus.ru, Web-Sheer@yandex.ru,vorontsova@attikarus.ru	From=sales@kub1000.ru
+MAIL ajaxnew.php	To=info@kub1000.ru	BCC=haritonova@attikarus.ru,vorontsova@attikarus.ru	From=sales@kub1000.ru
+SEND_FORM_TPL	90	Y	TO=info@kub1000.ru	BCC=#BCC#
+OPT	all_bcc=vorontsova@attikarus.ru
+EVENT	49	2026-12-17 13:45:20	2026-12-17 13:45:21	ok=Y	dup=Y	Обратная связь	
+EVENT	48	2026-12-16 16:41:04	2026-12-16 16:41:04	ok=Y	dup=Y	Обратная связь	
+EVENT	47	2026-12-15 06:33:20	2026-12-15 06:33:20	ok=Y	dup=Y	Подписаться на новости	
+EVENT	46	2026-12-15 06:33:17	2026-12-15 06:33:17	ok=Y	dup=Y	Заказать образец	
+EVENT	45	2026-12-13 03:12:38	2026-12-13 03:12:38	ok=Y	dup=Y	Подписаться на новости	
+EVENT	44	2026-12-13 03:12:34	2026-12-13 03:12:35	ok=Y	dup=Y	Заказать образец	
+EVENT	43	2026-12-10 07:59:48	2026-12-10 07:59:48	ok=Y	dup=Y	Подписаться на новости	
+EVENT	42	2026-12-10 07:59:45	2026-12-10 07:59:45	ok=Y	dup=Y	Заказать образец	
+EVENT	41	2026-12-09 16:32:35	2026-12-09 16:32:35	ok=Y	dup=Y	Обратная связь	
+EVENT	40	2026-12-09 14:17:17	2026-12-09 14:17:17	ok=Y	dup=Y	Обратная связь	
+EVENT	39	2026-12-09 09:02:39	2026-12-09 09:02:39	ok=Y	dup=Y	Обратная связь	
+EVENT	38	2026-12-08 12:14:36	2026-12-08 12:14:36	ok=Y	dup=Y	Подписаться на новости	
+
