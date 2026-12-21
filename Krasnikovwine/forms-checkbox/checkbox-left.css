@@ -1,0 +1,22 @@
+
+/* Sheer 21.12.2026: галочки согласия во всех формах — квадратик слева от текста (как у большой формы «О компании» на компьютере), а не под узкой колонкой текста */
+.form-block .checkbox {
+	max-width: 100%;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+.form-block .checkbox label span {
+	padding: 0 0 0 30px;
+}
+.form-block .checkbox label span:before,
+.form-block .checkbox label span:after {
+	top: 0;
+	right: auto;
+	bottom: auto;
+	left: 0;
+	margin: 0;
+}
+.form-block .checkbox > span {
+	display: block;
+	padding-left: 30px;
+}
