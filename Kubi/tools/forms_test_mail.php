@@ -1,6 +1,6 @@
 <?php
 // разовый: тестовый gmail в скрытую копию шаблона SEND_FORM #90 (одно письмо, без дублей all_bcc).
-// без go — только чтение; go=add — BCC "#BCC#" → "#BCC#, TEST_TO"; go=del — обратно "#BCC#".
+// без go — только чтение; go=add — BCC "#BCC#" → BCC_TEST; go=del — обратно "#BCC#".
 // ключ __KEY__ подставляет загрузчик, файл на сервере живёт секунды.
 define("NO_KEEP_STATISTIC", true);
 define("NOT_CHECK_PERMISSIONS", true);
@@ -23,7 +23,8 @@ use Bitrix\Main\Config\Option;
 
 const TPL_ID = 90;
 const BCC_ORIG = "#BCC#";
-const BCC_TEST = "#BCC#, iammai0105@gmail.com";
+const BCC_GMAIL = "#BCC#, iammai0105@gmail.com"; // 21.12, первый тест — только gmail
+const BCC_TEST = "#BCC#, iammai0105@gmail.com, Web-Sheer@yandex.ru";
 
 function tpl()
 {
@@ -47,11 +48,12 @@ function compiled($m, $bcc, $dup)
     $h = $c->getMailHeaders();
     return "To=" . $c->getMailTo() . "\tBCC=" . ($h["BCC"] ?? "-") . "\tFrom=" . ($h["From"] ?? "-");
 }
-function setBcc($from, $to)
+function setBcc(array $froms, $to)
 {
     $m = tpl();
-    if ($m["BCC"] !== $from) {
-        return "SKIP BCC is '{$m["BCC"]}', expected '$from'";
+    $from = $m["BCC"];
+    if (!in_array($from, $froms, true)) {
+        return "SKIP BCC is '$from', expected one of: " . implode(" | ", $froms);
     }
     $em = new CEventMessage();
     return $em->Update(TPL_ID, ["BCC" => $to]) ? "UPDATED BCC '$from' -> '$to'" : "ERROR {$em->LAST_ERROR}";
@@ -59,9 +61,9 @@ function setBcc($from, $to)
 
 $go = (string) ($_GET["go"] ?? "");
 if ($go === "add") {
-    echo setBcc(BCC_ORIG, BCC_TEST), "\n";
+    echo setBcc([BCC_ORIG, BCC_GMAIL], BCC_TEST), "\n";
 } elseif ($go === "del") {
-    echo setBcc(BCC_TEST, BCC_ORIG), "\n";
+    echo setBcc([BCC_TEST, BCC_GMAIL], BCC_ORIG), "\n";
 }
 
 $m = tpl();
