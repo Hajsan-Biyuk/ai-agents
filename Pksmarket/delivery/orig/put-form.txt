@@ -1,0 +1,12 @@
+{
+  "operation_id": "20261221-114343-3c3ce631",
+  "path": "/include/forms/delivery-cost.php",
+  "hash_before": null,
+  "hash_after": "7d0396228068e4a547a5bc556e17dbea4c8745a4840dc19c1d6eeb80ac918110",
+  "rollback_hint": "Для отката выполните file-patch с content_before из change.get или history",
+  "risk": {
+    "level": "low",
+    "reasons": [],
+    "should_warn": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "operation_id": "20261221-114353-f4676229",
+  "path": "/include/section-delivery-billbord.php",
+  "hash_before": "095b6e3c04c962ab6780381f14a9211eabbb621306f2cb86db10521d3d0d54b0",
+  "hash_after": "8ec18340779cdd4995db15c69a3af12d68b35ac78ec0b105a602fb7e86f2256d",
+  "rollback_hint": "Для отката выполните file-patch с content_before из change.get или history",
+  "risk": {
+    "level": "medium",
+    "reasons": [
+      "Большая правка: изменено ~57% содержимого"
+    ],
+    "should_warn": false
+  }
+}
