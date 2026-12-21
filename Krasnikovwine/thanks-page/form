@@ -1,0 +1,24 @@
+{
+ "page": "/",
+ "formSel": ".fv-main-form",
+ "reply": "fake-ok",
+ "local": true,
+ "startUrl": "https://krasnikovwine.ru/?kwchk=1797847131240",
+ "ajax": [
+  {
+   "method": "POST",
+   "urlLen": 46,
+   "urlHasPhone": false,
+   "body": "action=send-form&param[0][name]=action&param[0][value]=send-form&param[1][name]=form-name&param[1][value]=consult&param[2][name]=form-title&param[2][value]=Получить+бесплатную+консультацию+сомелье&param[3][name]=u-name&param[3][value]=ТЕСТ+Sheer+—+не+обрабатывать&param[4][name]=u-phone&param[4][value]=+7+(978)+000-00-00&param[5][name]=g-recaptcha-response&param[5][value]=0cAIVhkDGBhIJW0u-_EmyLqO69"
+  }
+ ],
+ "end": {
+  "url": "https://krasnikovwine.ru/spasibo/",
+  "h1": "Спасибо!",
+  "sub": "Ваша заявка отправлена",
+  "back": "https://krasnikovwine.ru/?kwchk=1797847131240",
+  "backText": "Вернуться назад",
+  "msg": ""
+ },
+ "errors": []
+}

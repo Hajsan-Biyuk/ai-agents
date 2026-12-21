@@ -638,3 +638,22 @@ input.min-price, input.max-price{
 	display: block;
 	padding-left: 30px;
 }
+
+/* Sheer 21.12.2026: страница «Спасибо» (/spasibo/) — кнопки в ряд, на телефоне во всю ширину */
+.kw-thanks .store-block {
+	margin-top: 20px;
+}
+.kw-thanks .store-block a {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+.kw-thanks__btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+@media only screen and (max-width: 480px) {
+	.kw-thanks__btns .btn-main {
+		width: 100%;
+	}
+}

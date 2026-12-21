@@ -1,0 +1,266 @@
+== ajax.php md5 2eb7d8218ab8d6b9fab797fc0e2e8e7c
+<?php
+define("NO_KEEP_STATISTIC", true); // Не собираем стату по действиям AJAX
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
+if(isset($_REQUEST['action']) && !empty($_REQUEST['action'])){
+	switch($_REQUEST['action']){
+		case 'send-form':
+			header("Content-type: application/json; charset=utf-8");
+			echo sendForm($_REQUEST['param']);
+		break;
+		case 'check-phone':
+			header("Content-type: application/json; charset=utf-8");
+			echo checkPhone($_REQUEST);
+		break;
+		case 'check-phone-code':
+			header("Content-type: application/json; charset=utf-8");
+			echo checkPhoneCode($_REQUEST);
+		break;
+	}
+}
+
+function checkPhoneCode($param){
+	$reply = array(
+		'status' => 'error',//success
+		'fields' => array(),
+		'msg' => '',
+	);
+	
+	if(isset($param['usr_code']) && !empty($param['usr_code'])){
+		if($param['usr_code'] == $_SESSION['UF_SMS_CODE']){
+			$reply['status'] = 'success';
+		}
+		else{
+			$reply['msg'] = 'Неверный код';
+		}
+	}
+	
+	return json_encode($reply);
+}
+
+function checkPhone($param){
+	$reply = array(
+		'status' => 'error',//success
+		'fields' => array(),
+		'msg' => '',
+	);
+	
+	$phone = strip_tags(trim($param['usr_tel']));
+	$phone = preg_replace("/[^0-9]/", '', $phone);
+	$phone = preg_replace('/^8/', '7', $phone);
+	
+	$reply['phone'] = $phone;
+	
+	if(!empty($phone) && strlen($phone) == 11){
+		if(strtotime($_SESSION['UF_SMS_CODE_TIME']) < strtotime('-2 minutes')){
+			$SMS_CODE = random_number(5);
+			$_SESSION['UF_SMS_CODE'] = $SMS_CODE;
+			$_SESSION['UF_SMS_CODE_TIME'] = date('d.m.Y H:i:s');
+			send_sms(['to' => $phone, 'sms' => 'Номер заказа: ' . $SMS_CODE]);
+			$reply['status'] = 'success';
+			$reply['msg'] = 'Одноразовый пароль отправлен';// . (strtotime('0 minutes') - strtotime($_SESSION['UF_SMS_CODE_TIME'])) . ' сек.';
+		}
+		else{
+			$reply['status'] = 'success';
+			$reply['msg'] = 'Одноразовый пароль отправлен';// . (strtotime('0 minutes') - strtotime($_SESSION['UF_SMS_CODE_TIME'])) . ' сек.';
+		}
+	}
+	else{
+		$reply['msg'] = 'Неверный телефон';
+	}
+	
+	return json_encode($reply);
+}
+
+function sendForm($param){
+	$form_param = array();
+	foreach($param as $elem){
+		$form_param[$elem['name']] = $elem['value'];
+	}
+	
+	$reply = array(
+		'status' => 'success',//error
+		'fields' => array(),
+		'msg' => 'Ваше сообщение успешно отправлено',
+		//'param' => $form_param,
+	);
+	switch($form_param['form-name']){
+		// case 'consult':
+			// //$phone = \Bitrix\Main\***($form_param['your-tel']);
+			// if(empty($form_param['u-phone'])){
+				// $reply['status'] = 'error';
+				// $reply['fields'][] = 'your-tel';
+				// $reply['msg'] = 'error your tel';
+			// }
+			// else{
+				// $reply['status'] = 'success';
+			// }
+		// break;
+	}
+	
+	if($reply['status'] == 'success'){
+		$form_title = $form_param['form-title'];
+		if (class_exists('KwTg')) KwTg::form($form_title, $form_param); // Sheer 16.12.2026: заявка → Telegram
+		unset($form_param['action']);
+		unset($form_param['form-name']);
+		unset($form_param['form-title']);
+		unset($form_param['g-recaptcha-response']);
+		
+		\Bitrix\Main\Mail\Event::send(array(
+			"EVENT_NAME" => "SEND_FORM",
+			"LID" => "s1",
+			"C_FIELDS" => array(
+				'EMAIL' => COption::GetOptionString("main", "email_from"),
+				'TITLE' => $form_title,
+				'FIELDS' => implode('<br> ', $form_param),
+			),
+		));
+	}
+	
+	return json_encode($reply);
+	
+}
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/epilog_after.php");
+?>
+== /spasibo exists=N
+== /spasibo/index.php exists=N
+== /about/guaranty/index.php exists=Y md5 71f2849c8dbc728e31a15990340b7619
+== /about/guaranty/.section.php exists=Y md5 bdc6689bf273e82230e9227c8f80561e
+== /404.php exists=Y md5 9559684d1b28e5acf59816f000abe1c9
+== /robots.txt exists=Y md5 a09757adec78226d38bd69d84580f9a3
+== /.htaccess exists=Y md5 d4bfa4e04e55e350b73bb6845bf403fc
+---- /about/guaranty/index.php
+<?
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+$APPLICATION->SetTitle("Гарантия");
+?>
+
+	<p>Одной из важных составляющих работы нашего интернет-магазина является то, что продаваемые товары сертифицированы и обеспечены фирменной гарантией фирм-производителей. </p>
+
+	<p><b>Для осуществления гарантийного обслуживания необходимы:</b></p>
+
+	<ul>
+		<li>правильно и без помарок и исправлений заполненный гарантийный талон, в котором должны быть указаны модель и серийный номер изделия, дата продажи и печать торгующей организации;</li>
+
+		<li>документ, подтверждающий покупку (товарная накладная); </li>
+
+		<li>полная комплектация товара.</li>
+	</ul>
+
+	<p>Обращаем также ваше внимание на то, что при получении и оплате заказа покупатель в присутствии курьера обязан проверить комплектацию и внешний вид изделия на предмет отсутствия физических дефектов (царапин, трещин, сколов и т.п.) и полноту комплектации. После отъезда курьера претензии по этим вопросам не принимаются.</p>
+
+	<p><b>Гарантийное обслуживание не производится, если:</b></p>
+
+	<ul>
+		<li>утерян или не заполнен гарантийный талон </li>
+
+		<li>оборудование было поставлено на территорию РФ неофициально </li>
+
+		<li>изделие имеет следы механического повреждения или вскрытия </li>
+
+		<li>нарушены заводские пломбы </li>
+
+		<li>были нарушены условия эксплуатации, транспортировки или хранения </li>
+
+		<li>проводился ремонт лицами, не являющимися сотрудниками авторизованного сервисного центра </li>
+
+		<li>использовались неоригинальные комплектующие </li>
+	</ul>
+
+	<p>Подробное описание условий предоставления гарантии вы можете найти в документации к приобретенному товару и/или на сайте соответствующего производителя.</p>
+
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+---- /404.php
+<?
+include_once($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/urlrewrite.php');
+
+CHTTP::SetStatus("404 Not Found");
+@define("ERROR_404","Y");
+define("HIDE_SIDEBAR", true);
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+
+$APPLICATION->SetTitle("Страница не найдена");?>
+
+<section class="scr_post post" id="scr_post">
+	<div class="container">
+		<div class="contacts__cont">
+			<div class="page-404" style="display: flex; justify-content: center; min-height: 300px; align-items: center; font-size: 35px; text-align: center;">
+				Ошибка 404<br> страница не найдена
+			</div>
+		</div>
+	</div>
+</section>
+
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
+---- /robots.txt
+User-Agent: *
+Allow: /bitrix/components/
+Allow: /bitrix/cache/
+Allow: /bitrix/js/
+Allow: /bitrix/templates/
+Allow: /bitrix/panel/
+Allow: /*.css
+Allow: /*.js
+Allow: /*.jpg
+Allow: /*.png
+Host: https://krasnikovwine.ru
+Sitemap: https://krasnikovwine.ru/sitemap.xml
+Disallow: */index.php
+Disallow: /bitrix/
+Disallow: /*show_include_exec_time=
+Disallow: /*show_page_exec_time=
+Disallow: /*show_sql_stat=
+Disallow: /*bitrix_include_areas=
+Disallow: /*clear_cache=
+Disallow: /*clear_cache_session=
+Disallow: /*ADD_TO_COMPARE_LIST
+Disallow: /*ORDER_BY
+Disallow: /*PAGEN
+Disallow: /*?print=
+Disallow: /*&print=
+Disallow: /*print_course=
+Disallow: /*?action=
+Disallow: /*&action=
+Disallow: /*register=
+Disallow: /*forgot_password=
+Disallow: /*change_password=
+Disallow: /*login=
+Disallow: /*logout=
+Disallow: /*auth=
+Disallow: /*backurl=
+Disallow: /*back_url=
+Disallow: /*BACKURL=
+Disallow: /*BACK_URL=
+Disallow: /*back_url_admin=
+Disallow: /*?utm_source=
+Disallow: /*?bxajaxid=
+Disallow: /*&bxajaxid=
+Disallow: /*?view_result=
+Disallow: /*&view_result=
+Disallow: /catalog/novye_postupleniya/
+Disallow: /catalog/nenuzhnye_tovary/
+Disallow: /catalog/net_v_nalichii/
+Disallow: /catalog/spiski_tovarov/
+Disallow: /catalog/dubli/
+Disallow: /search
+Disallow: */apply
+Disallow: /personal/cart/
+
+== header.php: robots/ShowHead/metrika
+52: <title><?$APPLICATION->ShowTitle()?></title>
+76: <? $APPLICATION->ShowHead(); ?>
+84: <!-- Yandex.Metrika counter -->
+88: (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+90: ym(79002949, "init", {
+98: <!-- /Yandex.Metrika counter -->
+== footer.php: metrika
+334: <!-- Yandex.Metrika counter --><!-- /Yandex.Metrika counter -->
+== sitemap settings
+#1 Настройки карты сайта от 19.05.2021 active=Y run=21.12.2026 11:40:04 auto='*.php,*.html' dirs=["\/","\/___bakaleya","\/___bakaleya-catalog","\/auth","\/login"]
+== urlrewrite spasibo: нет
+== security filter: ?
+
+[cleanup] 404

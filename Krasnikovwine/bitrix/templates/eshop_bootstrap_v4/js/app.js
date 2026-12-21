@@ -298,7 +298,7 @@ $(function() {
 		$form.append($('<input type="hidden" name="g-recaptcha-response">').val(token));
 		$.ajax({
 			url: '/bitrix/tools/ajax.php',
-			method: 'GET',
+			method: 'POST', // Sheer 21.12.2026: имя и телефон не в адресе запроса (журналы сервера); ajax.php читает $_REQUEST
 			data: {
 				action: $form.find('[name="action"]').val(),
 				param: $form.serializeArray(),
@@ -306,6 +306,11 @@ $(function() {
 			success: function(reply){
 				console.log(reply);
 				$form.find('.glass-form').remove();
+				// Sheer 21.12.2026: заявка ушла — страница «Спасибо» (у отзывов свой текст)
+				if(reply.status == 'success' && $form.find('[name="action"]').val() == 'send-form'){
+					window.location.href = '/spasibo/' + ($form.find('[name="form-name"]').val() == 'reviews' ? '?form=reviews' : '');
+					return;
+				}
 				if(reply.status == 'success'){
 					$form.append('<div class="glass-form success"><span class="glass-form__massage">'+ reply.msg +'</span></div>');
 				}
