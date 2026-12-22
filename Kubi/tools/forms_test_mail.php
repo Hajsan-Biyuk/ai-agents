@@ -1,6 +1,6 @@
 <?php
 // разовый: тестовый gmail в скрытую копию шаблона SEND_FORM #90 (одно письмо, без дублей all_bcc).
-// без go — только чтение; go=add — BCC "#BCC#" → BCC_TEST; go=del — обратно "#BCC#".
+// без go — только чтение; go=add — BCC "#BCC#" → BCC_TEST; go=gmail — "#BCC#" → BCC_GMAIL; go=del — обратно "#BCC#".
 // ключ __KEY__ подставляет загрузчик, файл на сервере живёт секунды.
 define("NO_KEEP_STATISTIC", true);
 define("NOT_CHECK_PERMISSIONS", true);
@@ -62,6 +62,9 @@ function setBcc(array $froms, $to)
 $go = (string) ($_GET["go"] ?? "");
 if ($go === "add") {
     echo setBcc([BCC_ORIG, BCC_GMAIL], BCC_TEST), "\n";
+} elseif ($go === "gmail") {
+    // 22.12: только тестовый gmail, без Web-Sheer
+    echo setBcc([BCC_ORIG], BCC_GMAIL), "\n";
 } elseif ($go === "del") {
     echo setBcc([BCC_TEST, BCC_GMAIL], BCC_ORIG), "\n";
 }
