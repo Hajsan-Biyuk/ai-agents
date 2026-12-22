@@ -96,6 +96,14 @@ foreach ($arParams['OFFER_TREE_PROPS'] as $key => $value)
 $arStores=CMax::CCatalogStore_GetList(array(), array("ACTIVE" => "Y"), false, false, array());
 $arResult["STORES_COUNT"] = count($arStores);
 
+// 22.12: у товаров 1С с импортом RGW в CML2_ARTICLE код 1С (напр. 283) — в «Артикул» показываем артикул производителя (2358)
+if (($optArt = trim((string)$arResult['PROPERTIES']['ARTIKUL_PROIZVODITELYA']['VALUE'])) !== '' && isset($arResult['PROPERTIES']['CML2_ARTICLE']))
+{
+	$arResult['PROPERTIES']['CML2_ARTICLE']['VALUE'] = $optArt;
+	if (isset($arResult['DISPLAY_PROPERTIES']['CML2_ARTICLE']))
+		$arResult['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'] = $arResult['DISPLAY_PROPERTIES']['CML2_ARTICLE']['DISPLAY_VALUE'] = $optArt;
+}
+
 if($arResult['DISPLAY_PROPERTIES']['CML2_ARTICLE']['VALUE'])
 {
 	if(is_array($arResult['PROPERTIES']['CML2_ARTICLE']['VALUE']))
