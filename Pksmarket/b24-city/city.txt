@@ -1,0 +1,127 @@
+===== /local/php_interface/init.php (15757 b)
+--- replace_tags_citys
+function replace_tags_citys(&$content){
+	$url = $_SERVER['REQUEST_URI'];
+	$url = explode('?', $url);
+	$url = $url[0];
+	
+	if(!defined("ADMIN_SECTION")){
+		CModule::IncludeModule('iblock'); 
+		if(!isset($_SESSION['CITIES_SLUG']) || empty($_SESSION['CITIES_SLUG'])){
+			$res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ID' => 768], false, false, ['*']);
+			if($FirstCity = $res->GetNext()){
+				$_SESSION['CITIES_SLUG'] = $FirstCity['CODE'];
+			}
+		}
+		$res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, '=CODE' => $_SESSION['CITIES_SLUG']], false, false, ['*', 'PROPERTY_TAGS', 'PROPERTY_LINK']);
+		$tags = []; $replace = [];
+		if($row = $res->GetNext()){
+			foreach($row['~PROPERTY_TAGS_VALUE'] as $key => $elem){
+				$tags[] = $row['PROPERTY_TAGS_DESCRIPTION'][$key];
+				if(isset($elem['TEXT'])) $replace[] = $elem['TEXT'];
+				else $replace[] = '';
+			}
+		}
+		$content = str_replace($tags, $replace, $content);
+	}
+}
+--- getCurrentCityInfo
+function getCurrentCityInfo(){
+	CModule::IncludeModule('iblock');
+	$cities = [];
+	$res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', '=CODE' => $_SESSION['CITIES_SLUG']], false, false, ['*', 'PROPERTY_TAGS', 'PROPERTY_LINK', 'PROPERTY_PRICE_ID']);
+	if($city = $res->GetNext()){
+		if($city['CODE'] == 'not_city') $city['NAME'] = $_SESSION['USER_SELECTED_CITY_NAME'];
+		return $city;
+	}
+}
+--- setCurrentCityFV
+function setCurrentCityFV($slug){
+	CModule::IncludeModule('iblock');
+	$res = CIBlockElement::GetList([], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', '=CODE' => $slug], false, false, ['CODE']);
+	if($city = $res->GetNext()){
+		$_SESSION['CITIES_SLUG'] = $city['CODE'];
+	}
+	return $_SESSION['CITIES_SLUG'];
+}
+--- setCurrentCityByName
+function setCurrentCityByName($name){
+	CModule::IncludeModule('iblock');
+	$res = CIBlockElement::GetList([], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', '=NAME' => $name], false, false, ['*', 'PROPERTY_LINK']);
+	if($city = $res->GetNext()){
+		$_SESSION['CITIES_SLUG'] = $city['CODE'];
+	}
+	else{
+		$_SESSION['CITIES_SLUG'] = 'not_city';
+	}
+	return $_SESSION['CITIES_SLUG'];
+}
+--- getCurrentCity
+function getCurrentCity(){
+	CModule::IncludeModule('iblock');
+	if($_SESSION['CITIES_SLUG'] == 'not_city'){}
+	else{
+		$res = CIBlockElement::GetList([], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', 'PROPERTY_LINK' => 'https://' . $_SERVER['HTTP_HOST']], false, false, ['*', 'PROPERTY_LINK']);
+		if($city = $res->GetNext()){
+			$_SESSION['CITIES_SLUG'] = $city['CODE'];
+		}
+		else{
+			$res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ID' => 768], false, false, ['*']);  
+			if($FirstCity = $res->GetNext()){
+				$_SESSION['CITIES_SLUG'] = $FirstCity['CODE'];
+			}
+		}
+	}
+
+	return $_SESSION['CITIES_SLUG'];
+}
+--- GetNearCity
+function GetNearCity($geo_info){
+	CModule::IncludeModule("iblock");
+	$MinDistanceCity = false;
+	if(isset($geo_info['city']) && !empty($geo_info['city'])){
+		$res = CIBlockElement::GetList([], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', 'NAME' => $geo_info['city']], false, false, ['*', 'PROPERTY_LINK']);
+		if($MinDistanceCity = $res->GetNext()){}
+		else{
+			$res = CIBlockElement::GetList([], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y'], false, false, ['*', 'PROPERTY_LAT', 'PROPERTY_LON', 'PROPERTY_LINK']);
+			$distance_citys = [];
+			while($ob = $res->GetNext()){
+				$distance = distance($geo_info['lat'], $geo_info['lon'], $ob['PROPERTY_LAT_VALUE'], $ob['PROPERTY_LON_VALUE']);
+				$distance_citys[$distance] = $ob;
+			}
+			ksort($distance_citys);
+			$MinDistanceCity = array_shift($distance_citys);
+		}
+	}
+	else{
+		$res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID], false, false, ['*', 'PROPERTY_LINK']);
+		if($MinDistanceCity = $res->GetNext()){}
+	}
+	return $MinDistanceCity;
+}
+37: define("SITE_URL", ((!empty($_SERVER['HTTPS'])) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']);
+39: define("TMPL_URL", ((!empty($_SERVER['HTTPS'])) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/local/templates/pks');
+315: if(!isset($_SESSION['CITIES_SLUG']) || empty($_SESSION['CITIES_SLUG'])){
+318: $_SESSION['CITIES_SLUG'] = $FirstCity['CODE'];
+321: $res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, '=CODE' => $_SESSION['CITIES_SLUG']], false, false, ['*', 'PROPERTY_TAGS', 'PROPERTY_LINK']);
+346: $res = CIBlockElement::GetList(["SORT" => "ASC"], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', '=CODE' => $_SESSION['CITIES_SLUG']], false, false, ['*', 'PROPERTY_TAGS', 'PROPERTY_LINK', 'PROPERTY_PRICE_ID']);
+356: $_SESSION['CITIES_SLUG'] = $city['CODE'];
+358: return $_SESSION['CITIES_SLUG'];
+364: $_SESSION['CITIES_SLUG'] = $city['CODE'];
+367: $_SESSION['CITIES_SLUG'] = 'not_city';
+369: return $_SESSION['CITIES_SLUG'];
+373: if($_SESSION['CITIES_SLUG'] == 'not_city'){}
+375: $res = CIBlockElement::GetList([], ['IBLOCK_ID' => CITIES_IBLOCK_ID, 'ACTIVE' => 'Y', 'PROPERTY_LINK' => 'https://' . $_SERVER['HTTP_HOST']], false, false, ['*', 'PROPERTY_LINK']);
+377: $_SESSION['CITIES_SLUG'] = $city['CODE'];
+382: $_SESSION['CITIES_SLUG'] = $FirstCity['CODE'];
+387: return $_SESSION['CITIES_SLUG'];
+===== app.js geolocation
+97: action: 'set-search-city',
+120: var geolocation = ymaps.geolocation;
+121: console.log(geolocation);
+126: action: 'set-geolocation',
+127: city: geolocation.city,
+128: lat: geolocation.latitude,
+129: lon: geolocation.longitude,
+
+[cleanup] 404

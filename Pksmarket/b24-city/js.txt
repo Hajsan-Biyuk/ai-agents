@@ -1,0 +1,119 @@
+===== app.js 80-175
+80: 						$ul.append('<li city="'+ el.data.city +'">'+ el.value +'</li>');
+81: 					});
+82: 					$parent.find('.js-b-cityselect-drop').html($ul);
+83: 				}
+84: 			});
+85: 		}, 1000);
+86: 	});
+87: 	$(document).on('click', '.js-b-cityselect-drop li', function(e){
+88: 		e.preventDefault();
+89: 		var   $that = $(this)
+90: 			, $parent = $that.parents('.js-b-cityselect-drop')
+91: 			, $list_cities = $that.parents('.js-list-cities')
+92: 		;
+93: 		$.ajax({
+94: 			url: '/local/tools/ajax.php',
+95: 			method: 'GET',
+96: 			data: {
+97: 				action: 'set-search-city',
+98: 				city: $that.attr('city'),
+99: 			},
+100: 			success: function(reply){
+101: 				$list_cities.find('.js-b-cityselect').val('');
+102: 				$parent.empty();
+103: 				location.reload();
+104: 			}
+105: 		});
+106: 	});
+107: 	$('.js-list-cities a').click(function(e){
+108: 		var href = $(this).attr('href') || '';
+109: 		if (href && href !== '#' && href.indexOf('http') === 0) {
+110: 			return;
+111: 		}
+112: 		e.preventDefault();
+113: 	});
+114: 	ymaps.ready(function(){
+115: 		var host = (window.location.hostname || '').toLowerCase();
+116: 		if (host.indexOf('simferopol.') === 0 || host.indexOf('mariupol.') === 0) {
+117: 			return;
+118: 		}
+119: 
+120: 		var geolocation = ymaps.geolocation;
+121: 		console.log(geolocation);
+122: 		$.ajax({
+123: 			url: '/local/tools/ajax.php',
+124: 			method: 'GET',
+125: 			data: {
+126: 				action: 'set-geolocation',
+127: 				city: geolocation.city,
+128: 				lat: geolocation.latitude,
+129: 				lon: geolocation.longitude,
+130: 			},
+131: 			success: function(reply){
+132: 				console.log(reply);
+133: 				// Авто-редирект отключён: геолокация часто ошибается
+134: 				// (Краснодар -> Мариуполь/Симферополь). Город — через URL или переключатель.
+135: 			}
+136: 		});
+137: 	});
+138: 
+139: 	if($.cookie('show_dropdown_city') == undefined){
+140: 		setTimeout(() => {
+141: 			if($(".modal-city:visible").length === 0){
+142: 				$.cookie('show_dropdown_city', 'shows', { expires: 1, path: '/' });
+143: 				if ($(window).width() < 992) {
+144: 					$(".header__bottom .header__location, .header__top .header__location").addClass("is-region-open");
+145: 					$(".header__bottom .dropdown-city, .header__top .dropdown-city").fadeIn(200);
+146: 				} else {
+147: 					$(".header__top .header__location").addClass("is-region-open");
+148: 					$(".header__top .dropdown-city").fadeIn(200);
+149: 				}
+150: 			}
+151: 		}, 5000);
+152: 	}
+153: 
+154: 	$(".location-main__value").click(function (e) {
+155: 		e.preventDefault();
+156: 		var $location = $(this).parents(".header__location");
+157: 		if ($location.find(".dropdown-city").is(":hidden")) {
+158: 			$location.addClass("is-region-open");
+159: 			$location.find(".dropdown-city").fadeIn(200);
+160: 		} else {
+161: 			$location.removeClass("is-region-open");
+162: 			$location.find(".dropdown-city").fadeOut(200);
+163: 		}
+164: 	});
+165: 
+166: 	$(".close-dropdown, .dropdown-city .close-city").click(function () {
+167: 		$(".dropdown-city").fadeOut(200);
+168: 		$(".modal-city").fadeOut(200);
+169: 		$(".header__location").removeClass("is-region-open");
+170: 	});
+171: 
+172: 	$(".dropdown-city .btn-main--page").click(function (e) {
+173: 		e.preventDefault();
+174: 		var $location = $(this).parents(".header__location");
+175: 		$location.find(".dropdown-city").fadeOut(200);
+===== getCurrentCity( / set-geolocation callers
+/local/php_interface/init.php:226: getCurrentCity();
+/local/php_interface/init.php:371: function getCurrentCity(){
+/local/tools/ajax.php:104: if(!isset($_SESSION['FIRST_CITIES_SET'])){
+/local/tools/ajax.php:106: $_SESSION['FIRST_CITIES_SET'] = 'Y';
+/local/tools/ajax.php:109: 'FIRST_CITIES_SET' => "Y",
+/local/templates/pks/header.php:15: $code = function_exists('getCurrentCity') ? (string)getCurrentCity() : '';
+/local/templates/pks/header.php:150: <li><a <?=(getCurrentCity() == $elem['CODE'] ? 'class="active"' : '')?> rel="<?=$elem['CODE']?>" href="<?=$elem['PROPERTY_LINK_VALUE']?>"><?=$elem['NAME']?></a></li>
+/local/templates/pks/header.php:295: <li><a <?=(getCurrentCity() == $elem['CODE'] ? 'class="active"' : '')?> rel="<?=$elem['CODE']?>" href="<?=$elem['PROPERTY_LINK_VALUE']?>"><?=$elem['NAME']?></a></li>
+/local/templates/pks/js/app.js:120: var geolocation = ymaps.geolocation;
+/local/templates/pks/js/_app.js:97: var geolocation = ymaps.geolocation;
+/local/templates/pks/js/_app.js:110: if(reply.FIRST_CITIES_SET == 'Y'){
+/local/templates/pks/seo-catalog-context.php:7: * Мультисайт ПКС: один код шаблона, город по HTTP_HOST / getCurrentCity().
+/local/templates/pks/seo-catalog-context.php:12: $pksSeoCityCode = (string)getCurrentCity();
+/local/templates/pks/components/bitrix/catalog/bootstrap_v4/sections.php:24: $pksCityCode = function_exists('getCurrentCity') ? (string)getCurrentCity() : '';
+/local/templates/pks/components/bitrix/sale.order.ajax/bootstrap_v4/scripts/yandex_maps.js:80: ymaps.geolocation.get({
+/local/templates/pks/seo-schema-store.php:37: $pksSchemaCityCode = (string)getCurrentCity();
+/local/templates/pks/seo-head-meta.php:63: $pksLegalCity = ['krasnodar' => 'Краснодаре', 'simferopol' => 'Симферополе', 'mariupol' => 'Мариуполе'][function_exists('getCurrentCity') ? (string)getCurrentCity() : ''
+/local/templates/pks/_header.php:81: <li><a <?=(getCurrentCity() == $elem['CODE'] ? 'class="active"' : '')?> rel="<?=$elem['CODE']?>" href="<?=$elem['PROPERTY_LINK_VALUE']?>"><?=$elem['NAME']?></a></li>
+/local/templates/pks/_header.php:212: <li><a <?=(getCurrentCity() == $elem['CODE'] ? 'class="active"' : '')?> rel="<?=$elem['CODE']?>" href="#"><?=$elem['NAME']?></a></li>
+
+[cleanup] 404

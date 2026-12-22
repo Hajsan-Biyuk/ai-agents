@@ -1,0 +1,39 @@
+diff --git a/local/templates/pks/pks-b24.php
+index 3db7ada..0b36278 100644
+--- a/local/templates/pks/pks-b24.php
++++ b/local/templates/pks/pks-b24.php
+@@ -163,6 +163,16 @@ function pks_b24_city_name()
+     return in_array($name, array('Краснодар', 'Симферополь', 'Мариуполь'), true) ? $name : '';
+ }
+ 
++// pksmarket.ru — сайт по умолчанию (реклама, поиск, без авто-перехода на поддомен),
++// поэтому клиента из Крыма / ДНР с него узнаём по коду мобильного: 978 — Крым, 949 — ДНР.
++function pks_b24_city_from_phone($phone)
++{
++    $digits = preg_replace('/\D+/', '', (string)$phone);
++    $code = strlen($digits) === 11 ? substr($digits, 1, 3) : (strlen($digits) === 10 ? substr($digits, 0, 3) : '');
++    $map = array('978' => 'Симферополь', '949' => 'Мариуполь');
++    return isset($map[$code]) ? $map[$code] : '';
++}
++
+ function pks_b24_city_enum_id($name)
+ {
+     $map = array(
+@@ -221,10 +231,16 @@ function pks_b24_send_lead(array $post)
+     $page = isset($post['page-url']) ? pks_b24_clean($post['page-url']) : '';
+     $host = isset($_SERVER['HTTP_HOST']) ? (string)$_SERVER['HTTP_HOST'] : 'pksmarket.ru';
+     $city = pks_b24_city_name();
++    $cityNote = '';
++    $phoneCity = $city === 'Краснодар' ? pks_b24_city_from_phone($phone) : '';
++    if ($phoneCity !== '') {
++        $cityNote = ' (по телефону; заявка с сайта Краснодара)';
++        $city = $phoneCity;
++    }
+ 
+     $lines = array();
+     if ($city !== '') {
+-        $lines[] = 'Город: ' . $city;
++        $lines[] = 'Город: ' . $city . $cityNote;
+     }
+     $lines[] = 'Форма: ' . $title;
+     $lines[] = 'Сайт: ' . $host;
