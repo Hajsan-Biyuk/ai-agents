@@ -1,0 +1,8 @@
+Оранж: 19079 | Y | sort 2 | Игристые вина | /upload/iblock/47b/s7e86fgmkh08yq1mv0a0vf4so1d04dbp.jpg (ЕГЕРЬ.jpg) | /catalog/likery/ | btn ''
+Замена: 19121 | Y | sort 1 | конфеты | /upload/iblock/3fc/vsjatepkv9xfv80ve4go7rqka4m9s1hf.webp (r9ru4fi6qtv0ukunbavreodm7kll5xfj.webp) | /catalog/bakaleya/konfety/ | btn ''
+Замена: 19302 | Y | sort 500 | Тепло в бокале | /upload/iblock/cac/710ga2p2viq2awrjblt881ywph1rvgi4.jpg (Красное вино.jpg) | /catalog/vino/ | btn ''
+Winter: нет
+Товар: 2194 | Y | Ягермайстер Винтер Эдишн ликер десертный 0,7 л (Jagermeister Winter Edition)
+dry: проверки пройдены, ничего не менял
+
+[cleanup] 404

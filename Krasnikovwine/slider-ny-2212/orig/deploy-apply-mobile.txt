@@ -1,0 +1,25 @@
+Оранж: 19079 | N | sort 2 | Игристые вина | /upload/iblock/47b/s7e86fgmkh08yq1mv0a0vf4so1d04dbp.jpg (ЕГЕРЬ.jpg) | /catalog/likery/ | btn ''
+Замена: 19121 | Y | sort 1 | Конфеты на праздник | /upload/iblock/296/obpmm47rvub8xkly4qtw324m19c49cnr.webp (krasnikov-konfety-prazdnik.webp) | /catalog/bakaleya/konfety/ | btn ''
+Замена: 19302 | Y | sort 500 | Вино к празднику | /upload/iblock/984/edi4ymfh2nm0fxplqcjaf5uk6tjflvhm.webp (krasnikov-vino-k-prazdniku.webp) | /catalog/vino/ | btn ''
+Winter: 20289 | Y | sort 2 | Jägermeister Winter Edition | /upload/iblock/ea4/vjthy204s3h8c9x4s52elrijymxrbmpn.webp (krasnikov-jagermeister-winter.webp) | /catalog/idei_dlya_podarkov/alkogol/yagermayster_vinter_edishn_liker_desertnyy_0_7_l_21214/ | btn ''
+Товар: 2194 | Y | Ягермайстер Винтер Эдишн ликер десертный 0,7 л (Jagermeister Winter Edition)
+19121 уже заменён
+19302 уже заменён
+19121 MOBILE 38337 (/upload/iblock/3fc/vsjatepkv9xfv80ve4go7rqka4m9s1hf.webp) очищено
+19302 MOBILE 42727 (/upload/iblock/cac/710ga2p2viq2awrjblt881ywph1rvgi4.jpg) очищено
+кеш /s1/ сброшен
+Активные слайды по порядку показа:
+20288 | sort 0 | Подарки со вкусом | 1920x1010 /upload/iblock/66c/5dt4nzcy9xiczhds6g23oz2n5spfmc69.jpg | #modal-gift
+20287 | sort 0 | Праздник в каждой детали | 1920x1010 /upload/iblock/96d/ve9se2xgwpjjwzis7p26ix6dt28gotw4.jpg | #modal-gift
+20286 | sort 0 | Особенный подарок | 1920x1010 /upload/iblock/6a3/eslvn1iok6ry52pbv5k99e6t660tnhpi.jpg | #modal-gift
+20071 | sort 0 | Кавалан Классик — Согрейтесь зимой | 2000x1064 /upload/iblock/a52/0phb0tm8ipvkg6l3tzed9htl5rsrxsy6.jpg | /catalog/krepkie_napitki/viski_razdel/tayvan/kavalan_viski_tayvanskiy_odnosolodovyy_0_5_l_237/
+20072 | sort 1 | Кавалан Концертмастер — Тёплый вечер | 2000x1064 /upload/iblock/794/rhv15bh1ze9it2ssotabb8jvsbil0eph.jpg | /catalog/krepkie_napitki/viski_razdel/tayvan/kavalan_kontsertmaster_port_finish_viski_tayvan_0_5_l_237/
+19121 | sort 1 | Конфеты на праздник | 2000x1064 /upload/iblock/296/obpmm47rvub8xkly4qtw324m19c49cnr.webp | /catalog/bakaleya/konfety/
+20289 | sort 2 | Jägermeister Winter Edition | 2000x1064 /upload/iblock/ea4/vjthy204s3h8c9x4s52elrijymxrbmpn.webp | /catalog/idei_dlya_podarkov/alkogol/yagermayster_vinter_edishn_liker_desertnyy_0_7_l_21214/
+19555 | sort 500 | Пино Нуар | 1280x680 /upload/iblock/7ee/gpthbtt0runb43vo2uomuz4c1m5eehgy.jpg | /catalog/shampanskoe_i_igristye_vina/rossiya/villa_di_alma_kol_fondo_pino_nuar_vino_igristoe_ekstra_bryut_rozovoe_0_75_l_4402/
+19398 | sort 500 | Арлетт Блендед виски купажированный | 1280x680 /upload/iblock/7fa/s6pk47hoj9wssglrjuf8kjvua9ru1go6.jpg | /catalog/krepkie_napitki/viski_razdel/frantsiya_whisky/arlett_blended_viski_kupazhirovannyy_0_7_l_237/
+19302 | sort 500 | Вино к празднику | 2000x1064 /upload/iblock/984/edi4ymfh2nm0fxplqcjaf5uk6tjflvhm.webp | /catalog/vino/
+16411 | sort 500 | Икра | 2499x1329 /upload/iblock/71e/jxv5z5boytsl3f63h0ktd9810f264aux.webp | /catalog/bakaleya/
+19080 | sort 510 | Паштет | 2499x1329 /upload/iblock/e70/h17eznjmc4altyr0yj54yt1ubvjxliih.webp | /catalog/bakaleya/pashtety/
+
+[cleanup] 404
