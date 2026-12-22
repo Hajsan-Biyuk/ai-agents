@@ -105,8 +105,12 @@ if ($go === "on") {
     if (is_file($extraPath) && !isOurs($extraPath)) {
         exit("не включаю: " . EXTRA . " уже есть и он не наш\n");
     }
-    if (file_put_contents($extraPath, ($_GET["debug"] ?? "") === "1" ? EXTRA_CODE_DEBUG : EXTRA_CODE) === false) {
+    $debug = ($_GET["debug"] ?? "") === "1";
+    if (file_put_contents($extraPath, $debug ? EXTRA_CODE_DEBUG : EXTRA_CODE) === false) {
         exit("не смог записать " . EXTRA . "\n");
+    }
+    if (!$debug && is_file(DEBUG_LOG)) {
+        echo "журнал SMTP: " . (unlink(DEBUG_LOG) ? "удалён" : "ОШИБКА удаления") . "\n";
     }
     if (!senders()) {
         $r = Sender::add([
@@ -140,6 +144,13 @@ if ($go === "on") {
         "CONTEXT" => new \Bitrix\Main\Mail\Context(),
     ]);
     echo "тестовое письмо на $to: " . ($sent ? "отправлено" : "НЕ отправлено") . "\n";
+} elseif ($go === "log") {
+    // только ответы сервера и адреса конверта; строки AUTH (логин/пароль в base64) не печатаем
+    foreach (is_file(DEBUG_LOG) ? file(DEBUG_LOG) : ["журнала нет\n"] as $l) {
+        if (preg_match('/SERVER -> CLIENT: [245]\d\d|CLIENT -> SERVER: (MAIL FROM|RCPT TO)|SMTP ERROR|журнала нет/', $l)) {
+            echo $l;
+        }
+    }
 } elseif ($go === "off") {
     $m = tpl();
     if ($m["EMAIL_FROM"] === BOX) {

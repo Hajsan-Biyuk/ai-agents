@@ -106,7 +106,7 @@ function sendForm($param){
 		
 		// Определяем список адресов электронной почты
 		$email_addresses = array(
-			'vorontsova@attikarus.ru', // Новый адрес
+			'sales_cr@kub1000.ru', // вместо vorontsova@attikarus.ru (не работает), 22.12
 			'info@attikarus.ru',
 			'Web-Sheer@yandex.ru'        // Дополнительный адрес
 		);

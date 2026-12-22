@@ -102,7 +102,7 @@ function sendForm($param){
 				"LID" => "s1",
 				"C_FIELDS" => array(
 					'EMAIL' => COption::GetOptionString("main", "email_from"),
-					'BCC' => '', // скрытая копия шаблона SEND_FORM #90
+					'BCC' => 'sales_cr@kub1000.ru', // кому копия заявки (шаблон SEND_FORM «копия», To = #BCC#), 22.12
 					'TITLE' => $form_title,
 					'FIELDS' => $fieldsHtml,
 				),
@@ -116,7 +116,7 @@ function sendForm($param){
 				"LID" => "s1",
 				"C_FIELDS" => array(
 					'EMAIL' => COption::GetOptionString("main", "email_from"),
-					'BCC' => '', // скрытая копия шаблона SEND_FORM #90
+					'BCC' => 'sales_cr@kub1000.ru', // кому копия заявки (шаблон SEND_FORM «копия», To = #BCC#), 22.12
 					'TITLE' => $form_title,
 					'FIELDS' => $fieldsHtml,
 				)
