@@ -5,6 +5,7 @@
 Подстановки {{ключ}} в PHP — чтобы секреты не лежали в файле.
 """
 
+import base64
 import http.cookiejar
 import re
 import subprocess
@@ -34,6 +35,9 @@ def main():
     php = Path(sys.argv[1]).read_text(encoding="utf-8")
     for kv in sys.argv[2:]:
         k, v = kv.split("=", 1)
+        # КЛЮЧ=@файл — содержимое файла в base64 (фото не влезают в argv)
+        if v.startswith("@"):
+            v = base64.b64encode(Path(v[1:]).read_bytes()).decode()
         php = php.replace("{{" + k + "}}", v)
     php = re.sub(r"^\s*<\?php\s*", "", php)
 

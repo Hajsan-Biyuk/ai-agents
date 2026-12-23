@@ -7,6 +7,24 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 // (жирное начало пункта — заголовок карточки); абзац после списка — плашка с призывом.
 require_once $_SERVER["DOCUMENT_ROOT"] . "/local/templates/.default/rc/lib.php";
 
+// Посадка вместо обычной детальной: активная страница из «Распродажа образцов: тексты страницы»,
+// привязанная к этой акции. ?rc_lp=1 — предпросмотр неактивной (композит такую страницу не кеширует).
+$lpPreview = ($_GET["rc_lp"] ?? "") === "1";
+$lpFilter = ["IBLOCK_CODE" => "rc_sale_lp", "PROPERTY_SALE" => (int) $arResult["ID"]];
+if (!$lpPreview) {
+    $lpFilter += ["ACTIVE" => "Y", "ACTIVE_DATE" => "Y"];
+}
+$lpOb = CIBlockElement::GetList(["ACTIVE" => "DESC", "SORT" => "ASC"], $lpFilter, false, ["nTopCount" => 1])->GetNextElement();
+if ($lpOb) {
+    if ($lpPreview) {
+        \Bitrix\Main\Composite\Page::getInstance()->markNonCacheable();
+    }
+    $lp = $lpOb->GetFields();
+    $lp["P"] = $lpOb->GetProperties();
+    include __DIR__ . "/landing.php";
+    return;
+}
+
 $split = rc_sale_split($arResult["~NAME"]);
 $bg = $arResult["DETAIL_PICTURE"]["SRC"] ?? ($arResult["PREVIEW_PICTURE"]["SRC"] ?? "");
 

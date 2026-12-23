@@ -334,6 +334,25 @@ function rc_prop($it, $code, $key = "VALUE")
     return is_array($v) ? $v : (string) $v;
 }
 
+// Данные товара для корзины Аспро: JSON в data-item у обёртки, кнопка .buy_block .to_cart внутри.
+function rc_item_data(array $it)
+{
+    return [
+        "IBLOCK_ID" => (int) $it["IBLOCK_ID"],
+        "ID" => (int) $it["ID"],
+        "NAME" => $it["~NAME"],
+        "DETAIL_PAGE_URL" => $it["~DETAIL_PAGE_URL"],
+        "PREVIEW_PICTURE" => (string) $it["PREVIEW_PICTURE"],
+        "DETAIL_PICTURE" => (string) $it["DETAIL_PICTURE"],
+        "PROPERTY_FILTER_PRICE_VALUE" => rc_prop($it, "FILTER_PRICE"),
+        "PROPERTY_PRICE_VALUE" => rc_prop($it, "PRICE"),
+        "PROPERTY_PRICEOLD_VALUE" => rc_prop($it, "PRICEOLD"),
+        "PROPERTY_PRICE_CURRENCY_VALUE" => rc_prop($it, "PRICE_CURRENCY") ?: "₽",
+        "PROPERTY_ARTICLE_VALUE" => rc_prop($it, "ARTICLE"),
+        "PROPERTY_STATUS_VALUE" => rc_prop($it, "STATUS", "VALUE_ENUM_ID"),
+    ];
+}
+
 // Карточка товара. Кнопка «Заказать» — корзина Аспро: data-item + .buy_block .to_cart.
 function rc_card(array $it)
 {
@@ -385,24 +404,9 @@ function rc_card(array $it)
     $statusXml = rc_prop($it, "STATUS", "VALUE_XML_ID");
     $status = rc_prop($it, "STATUS");
     $art = rc_prop($it, "ARTICLE");
-
-    $itemData = [
-        "IBLOCK_ID" => (int) $it["IBLOCK_ID"],
-        "ID" => (int) $it["ID"],
-        "NAME" => $it["~NAME"],
-        "DETAIL_PAGE_URL" => $it["~DETAIL_PAGE_URL"],
-        "PREVIEW_PICTURE" => (string) $it["PREVIEW_PICTURE"],
-        "DETAIL_PICTURE" => (string) $it["DETAIL_PICTURE"],
-        "PROPERTY_FILTER_PRICE_VALUE" => rc_prop($it, "FILTER_PRICE"),
-        "PROPERTY_PRICE_VALUE" => rc_prop($it, "PRICE"),
-        "PROPERTY_PRICEOLD_VALUE" => rc_prop($it, "PRICEOLD"),
-        "PROPERTY_PRICE_CURRENCY_VALUE" => $cur,
-        "PROPERTY_ARTICLE_VALUE" => $art,
-        "PROPERTY_STATUS_VALUE" => rc_prop($it, "STATUS", "VALUE_ENUM_ID"),
-    ];
     $url = rc_h($it["~DETAIL_PAGE_URL"]);
     ob_start(); ?>
-<div class="rc-card" data-item="<?= rc_h(json_encode($itemData)) ?>">
+<div class="rc-card" data-item="<?= rc_h(json_encode(rc_item_data($it))) ?>">
     <a class="rc-card__img" href="<?= $url ?>" tabindex="-1">
         <?php if ($src): ?><img src="<?= rc_h($src) ?>" alt="<?= rc_h($it["~NAME"]) ?>" loading="lazy" decoding="async"><?php endif; ?>
         <?php if ($stickers): ?><span class="rc-card__stickers"><?= $stickers ?></span><?php endif; ?>

@@ -61,6 +61,20 @@ CHECKS = [
         "not": ["page-top-wrapper"],
         "h1": 1,
     },
+    # посадка распродажи (ИБ «Распродажа образцов: тексты страницы», 195) — предпросмотр, пока она неактивна
+    {
+        "path": SALE + (NEW + "&" if NEW else "?") + "rc_lp=1",
+        "has": [
+            'class="rc-lp"',
+            'class="lp-hero"',
+            'class="lp-card"',
+            'data-lp-form="zapis"',
+            "/rc/css/sale-lp.css",
+            'id="rc-footer"',
+        ],
+        "not": ['class="rc-shero"'],
+        "h1": 1,
+    },
     {
         "path": "/contacts/" + NEW,
         "has": ['id="rc-header"', 'id="pagetitle"', 'id="rc-footer"'],
