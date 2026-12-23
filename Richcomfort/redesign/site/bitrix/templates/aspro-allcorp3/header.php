@@ -15,6 +15,9 @@ if (is_file($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/flag.php')) 
 		rc_assets();
 	}
 }
+// Sheer: canonical, noindex служебных, разметка цены и крошек, главное фото. Откат: RC_SEO_ON = false в файле.
+if (is_file($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/seo.php'))
+	include_once($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/seo.php');
 ?><!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?=LANGUAGE_ID?>" lang="<?=LANGUAGE_ID?>" class="<?=($_SESSION['SESS_INCLUDE_AREAS'] ? 'bx_editmode ' : '')?><?=strpos( $_SERVER['HTTP_USER_AGENT'], 'MSIE 7.0' ) ? 'ie ie7' : ''?> <?=strpos( $_SERVER['HTTP_USER_AGENT'], 'MSIE 8.0' ) ? 'ie ie8' : ''?> <?=strpos( $_SERVER['HTTP_USER_AGENT'], 'MSIE 7.0' ) ? 'ie ie9' : ''?>">
 	<head>

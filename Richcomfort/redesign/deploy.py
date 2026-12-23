@@ -47,8 +47,12 @@ CHECKS = [
             'id="rc-footer"',
             "/rc/css/",
             "rc-overlay",
+            # первый экран — ИБ «Главный экран (главная страница)», 194
+            'class="rc-first"',
+            'class="rc-first__kpi"',
+            'id="zayavka"',
         ],
-        "not": ['id="mobileheader"', 'id="footer"'],
+        "not": ['id="mobileheader"', 'id="footer"', "rc-hero__slides"],
         "h1": 1,
     },
     {

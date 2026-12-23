@@ -7,8 +7,7 @@ require_once __DIR__ . "/lib.php";
 \Bitrix\Main\Loader::includeModule("iblock");
 global $APPLICATION;
 
-const RC_BANNERS_IB = 167; // «Большие баннеры»
-const RC_BANNERS_SECTION = 500; // баннеры главной
+const RC_HERO_IB_CODE = "rc_main_hero"; // «Главный экран (главная страница)», ИБ 194
 const RC_SERVICES_IB = 186;
 const RC_DESIGN_SERVICE = "dizayn-proekt-kuhni-v-podarok";
 
@@ -33,22 +32,17 @@ $rcImg = function ($id, $w, $h, $crop = false) {
 };
 
 // --- данные ---
-$banners = [];
-$r = CIBlockElement::GetList(
+// Первый экран — инфоблок «Главный экран (главная страница)»: первый активный элемент
+$hero = null;
+$ob = CIBlockElement::GetList(
     ["SORT" => "ASC", "ID" => "ASC"],
-    [
-        "IBLOCK_ID" => RC_BANNERS_IB,
-        "SECTION_ID" => RC_BANNERS_SECTION,
-        "ACTIVE" => "Y",
-        "ACTIVE_DATE" => "Y",
-    ],
+    ["IBLOCK_CODE" => RC_HERO_IB_CODE, "ACTIVE" => "Y", "ACTIVE_DATE" => "Y"],
     false,
-    ["nTopCount" => 6],
-);
-while ($ob = $r->GetNextElement()) {
-    $f = $ob->GetFields();
-    $f["P"] = $ob->GetProperties();
-    $banners[] = $f;
+    ["nTopCount" => 1],
+)->GetNextElement();
+if ($ob) {
+    $hero = $ob->GetFields();
+    $hero["P"] = $ob->GetProperties();
 }
 
 $sales = [];
@@ -153,49 +147,70 @@ foreach (preg_split('/<br\s*\/?>|\R/iu', strip_tags($raw, "<br>")) as $line) {
 ?>
 <div class="rc-home">
 
-<?php if ($banners): ?>
-<section class="rc-hero" data-rc-slider>
-    <div class="rc-hero__slides">
-        <?php foreach ($banners as $i => $b):
-            $pic = (int) ($b["DETAIL_PICTURE"] ?: $b["PREVIEW_PICTURE"]);
-            $src = $pic ? CFile::GetPath($pic) : "";
-            $btnText = trim((string) ($b["P"]["BUTTON1TEXT"]["VALUE"] ?? ""));
-            $btnLink = trim((string) ($b["P"]["BUTTON1LINK"]["VALUE"] ?? ""));
-            $top = trim((string) ($b["P"]["TOP_TEXT"]["VALUE"] ?? ""));
-            $accent = trim((string) ($b["P"]["TITLE_ACCENT"]["VALUE"] ?? ""));
-            $tag = $i === 0 ? "h1" : "div";
-            ?>
-            <div class="rc-hero__slide<?= $i === 0 ? " is-active" : "" ?>" data-rc-slide aria-hidden="<?= $i === 0 ? "false" : "true" ?>">
-                <?php if ($src): ?><img class="rc-hero__bg" src="<?= rc_h($src) ?>" alt="" <?= $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>><?php endif; ?>
-                <div class="rc-wrap rc-hero__content">
-                    <?php if ($top !== ""): ?><div class="rc-hero__top"><?= rc_h($top) ?></div><?php endif; ?>
-                    <<?= $tag ?> class="rc-hero__title"><?= $b["NAME"] ?><?php if ($accent !== ""): ?> <span class="rc-hero__accent"><?= rc_h($accent) ?></span><?php endif; ?></<?= $tag ?>>
-                    <?php if (trim(strip_tags($b["~PREVIEW_TEXT"])) !== ""): ?><div class="rc-hero__text"><?= $b["PREVIEW_TEXT_TYPE"] === "html" ? $b["~PREVIEW_TEXT"] : $b["PREVIEW_TEXT"] ?></div><?php endif; ?>
-                    <?php if ($btnText !== "" && $btnLink !== ""): ?><a class="rc-btn rc-btn--lg" href="<?= rc_h($btnLink) ?>"><?= rc_h($btnText) ?></a><?php endif; ?>
-                </div>
+<?php if ($hero):
+    $hp = $hero["P"];
+    $hv = fn($code) => trim((string) ($hp[$code]["~VALUE"] ?? ""));
+    $heroBg = $rcImg((int) $hero["DETAIL_PICTURE"], 1920, 1920);
+    $heroTicks = array_filter(array_map("trim", (array) ($hp["TICKS"]["~VALUE"] ?? [])), "strlen");
+    $heroKpi = [];
+    foreach ((array) ($hp["KPI"]["~VALUE"] ?? []) as $i => $v) {
+        if (trim($v) !== "") {
+            $heroKpi[] = [trim($v), trim((string) ($hp["KPI"]["~DESCRIPTION"][$i] ?? ""))];
+        }
+    }
+    $heroBtns = [["BTN1", "rc-hbtn"], ["BTN2", "rc-hbtn rc-hbtn--line"]];
+    $heroCardImg = $rcImg((int) $hp["CARD_IMAGE"]["VALUE"], 1200, 1200);
+    $heroPhone = $rcPhones[0] ?? null;
+    ?>
+<section class="rc-first">
+    <?php if ($heroBg !== ""): ?><img class="rc-first__bg" src="<?= rc_h($heroBg) ?>" alt="" fetchpriority="high"><?php endif; ?>
+    <div class="rc-wrap rc-first__in">
+        <div class="rc-first__main">
+            <?php if ($hv("BADGE") !== ""): ?><p class="rc-first__pill"><?= rc_h($hv("BADGE")) ?></p><?php endif; ?>
+            <h1 class="rc-first__title"><?= rc_h($hero["~NAME"]) ?><?php if ($hv("TITLE_ACCENT") !== ""): ?> <em><?= rc_h($hv("TITLE_ACCENT")) ?></em><?php endif; ?></h1>
+            <?php if (trim($hero["~PREVIEW_TEXT"]) !== ""): ?><p class="rc-first__text"><?= nl2br(rc_h(trim($hero["~PREVIEW_TEXT"]))) ?></p><?php endif; ?>
+            <?php if ($heroTicks): ?>
+                <ul class="rc-first__ticks">
+                    <?php foreach ($heroTicks as $t): ?><li><?= rc_h($t) ?></li><?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <div class="rc-first__cta">
+                <?php foreach ($heroBtns as [$code, $cls]):
+                    if ($hv($code . "_TEXT") !== "" && $hv($code . "_LINK") !== ""): ?>
+                        <a class="<?= $cls ?>" href="<?= rc_h($hv($code . "_LINK")) ?>"><?= rc_h($hv($code . "_TEXT")) ?></a>
+                    <?php endif;
+                endforeach; ?>
             </div>
-        <?php
-        endforeach; ?>
-    </div>
-    <div class="rc-wrap rc-hero__bottom">
-        <?php if ($sales): $s = $sales[0]; ?>
-            <a class="rc-badge" href="<?= rc_h($s["~DETAIL_PAGE_URL"]) ?>">
-                <?php if ($s["SPLIT"]): ?>
-                    <span class="rc-badge__num"><span class="rc-badge__pre">до</span>-<?= rc_h($s["SPLIT"]["num"]) ?>%</span>
-                    <span class="rc-badge__text"><?= rc_h($s["SPLIT"]["rest"]) ?></span>
-                <?php else: ?>
-                    <span class="rc-badge__text"><?= $s["NAME"] ?></span>
-                <?php endif; ?>
+        </div>
+        <?php if ($hv("CARD_LINK") !== ""): ?>
+            <a class="rc-first__card" href="<?= rc_h($hv("CARD_LINK")) ?>">
+                <?php if ($heroCardImg !== ""): ?><img src="<?= rc_h($heroCardImg) ?>" alt="<?= rc_h($hv("CARD_TITLE")) ?>"><?php endif; ?>
+                <span class="rc-first__card-body">
+                    <?php if ($hv("CARD_BIG") !== ""): ?><b class="rc-first__card-big"><?= rc_h($hv("CARD_BIG")) ?></b><?php endif; ?>
+                    <?php if ($hv("CARD_TITLE") !== ""): ?><span class="rc-first__card-title"><?= rc_h($hv("CARD_TITLE")) ?></span><?php endif; ?>
+                    <?php if ($hv("CARD_TEXT") !== ""): ?><span class="rc-first__card-text"><?= rc_h($hv("CARD_TEXT")) ?></span><?php endif; ?>
+                    <?php if ($hv("CARD_MORE") !== ""): ?><span class="rc-first__card-more"><?= rc_h($hv("CARD_MORE")) ?> →</span><?php endif; ?>
+                </span>
             </a>
         <?php endif; ?>
-        <?php if (count($banners) > 1): ?>
-            <div class="rc-arrows">
-                <button class="rc-arrow" type="button" data-rc-prev aria-label="Предыдущий слайд"><?= rc_icon("prev") ?></button>
-                <button class="rc-arrow rc-arrow--next" type="button" data-rc-next aria-label="Следующий слайд"><?= rc_icon("prev") ?></button>
+        <?php if ($heroKpi): ?>
+            <div class="rc-first__kpi">
+                <?php foreach ($heroKpi as [$num, $label]): ?>
+                    <div><b><?= rc_h($num) ?></b><?php if ($label !== ""): ?><span><?= rc_h($label) ?></span><?php endif; ?></div>
+                <?php endforeach; ?>
             </div>
         <?php endif; ?>
+        <?php if ($hv("KPI_NOTE") !== ""): ?><p class="rc-first__note"><?= rc_h($hv("KPI_NOTE")) ?></p><?php endif; ?>
     </div>
 </section>
+<?php if (($hp["MBAR_ON"]["VALUE_XML_ID"] ?? "") === "Y"): ?>
+    <div class="rc-mbar">
+        <?php if ($heroPhone && $hv("MBAR_CALL") !== ""): ?><a class="rc-hbtn rc-hbtn--line" href="<?= rc_h($heroPhone["href"]) ?>"><?= rc_h($hv("MBAR_CALL")) ?></a><?php endif; ?>
+        <?php if ($hv("MBAR_TEXT") !== "" && $hv("MBAR_LINK") !== ""): ?><a class="rc-hbtn" href="<?= rc_h($hv("MBAR_LINK")) ?>"><?= rc_h($hv("MBAR_TEXT")) ?></a><?php endif; ?>
+    </div>
+<?php endif; ?>
+<?php else: ?>
+<h1 class="rc-sr"><?php $APPLICATION->ShowTitle(false); ?></h1>
 <?php endif; ?>
 
 <?php if ($tabs): ?>
@@ -341,7 +356,7 @@ foreach (preg_split('/<br\s*\/?>|\R/iu', strip_tags($raw, "<br>")) as $line) {
     </div>
 </section>
 
-<section class="rc-lead" style="--rc-img:url('<?= RC_DIR ?>/img/bg-form.webp')">
+<section class="rc-lead" id="zayavka" style="--rc-img:url('<?= RC_DIR ?>/img/bg-form.webp')">
     <div class="rc-wrap"><div class="rc-lead__inner">
         <div class="rc-lead__info">
             <?= rc_head("форма связи", "Оставьте заявку") ?>

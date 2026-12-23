@@ -94,85 +94,6 @@
     });
   }
 
-  function initSlider() {
-    var root = document.querySelector("[data-rc-slider]");
-    if (!root) return;
-    var slides = root.querySelectorAll("[data-rc-slide]");
-    var prev = root.querySelector("[data-rc-prev]");
-    var next = root.querySelector("[data-rc-next]");
-    if (slides.length < 2) {
-      if (prev) prev.closest(".rc-arrows").hidden = true;
-      return;
-    }
-    var cur = 0;
-    var timer = null;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function show(i) {
-      cur = (i + slides.length) % slides.length;
-      slides.forEach(function (s, k) {
-        var on = k === cur;
-        s.classList.toggle("is-active", on);
-        s.setAttribute("aria-hidden", on ? "false" : "true");
-        var img = s.querySelector("img[loading='lazy']");
-        if (on && img) img.loading = "eager";
-      });
-    }
-    function play() {
-      if (reduce) return;
-      stop();
-      timer = window.setInterval(function () {
-        show(cur + 1);
-      }, 7000);
-    }
-    function stop() {
-      if (timer) window.clearInterval(timer);
-      timer = null;
-    }
-
-    if (prev)
-      prev.addEventListener("click", function () {
-        show(cur - 1);
-        play();
-      });
-    if (next)
-      next.addEventListener("click", function () {
-        show(cur + 1);
-        play();
-      });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", play);
-    root.addEventListener("focusin", stop);
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop();
-      else play();
-    });
-
-    // свайп на телефоне
-    var x0 = null;
-    root.addEventListener(
-      "touchstart",
-      function (e) {
-        x0 = e.touches[0].clientX;
-      },
-      { passive: true },
-    );
-    root.addEventListener(
-      "touchend",
-      function (e) {
-        if (x0 === null) return;
-        var dx = e.changedTouches[0].clientX - x0;
-        x0 = null;
-        if (Math.abs(dx) > 50) {
-          show(cur + (dx < 0 ? 1 : -1));
-          play();
-        }
-      },
-      { passive: true },
-    );
-    play();
-  }
-
   // Корзина: кнопка панели открывает летающую корзину Аспро (её вкладки скрыты в CSS) и показывает счётчик
   function initCart() {
     var link = document.querySelector("[data-rc-cart]");
@@ -268,7 +189,6 @@
     initHeader();
     initCart();
     initTabs();
-    initSlider();
     initThanks();
     initLeadForm();
   }

@@ -1,0 +1,276 @@
+<?php
+if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
+    die();
+}
+// Sheer, SEO-техничка. Правит готовый HTML страницы перед отправкой, на базу не влияет.
+// Отключить всё: RC_SEO_ON = false. Подключается первой строкой в header.php шаблона.
+const RC_SEO_ON = true;
+const RC_SEO_HOST = "https://richcomfort.ru";
+// Служебные страницы и демо-набор шаблона: открываются, но в поиск не идут.
+const RC_SEO_NOINDEX = "#^/(cabinet|cart|search|landings|tariffs|price|info/more|company/partners|company/docs)/#";
+// Пакет 2: title и description служебных страниц. Пусто — оставить как есть.
+const RC_SEO_META = [
+    "/company/" => ["О салоне Rich Comfort в Краснодаре | Немецкие кухни Häcker", "Rich Comfort — официальный представитель Häcker, Beckermann, Lattoflex и ГеосИдеал в Краснодарском крае. Салон на ул. Красных Партизан, 501: выставочные кухни, напольные покрытия, техника."],
+    "/contacts/" => ["Контакты салона Rich Comfort в Краснодаре — адрес и телефон", "Салон Rich Comfort: Краснодар, ул. Красных Партизан, 501. Будни 10:00–20:00, выходные 10:00–19:00. Телефон +7 918 210-44-44, парковку можно забронировать по звонку."],
+    "/sales/" => ["Акции и скидки на кухни в Краснодаре | Rich Comfort", "Текущие акции салона Rich Comfort: скидка до 70% на выставочные образцы немецких кухонь. Краснодар, ул. Красных Партизан, 501."],
+    "/sales/skidka-do-70-na-vystavochnye-obraztsy-nemetskikh-kukhon/" => ["Распродажа выставочных немецких кухонь в Краснодаре, скидки до 70%", "Выставочные образцы немецких кухонь со скидкой до 70% в Краснодаре. Посмотреть кухни можно в салоне Rich Comfort, ул. Красных Партизан, 501."],
+    "/services/" => ["Услуги салона Rich Comfort — дизайн-проект кухни в подарок", "Дизайн-проект кухни в подарок при покупке: планировка, визуализация и подбор материалов. Салон Rich Comfort в Краснодаре."],
+    "/company/brands/" => ["Производители кухонь, техники и отделки | Rich Comfort", "Бренды в салоне Rich Comfort: Häcker, ГеосИдеал, Bertazzoni, Kuppersbusch, Atlas Concorde, Kerama Marazzi и другие. Образцы можно посмотреть в салоне в Краснодаре."],
+    "/company/licenses/" => ["Лицензии и сертификаты | Rich Comfort", "Сертификаты и документы салона Rich Comfort, официального представителя фабрики Häcker в Краснодаре."],
+    "/company/requisites/" => ["Реквизиты ООО «СТАНДАРТ» | Rich Comfort", "Реквизиты ООО «СТАНДАРТ» (ИНН 2308112367), салон Rich Comfort в Краснодаре: для договоров и оплаты по счёту."],
+    "/company/reviews/" => ["Отзывы о салоне Rich Comfort в Краснодаре", "Отзывы покупателей кухонь, напольных покрытий и дверей в салоне Rich Comfort. Оставьте свой отзыв после покупки."],
+];
+
+if (RC_SEO_ON && !defined("RC_SEO_LOADED")) {
+    define("RC_SEO_LOADED", true);
+    // 10000 — после ленивой загрузки Аспро и webp
+    AddEventHandler("main", "OnEndBufferContent", "rc_seo_buffer", 10000);
+}
+
+function rc_seo_buffer(&$content)
+{
+    if (defined("ADMIN_SECTION") || !is_string($content) || stripos($content, "</head>") === false) {
+        return;
+    }
+    $path = (string) parse_url((string) ($_SERVER["REQUEST_URI"] ?? "/"), PHP_URL_PATH);
+    $page = 0;
+    foreach ($_GET as $k => $v) {
+        if (preg_match("#^PAGEN_\\d+$#", (string) $k) && is_string($v) && ctype_digit($v) && (int) $v > 1) {
+            $page = (int) $v;
+            $pageKey = (string) $k;
+        }
+    }
+    $new = rc_seo_html($content, $path === "" ? "/" : $path, defined("ERROR_404") && ERROR_404 === "Y", $page, $pageKey ?? "");
+    if (is_string($new) && $new !== "") {
+        $content = $new;
+    }
+}
+
+function rc_seo_html($html, $path, $is404 = false, $page = 0, $pageKey = "")
+{
+    $path = preg_replace("#/index\.php$#", "/", $path);
+    $head = "";
+    if (!$is404) {
+        $html = rc_seo_meta($html, $path, $page);
+    }
+
+    // 1. Заглушки «описание сайта» и «ключевые слова»
+    $html = rc_seo_re('#<meta (?:name|property)="(?:description|keywords|og:description|twitter:description)" content="(?:описание сайта|ключевые слова)"\s*/?>\s*#u', "", $html);
+
+    // 2. noindex
+    if (!$is404 && preg_match(RC_SEO_NOINDEX, $path)) {
+        $html = rc_seo_re('#<meta name="robots"[^>]*>\s*#i', "", $html);
+        $head .= '<meta name="robots" content="noindex, follow">' . "\n";
+    }
+
+    // Пакет 2.1: на 2-й и дальше странице Аспро сам ставит canonical на первую — убираем, ниже встанет свой
+    if (!$is404 && $page > 1 && strpos($path, "/filter/") === false) {
+        $html = rc_seo_re('#<link\b[^>]*\brel="canonical"[^>]*>\s*#i', "", $html);
+    }
+
+    // 3. Canonical. Фильтры не трогаем, пока нет раздела «Кухни в наличии».
+    if (!$is404 && stripos($html, 'rel="canonical"') === false && strpos($path, "/filter/") === false) {
+        $canon = rc_seo_canonical($html, $path) . ($page > 1 ? "?" . $pageKey . "=" . $page : "");
+        $head .= '<link rel="canonical" href="' . RC_SEO_HOST . htmlspecialchars($canon, ENT_QUOTES, "UTF-8") . '">' . "\n";
+    }
+
+    if (strpos($path, "/product/") === 0) {
+        // 4. Валюта в разметке: всегда рубли
+        $html = rc_seo_re('#(itemprop="priceCurrency"\s+content=")[^"]*"#', '${1}RUB"', $html);
+        $html = rc_seo_re(
+            '#(<meta itemprop="price" content="[^"]+"\s*/?>)(?!(?:(?!itemprop="(?:price|offers)").){0,600}itemprop="priceCurrency")#s',
+            '$1<meta itemprop="priceCurrency" content="RUB">',
+            $html,
+        );
+        // 5. Крошки для поиска там, где их съел большой баннер
+        if (!$is404 && strpos($html, "BreadcrumbList") === false) {
+            $head .= rc_seo_crumbs($html, $path);
+        }
+        // 6а. Первое фото карточки
+        $html = rc_seo_re(
+            '#<img class="lazyload (catalog-detail__gallery__picture)#',
+            '<img fetchpriority="high" class="lazyload $1',
+            $html,
+            1,
+        );
+    }
+
+    // 6б. Большой баннер над карточкой
+    $html = preg_replace_callback(
+        '#<div class="lazyload ([^"]*banners-big__item[^"]*)" style="background-image:\s*url\(data:[^)]*\);([^"]*)"([^>]*?)\sdata-bg="([^"]+)"#',
+        fn($m) => '<div class="' . $m[1] . '" style="background-image:url(\'' . $m[4] . '\');' . $m[2] . '"' . $m[3],
+        $html,
+        1,
+    ) ?? $html;
+
+    // 6в. Главное фото грузится сразу, а не после скриптов
+    $html = preg_replace_callback(
+        '#<img\b[^>]*fetchpriority="high"[^>]*>#',
+        function ($m) {
+            if (!preg_match('#\sdata-src="([^"]+)"#', $m[0], $s) || strpos($m[0], "lazyload") === false) {
+                return $m[0];
+            }
+            $t = str_replace($s[0], "", $m[0]);
+            $t = preg_replace('#\ssrc="data:[^"]*"#', ' src="' . addcslashes($s[1], '\\$') . '"', $t, 1);
+            return preg_replace('#class="lazyload\s*#', 'class="', $t, 1);
+        },
+        $html,
+    ) ?? $html;
+
+    // 7. Заголовки
+    if (!$is404) {
+        $html = rc_seo_headings($html, $path);
+    }
+
+    if ($head !== "") {
+        $pos = stripos($html, "</head>");
+        $html = substr($html, 0, $pos) . $head . substr($html, $pos);
+    }
+    return $html;
+}
+
+function rc_seo_re($re, $to, $html, $limit = -1)
+{
+    return preg_replace($re, $to, $html, $limit) ?? $html;
+}
+
+// Адрес товара берём из его же разметки: товар открывается и по чужому разделу.
+function rc_seo_canonical($html, $path)
+{
+    $code = basename(rtrim($path, "/"));
+    if (strpos($path, "/product/") === 0 && $code !== "product" && preg_match_all('#itemprop="url" href="(/product/[^"?]+)#', $html, $m)) {
+        foreach ($m[1] as $u) {
+            if (basename(rtrim($u, "/")) === $code) {
+                return $u;
+            }
+        }
+    }
+    return $path;
+}
+
+function rc_seo_crumbs($html, $path)
+{
+    $parts = explode("/", trim($path, "/"));
+    if (
+        count($parts) < 3 ||
+        !preg_match('#<meta itemprop="category" content="([^"]+)"#', $html, $c) ||
+        !preg_match("#<h1[^>]*>(.*?)</h1>#s", $html, $h)
+    ) {
+        return "";
+    }
+    $dec = fn($s) => trim(preg_replace("/\s+/u", " ", html_entity_decode(strip_tags($s), ENT_QUOTES, "UTF-8")));
+    $names = array_merge(["Продукты"], array_map($dec, explode("/", $c[1])), [$dec($h[1])]);
+    if (count($names) !== count($parts) || in_array("", $names, true)) {
+        return "";
+    }
+    $items = [["@type" => "ListItem", "position" => 1, "name" => "Главная", "item" => RC_SEO_HOST . "/"]];
+    $url = "/";
+    foreach ($parts as $i => $p) {
+        $url .= $p . "/";
+        $items[] = ["@type" => "ListItem", "position" => $i + 2, "name" => $names[$i], "item" => RC_SEO_HOST . $url];
+    }
+    return '<script type="application/ld+json" data-skip-moving="true">' .
+        json_encode(
+            ["@context" => "https://schema.org", "@type" => "BreadcrumbList", "itemListElement" => $items],
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG,
+        ) .
+        "</script>\n";
+}
+
+// Пакет 2: свои title/description служебных страниц и брендов, номер страницы в пагинации.
+function rc_seo_meta($html, $path, $page)
+{
+    $esc = fn($t) => htmlspecialchars($t, ENT_QUOTES, "UTF-8");
+    $set = [];
+    if (isset(RC_SEO_META[$path])) {
+        $set = RC_SEO_META[$path];
+    } elseif (preg_match("#^/company/brands/[a-z0-9-]+/$#", $path) && preg_match("#<h1[^>]*>(.*?)</h1>#s", $html, $h)) {
+        $b = trim(preg_replace("/\\s+/u", " ", html_entity_decode(strip_tags($h[1]), ENT_QUOTES, "UTF-8")));
+        $b = $b === "Hacker" ? "Häcker" : $b;
+        if ($b !== "") {
+            $set = [$b . " купить в Краснодаре | Rich Comfort", $b . " в салоне Rich Comfort в Краснодаре: продукция бренда, образцы в салоне на ул. Красных Партизан, 501. Консультация и подбор."];
+        }
+    }
+    if ($set) {
+        $html = rc_seo_set($html, $set[0], $set[1]);
+    }
+    $html = rc_seo_card_desc($html, $path);
+    if ($page > 1) {
+        $html = preg_replace_callback("#<title>(.*?)</title>#s", fn($m) => "<title>" . $m[1] . " — страница " . $page . "</title>", $html, 1) ?? $html;
+        $html = preg_replace_callback('#(<meta name="description" content=")([^"]*)#', fn($m) => $m[1] . "Страница " . $page . ". " . $m[2], $html, 1) ?? $html;
+    }
+    return $html;
+}
+
+// Пакет 3: title, description и те же значения для соцсетей (og)
+function rc_seo_set($html, $title, $desc)
+{
+    $esc = fn($t) => htmlspecialchars($t, ENT_QUOTES, "UTF-8");
+    if ($title !== "") {
+        $html = rc_seo_re("#<title>.*?</title>#s", "<title>" . $esc($title) . "</title>", $html, 1);
+        $html = rc_seo_re('#<meta property="og:title"[^>]*>#', '<meta property="og:title" content="' . $esc($title) . '"/>', $html, 1);
+    }
+    $html = rc_seo_re('#<meta (?:name="description"|property="og:description")[^>]*>\s*#i', "", $html);
+    return rc_seo_re("#</title>#", "</title>\n" . '<meta name="description" content="' . $esc($desc) . '">' . "\n" . '<meta property="og:description" content="' . $esc($desc) . '"/>', $html, 1);
+}
+
+// Пакет 3: в описание карточки кухни добавляем фасад и гарантию из её же характеристик
+function rc_seo_card_desc($html, $path)
+{
+    if (!preg_match("#^/product/kukhni/(hacker|geosideal)/[^/]+/$#", $path) || !preg_match('#<meta name="description" content="([^"]*)"#', $html, $d)) {
+        return $html;
+    }
+    $clean = fn($t) => trim(preg_replace("/\\s+/u", " ", html_entity_decode(strip_tags($t), ENT_QUOTES, "UTF-8")));
+    preg_match_all('#js-prop-title">(.*?)</div>.{0,200}?js-prop-value">(.*?)</div>#s', $html, $m, PREG_SET_ORDER);
+    $p = [];
+    foreach ($m as $x) {
+        $p[$clean($x[1])] ??= $clean($x[2]);
+    }
+    $front = $p["Фасады"] ?? ($p["Поверхность"] ?? "");
+    $add = [];
+    if ($front !== "" && mb_strlen($front, "UTF-8") <= 70) {
+        $add[] = "фасады — " . preg_replace_callback("/(^|, )(\\p{Lu})(?=\\p{Ll})/u", fn($x) => $x[1] . mb_strtolower($x[2], "UTF-8"), $front);
+    }
+    if (preg_match("/^\\d+$/", $p["Гарантия, лет"] ?? "")) {
+        $g = (int) $p["Гарантия, лет"];
+        $add[] = "гарантия " . $g . " лет";
+    }
+    $desc = html_entity_decode($d[1], ENT_QUOTES, "UTF-8");
+    $cut = mb_strpos($desc, "в Краснодаре. ", 0, "UTF-8");
+    if (!$add || $cut === false || strpos($desc, " — ") === false) {
+        return $html;
+    }
+    $cut += mb_strlen("в Краснодаре. ", "UTF-8");
+    $txt = implode(", ", $add) . ". ";
+    $txt = mb_strtoupper(mb_substr($txt, 0, 1, "UTF-8"), "UTF-8") . mb_substr($txt, 1, null, "UTF-8");
+    return rc_seo_set($html, "", mb_substr($desc, 0, $cut, "UTF-8") . $txt . mb_substr($desc, $cut, null, "UTF-8"));
+}
+
+// Пакет 3: уровни заголовков. Вид сохраняют классы и отступы, меняются только теги.
+function rc_seo_headings($html, $path)
+{
+    $html = rc_seo_re('#<h4 class="basket__heading-title([^"]*)">(.*?)</h4>#s', '<div class="basket__heading-title$1" style="font-weight:700">$2</div>', $html);
+    if (preg_match("#^/product/kukhni/[^/]+/[^/]+/$#", $path) && ($i = strpos($html, "catalog-detail__detailtext")) !== false) {
+        $body = substr($html, $i);
+        $body = rc_seo_re("#<h4>(.*?)</h4>#s", '<h2 class="rc-h4">$1</h2>', $body);
+        $body = rc_seo_re("#<h3>(.*?)</h3>#s", '<h2 class="rc-h3">$1</h2>', $body);
+        $html = substr($html, 0, $i) . $body;
+        // Те же значения, что у h3 и h4 в теме Аспро
+        $css = ".rc-h3,.rc-h4{font-weight:700;color:var(--white_text_black)}.rc-h3{font-size:1.7333em;line-height:calc(1em + 14px);margin:46px 0 25px}.rc-h4{font-size:1.375em;line-height:calc(1em + 10px);margin:30px 0 25px}.rc-h3:first-child,.rc-h4:first-child{margin-top:0}ul+.rc-h3,ul+.rc-h4,ol+.rc-h3,ol+.rc-h4{margin-top:28px}";
+        $html = rc_seo_re("#</head>#", "<style>" . $css . "</style></head>", $html, 1);
+    }
+    if ($path === "/company/brands/hacker/") {
+        $html = rc_seo_re("#(<h1[^>]*>\\s*)Hacker(\\s*</h1>)#", '${1}Häcker$2', $html, 1);
+    }
+    if ($path === "/") {
+        $html = rc_seo_re('#(<h2 class="rc-head__title">)продукция(</h2>)#u', '${1}Акции и новинки$2', $html, 1);
+        // Старый набор og с адресом другого домена
+        if (strpos($html, 'og:url" content="https://ричкомфорт.рф') !== false && substr_count($html, 'property="og:title"') > 1) {
+            $html = rc_seo_re('#<meta property="og:title" content="Рич Комфорт"\s*/?>.*?<meta property="og:locale"[^>]*>\s*#s', "", $html, 1);
+        }
+    }
+    if ($path === "/sales/skidka-do-70-na-vystavochnye-obraztsy-nemetskikh-kukhon/") {
+        $html = rc_seo_re('#(<h1 class="rc-shero__title">.*?<span class="rc-shero__num">)-70%#s', '${1}70%', $html, 1);
+    }
+    return $html;
+}
