@@ -1,0 +1,10 @@
+--- local/templates/pks/pks-telegram.php	2026-12-24 11:47:25
++++ local/templates/pks/pks-telegram.php	2026-12-24 11:51:06
+@@ -239,6 +239,7 @@
+     $lines[] = 'Сайт: ' . $host;
+ 
+     $fields = array(
++        'usr-city' => 'Город',
+         'usr-name' => 'Имя',
+         'usr-tel' => 'Телефон',
+         'usr-mail' => 'Почта',

@@ -1,0 +1,37 @@
+--- local/templates/pks/pks-b24.php	2026-12-24 11:47:25
++++ local/templates/pks/pks-b24.php	2026-12-24 11:51:06
+@@ -183,6 +183,13 @@
+     return isset($map[$name]) ? (int)$map[$name] : 0;
+ }
+ 
++// Город, выбранный клиентом в форме (поле usr-city), — главнее домена и кода телефона
++function pks_b24_form_city(array $post)
++{
++    $name = isset($post['usr-city']) ? pks_b24_clean($post['usr-city']) : '';
++    return pks_b24_city_enum_id($name) > 0 ? $name : '';
++}
++
+ function pks_b24_add_deal($title, $comments, $contactId, $opportunity = null, $city = '')
+ {
+     $fields = array(
+@@ -230,12 +237,15 @@
+     $msg = isset($post['usr-msg']) ? pks_b24_clean($post['usr-msg']) : '';
+     $page = isset($post['page-url']) ? pks_b24_clean($post['page-url']) : '';
+     $host = isset($_SERVER['HTTP_HOST']) ? (string)$_SERVER['HTTP_HOST'] : 'pksmarket.ru';
+-    $city = pks_b24_city_name();
++    $city = pks_b24_form_city($post);
+     $cityNote = '';
+-    $phoneCity = $city === 'Краснодар' ? pks_b24_city_from_phone($phone) : '';
+-    if ($phoneCity !== '') {
+-        $cityNote = ' (по телефону; заявка с сайта Краснодара)';
+-        $city = $phoneCity;
++    if ($city === '') {
++        $city = pks_b24_city_name();
++        $phoneCity = $city === 'Краснодар' ? pks_b24_city_from_phone($phone) : '';
++        if ($phoneCity !== '') {
++            $cityNote = ' (по телефону; заявка с сайта Краснодара)';
++            $city = $phoneCity;
++        }
+     }
+ 
+     $lines = array();

@@ -1,0 +1,236 @@
+--- a/include/forms/buy-click.php	2026-12-24 11:50:17
++++ b/include/forms/buy-click.php	2026-12-24 11:51:25
+@@ -13,6 +13,14 @@
+ 			<div class="item-form">
+ 				<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required="">
+ 			</div>
++			<div class="item-form">
++				<select name="usr-city" aria-label="Город" required>
++					<option value="" disabled selected>Выберите город</option>
++					<option>Краснодар</option>
++					<option>Симферополь</option>
++					<option>Мариуполь</option>
++				</select>
++			</div>
+ 			<input type="submit" value="отправить" class="btn-main">
+ 			<div class="checkbox">
+ 				<label>
+--- a/include/forms/call-b2b.php	2026-12-24 11:50:17
++++ b/include/forms/call-b2b.php	2026-12-24 11:51:25
+@@ -11,6 +11,14 @@
+ 				<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required="">
+ 			</div>
+ 			<div class="item-form">
++				<select name="usr-city" aria-label="Город" required>
++					<option value="" disabled selected>Выберите город</option>
++					<option>Краснодар</option>
++					<option>Симферополь</option>
++					<option>Мариуполь</option>
++				</select>
++			</div>
++			<div class="item-form">
+ 				<input name="usr-company" type="text" placeholder="Компания">
+ 			</div>
+ 			<div class="item-form">
+--- a/include/forms/consultation-contacts.php	2026-12-24 11:50:17
++++ b/include/forms/consultation-contacts.php	2026-12-24 11:51:25
+@@ -17,6 +17,14 @@
+ 							<div class="item-form">
+ 								<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required>
+ 							</div>
++							<div class="item-form">
++								<select name="usr-city" aria-label="Город" required>
++									<option value="" disabled selected>Выберите город</option>
++									<option>Краснодар</option>
++									<option>Симферополь</option>
++									<option>Мариуполь</option>
++								</select>
++							</div>
+ 						</div>
+ 						<div class="col-md-6">
+ 							<div class="item-form">
+--- a/include/forms/consultation-delivery.php	2026-12-24 11:50:17
++++ b/include/forms/consultation-delivery.php	2026-12-24 11:51:25
+@@ -17,6 +17,14 @@
+ 						<div class="item-form">
+ 							<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required>
+ 						</div>
++						<div class="item-form">
++							<select name="usr-city" aria-label="Город" required>
++								<option value="" disabled selected>Выберите город</option>
++								<option>Краснодар</option>
++								<option>Симферополь</option>
++								<option>Мариуполь</option>
++							</select>
++						</div>
+ 						<input type="submit" value="отправить" class="btn-main">
+ 					</div>
+ 					<div class="checkbox">
+--- a/include/forms/consultation.php	2026-12-24 11:50:17
++++ b/include/forms/consultation.php	2026-12-24 11:51:25
+@@ -17,6 +17,14 @@
+ 						<div class="item-form">
+ 							<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required>
+ 						</div>
++						<div class="item-form">
++							<select name="usr-city" aria-label="Город" required>
++								<option value="" disabled selected>Выберите город</option>
++								<option>Краснодар</option>
++								<option>Симферополь</option>
++								<option>Мариуполь</option>
++							</select>
++						</div>
+ 						<input type="submit" value="отправить" class="btn-main">
+ 					</div>
+ 					<div class="checkbox">
+--- a/include/forms/contacts.php	2026-12-24 11:50:17
++++ b/include/forms/contacts.php	2026-12-24 11:51:25
+@@ -27,6 +27,14 @@
+ 							<div class="item-form">
+ 								<input name="usr-mail" type="email" placeholder="Почта" inputmode="email" required>
+ 							</div>
++							<div class="item-form">
++								<select name="usr-city" aria-label="Город" required>
++									<option value="" disabled selected>Выберите город</option>
++									<option>Краснодар</option>
++									<option>Симферополь</option>
++									<option>Мариуполь</option>
++								</select>
++							</div>
+ 						</div>
+ 						<div class="col-md-6">
+ 							<div class="item-form">
+--- a/include/forms/delivery-cost.php	2026-12-24 11:50:17
++++ b/include/forms/delivery-cost.php	2026-12-24 11:51:25
+@@ -12,6 +12,14 @@
+ 				<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required="">
+ 			</div>
+ 			<div class="item-form">
++				<select name="usr-city" aria-label="Город" required>
++					<option value="" disabled selected>Выберите город</option>
++					<option>Краснодар</option>
++					<option>Симферополь</option>
++					<option>Мариуполь</option>
++				</select>
++			</div>
++			<div class="item-form">
+ 				<input name="usr-msg" type="text" placeholder="Куда доставить и что везти">
+ 			</div>
+ 			<input type="submit" value="отправить" class="btn-main">
+--- a/include/forms/get-price.php	2026-12-24 11:50:17
++++ b/include/forms/get-price.php	2026-12-24 11:51:25
+@@ -11,6 +11,14 @@
+ 				<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required="">
+ 			</div>
+ 			<div class="item-form">
++				<select name="usr-city" aria-label="Город" required>
++					<option value="" disabled selected>Выберите город</option>
++					<option>Краснодар</option>
++					<option>Симферополь</option>
++					<option>Мариуполь</option>
++				</select>
++			</div>
++			<div class="item-form">
+ 				<input name="usr-company" type="text" placeholder="Компания">
+ 			</div>
+ 			<div class="item-form">
+--- a/include/forms/main-consultation.php	2026-12-24 11:50:17
++++ b/include/forms/main-consultation.php	2026-12-24 11:51:25
+@@ -15,6 +15,14 @@
+ 				<div class="item-form">
+ 					<input name="usr-tel" type="tel" placeholder="Телефон" class="input-phone" inputmode="numeric" required>
+ 				</div>
++				<div class="item-form">
++					<select name="usr-city" aria-label="Город" required>
++						<option value="" disabled selected>Выберите город</option>
++						<option>Краснодар</option>
++						<option>Симферополь</option>
++						<option>Мариуполь</option>
++					</select>
++				</div>
+ 				<input type="submit" value="рассчитать стоимость" class="btn-main">
+ 			</div>
+ 			<div class="checkbox">
+--- a/include/forms/sales.php	2026-12-24 11:50:17
++++ b/include/forms/sales.php	2026-12-24 11:51:25
+@@ -15,6 +15,14 @@
+ 							<div class="item-form">
+ 								<input name="usr-mail" type="email" placeholder="Почта" inputmode="email" required>
+ 							</div>
++							<div class="item-form">
++								<select name="usr-city" aria-label="Город" required>
++									<option value="" disabled selected>Выберите город</option>
++									<option>Краснодар</option>
++									<option>Симферополь</option>
++									<option>Мариуполь</option>
++								</select>
++							</div>
+ 						</div>
+ 						<div class="col-md-6">
+ 							<input type="submit" value="подписаться" class="btn-main">
+--- a/local/templates/pks/css/app.css	2026-12-24 11:50:17
++++ b/local/templates/pks/css/app.css	2026-12-24 11:55:37
+@@ -750,3 +750,19 @@
+ 		text-align: center;
+ 	}
+ }
++
++/* Поле «Город» в формах: подсветка, если отправляют без выбора (класс ставит app.js) */
++.item-form.is-error select {
++	box-shadow: inset 0 0 0 2px #8f1315;
++}
++.item-form.is-error::after {
++	content: "Выберите город";
++	display: block;
++	margin-top: 4px;
++	font-size: 12px;
++	line-height: 1.2;
++	color: #8f1315;
++}
++.consultation--sales .item-form:not(:last-child) {
++	margin-bottom: 12px;
++}
+--- a/local/templates/pks/js/app.js	2026-12-24 11:50:17
++++ b/local/templates/pks/js/app.js	2026-12-24 11:51:15
+@@ -417,9 +417,27 @@
+ 		});
+ 	}
+ 
++	// Город обязателен: подсветить список, если форму пытаются отправить без выбора
++	function pksCityError(select, on) {
++		$(select).attr('aria-invalid', on ? 'true' : null).closest('.item-form').toggleClass('is-error', on);
++	}
++	document.addEventListener('invalid', function(e) {
++		if (e.target.name === 'usr-city') pksCityError(e.target, true);
++	}, true);
++	$(document).on('change', '[name="usr-city"]', function() {
++		pksCityError(this, !this.value);
++	});
++
+ 	$('.js-form').submit(function(e){
+ 		e.preventDefault();
+ 		var $form = $(this);
++		// браузер без встроенной проверки required
++		var city = $form.find('[name="usr-city"]')[0];
++		if (city && !city.value) {
++			pksCityError(city, true);
++			city.focus();
++			return;
++		}
+ 		// повторный клик / Enter, пока заявка уходит, давал две сделки
+ 		if ($form.data('sending')) return;
+ 		$form.data('sending', true);
+--- a/local/tools/ajax.php	2026-12-24 11:47:25
++++ b/local/tools/ajax.php	2026-12-24 11:51:06
+@@ -217,7 +217,10 @@
+ 		// город и подписи полей, чтобы менеджер видел в письме, что откуда
+ 		$b24Lib = $_SERVER["DOCUMENT_ROOT"]."/local/templates/pks/pks-b24.php";
+ 		if(is_file($b24Lib)) require_once $b24Lib;
+-		$city = function_exists('pks_b24_city_name') ? pks_b24_city_name() : '';
++		// город, выбранный в форме, главнее домена; отдельной строкой ниже не дублируем
++		$city = function_exists('pks_b24_form_city') ? pks_b24_form_city($form_param) : '';
++		if($city === '' && function_exists('pks_b24_city_name')) $city = pks_b24_city_name();
++		unset($form_param['usr-city']);
+ 		$labels = array(
+ 			'usr-name' => 'Имя', 'usr-tel' => 'Телефон', 'usr-mail' => 'Почта', 'usr-company' => 'Компания',
+ 			'usr-goods' => 'Товар', 'usr-msg' => 'Сообщение', 'soglasie-mob' => 'Согласие',
