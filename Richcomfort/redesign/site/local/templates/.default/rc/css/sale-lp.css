@@ -16,6 +16,11 @@
   --lp-ol: #7d8a4e;
   --lp-olb: #6a7f1e;
   --lp-ol2: #b4c189;
+  /* на всю ширину из .maxwidth-theme Аспро (отступы 32px) — как .rc-shero */
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
   background: var(--lp-bg);
   color: var(--lp-ink);
   font: 400 16px/1.55 var(--rc-font);
