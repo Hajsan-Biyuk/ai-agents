@@ -281,7 +281,9 @@ def site_apply(
                 total[k] += v
             elif isinstance(v, list):
                 samples[k].extend(v)
-    site_post(config, {"action": "finish", "dry_run": dry_run})
+    if not dry_run and total.get("changed", 0) > 0:
+        # сброс кеша каталога и композита — только если что-то поменялось
+        site_post(config, {"action": "finish", "dry_run": False})
     return {**total, **samples}
 
 
