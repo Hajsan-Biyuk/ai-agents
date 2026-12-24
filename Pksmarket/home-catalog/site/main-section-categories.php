@@ -28,12 +28,11 @@ $APPLICATION->IncludeComponent(
 	["HIDE_ICONS" => "Y"]
 );
 $pksTiles = ob_get_clean();
-// Нет плиток — нет и блока: ни заголовка, ни «смотреть все».
+// Нет плиток — нет и заголовка. «Смотреть все» не ставим: плитки и так все разделы /catalog/.
 if (strpos($pksTiles, 'item-subcategory') !== false) {
 ?>
 <div class="head-section">
 	<h2 class="title-section">Каталог стройматериалов в <?=$pksCityIn[$pksCityCode]?></h2>
-	<a href="/catalog/" class="link-page"> <span class="link-page__text">смотреть все</span> <span class="link-page__arrow"><img alt="" src="<?=TMPL_URL?>/img/arrow.svg"></span> </a>
 </div>
 <?=$pksTiles?>
 <? } ?>
