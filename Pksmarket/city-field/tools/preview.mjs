@@ -37,12 +37,14 @@ await send("Page.navigate", { url });
 await sleep(6000);
 await ev(`(() => {
   document.cookie = 'cookie_agree=1;path=/';
-  const s = document.createElement('style'); s.textContent = ${JSON.stringify("/*" + css)}; document.head.appendChild(s);
-  (function($){ ${js} })(jQuery);
+  const live = ${!!process.env.LIVE}; // LIVE=1 — боевой код как есть, только перехват $.ajax
+  if (!live) { const s = document.createElement('style'); s.textContent = ${JSON.stringify("/*" + css)}; document.head.appendChild(s); }
+  if (!live) (function($){ ${js} })(jQuery);
   window.__cap = [];
   $.ajax = (o) => { window.__cap.push([...o.data.entries()].filter(([k]) => k !== 'g-recaptcha-response')); };
   document.querySelectorAll('form.js-form').forEach((f, i) => {
     f.dataset.pv = i;
+    if (live) return;
     const a = (f.querySelector('[name="usr-tel"]') || f.querySelector('[name="usr-mail"]')).closest('.item-form');
     a.insertAdjacentHTML('afterend', ${JSON.stringify(block)});
   });
