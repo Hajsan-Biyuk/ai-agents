@@ -1,0 +1,42 @@
+# Cron для FastVPS / FASTPANEL (atriumceramic.ru)
+# Пользователь: atriumcerami_usr
+# Путь import: /var/www/atriumcerami_usr/data/import
+#
+# Добавить в FASTPANEL → Планировщик или: crontab -e (под atriumcerami_usr)
+
+## Основной (все поставщики, каждые 30 мин)
+
+Расписание: */30 * * * *
+
+/bin/bash /var/www/atriumcerami_usr/data/import/run_cron.sh
+
+## Сантехцентр — ежедневно цены
+
+Расписание: 0 6 * * *
+
+/bin/bash /var/www/atriumcerami_usr/data/import/run_cron_santehcentr_daily.sh
+
+## Сантехцентр — еженедельно полный каталог
+
+Расписание: 0 3 * * 0
+
+/bin/bash /var/www/atriumcerami_usr/data/import/run_cron_santehcentr_weekly.sh
+
+---
+
+Лог: /var/www/atriumcerami_usr/data/import/reports/cron.log
+
+Bitrix-агенты уже в crontab (cron_events.php) — не удалять.
+
+## Сантехцентр — наличие и цены по API (santehcentr_sync.py, с 24.12.2026)
+
+Ключ API, ИНН, регион и вход в кабинет — в config.yaml → suppliers.santehcentr (не в git).
+Сначала всегда dry-run; без --apply на сайте ничего не меняется. Отчёты: reports/santehcentr_sync_*.json.
+
+Ночью — «Контент» из кабинета, остатки и розничные цены (~3 400 запросов, ~40 мин):
+
+30 2 * * * cd /var/www/atriumcerami_usr/data/import && /usr/bin/python3 santehcentr_sync.py --apply >> reports/santehcentr_sync.log 2>&1
+
+Днём — только наличие (один запрос к API):
+
+0 9-21/3 * * * cd /var/www/atriumcerami_usr/data/import && /usr/bin/python3 santehcentr_sync.py --apply --stock-only >> reports/santehcentr_sync.log 2>&1
