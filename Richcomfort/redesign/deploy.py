@@ -55,24 +55,20 @@ CHECKS = [
         "not": ['id="mobileheader"', 'id="footer"', "rc-hero__slides"],
         "h1": 1,
     },
+    # посадка распродажи включена для всех с 24.12 (ИБ 195, элемент 19216 активен).
+    # Если посадку выключат в админке — здесь вернуть 'class="rc-shero"' вместо lp-классов.
     {
         "path": SALE + NEW,
-        "has": ['class="rc-shero"', "rc-sale-page", 'id="rc-footer"'],
-        "not": ["page-top-wrapper"],
-        "h1": 1,
-    },
-    # посадка распродажи (ИБ «Распродажа образцов: тексты страницы», 195) — предпросмотр, пока она неактивна
-    {
-        "path": SALE + (NEW + "&" if NEW else "?") + "rc_lp=1",
         "has": [
             'class="rc-lp"',
             'class="lp-hero"',
             'class="lp-card"',
             'data-lp-form="zapis"',
-            "/rc/css/sale-lp.css",
+            "sale-lp.css",  # mod_pagespeed переименовывает в A.sale-lp.css,qv=…
+            "rc-sale-page",
             'id="rc-footer"',
         ],
-        "not": ['class="rc-shero"'],
+        "not": ['class="rc-shero"', "page-top-wrapper"],
         "h1": 1,
     },
     {
