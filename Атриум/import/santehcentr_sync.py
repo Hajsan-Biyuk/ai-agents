@@ -389,6 +389,7 @@ def main() -> int:
 
     # 4. Цены (по одному товару)
     prices: dict[str, float] = {}
+    fetched: dict[str, float] = {}
     price_skipped: list[dict] = []
     if not args.stock_only:
         want = [
@@ -409,6 +410,7 @@ def main() -> int:
                 if errors <= 3:
                     log(f"цена {article}: {e}")
             if rrc:
+                fetched[article] = rrc
                 cur = next(
                     (s["price"] for s in site_by_article[article] if s.get("price")),
                     None,
@@ -457,6 +459,30 @@ def main() -> int:
     nomatch = [
         a for a in site_by_article if a in by_article and in_stock.get(a) is None
     ]
+    # Таблица «было → станет» по каждому товару — для заказчика (reports/*.json → Excel)
+    table = []
+    for it in items:
+        a = it["article"]
+        rows = site_by_article[a]
+        stock_new = {True: "в наличии", False: "ожидается поставка"}.get(
+            it["in_stock"], "не связали по названию — без изменений"
+        )
+        note = ""
+        if a in fetched and a not in prices:
+            note = f"отличие больше чем в {opt['max_price_jump']:g} раза — не меняем"
+        table.append(
+            {
+                "article": a,
+                "ids": [r["id"] for r in rows],
+                "name": by_article[a]["name"] if a in by_article else "",
+                "in_content": a in by_article,
+                "site_price": next((r["price"] for r in rows if r.get("price")), None),
+                "supplier_price": fetched.get(a),
+                "price_note": note,
+                "site_qty": rows[0].get("qty"),
+                "stock_new": stock_new,
+            }
+        )
     summary = {
         "content_rows": len(content),
         "api_products": len(stock),
@@ -505,6 +531,7 @@ def main() -> int:
         "absent_articles": absent,
         "deactivate": deactivate,
         "activate": activate,
+        "table": table,
     }
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
     (REPORTS / f"santehcentr_sync_{stamp}.json").write_text(
