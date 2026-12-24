@@ -48,7 +48,7 @@ if (!live) {
     if (!sl) return 'no slider on /catalog/';
     const grid = document.querySelector('.billbord .grid-categories'), link = document.querySelector('.billbord .bottom-link');
     const box = document.createElement('div');
-    box.innerHTML = '<div class="head-section"><h2 class="title-section">Каталог стройматериалов в ${city}</h2></div>' + sl.outerHTML;
+    box.innerHTML = '<div class="head-section"><h2 class="title-section">Каталог стройматериалов в ${city}</h2> <a href="/catalog/" class="link-page"> <span class="link-page__text">смотреть все</span> <span class="link-page__arrow"><img alt="" src="/local/templates/pks/img/arrow.svg"></span> </a></div>' + sl.outerHTML;
     grid.replaceWith(...box.childNodes); link.remove();
     $('.billbord > .container > .slider-categories').slick({ arrows: true, dots: false, infinite: true, touchThreshold: 1000, slidesToShow: 6, slidesToScroll: 1,
       prevArrow: '<div class="slick-prev slick-arrow"><i class="far fa-chevron-left"></i><div/>',

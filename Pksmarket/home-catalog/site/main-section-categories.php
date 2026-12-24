@@ -8,11 +8,8 @@ if (!isset($pksCityIn[$pksCityCode])) {
 	$pksHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
 	$pksCityCode = strpos($pksHost, 'simferopol.') === 0 ? 'simferopol' : (strpos($pksHost, 'mariupol.') === 0 ? 'mariupol' : 'krasnodar');
 }
-?>
-<div class="head-section">
-	<h2 class="title-section">Каталог стройматериалов в <?=$pksCityIn[$pksCityCode]?></h2>
-</div>
-<?$APPLICATION->IncludeComponent(
+ob_start();
+$APPLICATION->IncludeComponent(
 	"bitrix:catalog.section.list",
 	"bootstrap_v4",
 	[
@@ -29,4 +26,14 @@ if (!isset($pksCityIn[$pksCityCode])) {
 	],
 	false,
 	["HIDE_ICONS" => "Y"]
-);?>
+);
+$pksTiles = ob_get_clean();
+// Нет плиток — нет и блока: ни заголовка, ни «смотреть все».
+if (strpos($pksTiles, 'item-subcategory') !== false) {
+?>
+<div class="head-section">
+	<h2 class="title-section">Каталог стройматериалов в <?=$pksCityIn[$pksCityCode]?></h2>
+	<a href="/catalog/" class="link-page"> <span class="link-page__text">смотреть все</span> <span class="link-page__arrow"><img alt="" src="<?=TMPL_URL?>/img/arrow.svg"></span> </a>
+</div>
+<?=$pksTiles?>
+<? } ?>
