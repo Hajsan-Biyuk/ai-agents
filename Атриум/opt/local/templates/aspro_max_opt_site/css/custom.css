@@ -3894,3 +3894,8 @@ body .opt-novinki .catalog_block.items {grid-template-columns: repeat(5, minmax(
 	.opt-section.section-catalog .swiper-catalog-wrapper .btn-swipe.swiper-button-prev {left: 0;}
 	.opt-section.section-catalog .swiper-catalog-wrapper .btn-swipe.swiper-button-next {right: 0;}
 }
+/* 25.12 п.59: товары на странице бренда (/info/brands/…/) — размер карточки как в каталоге (~314 px), как /novinki/ */
+#brand_partner .content_linked_goods .catalog_block.items {grid-template-columns: repeat(5, minmax(0, 1fr));}
+@media (max-width:1399px) {#brand_partner .content_linked_goods .catalog_block.items {grid-template-columns: repeat(4, minmax(0, 1fr));}}
+@media (max-width:991px) {#brand_partner .content_linked_goods .catalog_block.items {grid-template-columns: repeat(3, minmax(0, 1fr));}}
+@media (max-width:767px) {#brand_partner .content_linked_goods .catalog_block.items {grid-template-columns: repeat(2, minmax(0, 1fr));}}

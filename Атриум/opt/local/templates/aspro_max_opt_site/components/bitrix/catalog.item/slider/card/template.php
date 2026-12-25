@@ -59,12 +59,13 @@ use \Bitrix\Main\Localization\Loc;
 				<?if(!empty($item['PROPERTIES']['STARAYA_CENA']['VALUE'])):?>
 				<div class="old_price list_old_prices"><?=is_numeric(str_replace(array(' ', ','), array('', '.'), $item['PROPERTIES']['STARAYA_CENA']['VALUE'])) ? CurrencyFormat($item['PROPERTIES']['STARAYA_CENA']['VALUE'], 'RUB') : htmlspecialcharsbx($item['PROPERTIES']['STARAYA_CENA']['VALUE']).' ₽'?></div>
 				<?elseif(!empty($price['RATIO_BASE_PRICE']) && $price['RATIO_PRICE'] < $price['RATIO_BASE_PRICE']):?>
-				<div class="old_price list_old_prices"><?=$price['RATIO_BASE_PRICE']?></div>
+				<div class="old_price list_old_prices"><?=$price['PRINT_RATIO_BASE_PRICE']?></div>
 				<?endif;?>
 				<div class="price_matrix_wrapper">
 					<div class="price font-bold font_mxs">
 						<span class="values_wrapper">
-							<span class="price_value"><?=$price['BASE_PRICE']?></span>
+							<?// 25.12 п.60: «21 900», а не «21900» — формат валюты, как PRINT_-цены в «Товаре дня»?>
+							<span class="price_value"><?=CCurrencyLang::CurrencyFormat($price['BASE_PRICE'], 'RUB', false)?></span>
 							<span class="price_currency"> ₽</span>
 						</span>
 					</div>

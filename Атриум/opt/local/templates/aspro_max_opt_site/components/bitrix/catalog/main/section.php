@@ -438,6 +438,10 @@ if ($arResult['VARIABLES']['SECTION_ID'] > 0) {
 	$rsChain = CIBlockSection::GetNavChain($arParams['IBLOCK_ID'], $arResult['VARIABLES']['SECTION_ID'], ['ID']);
 	while ($arChain = $rsChain->Fetch()) $arChainIds[] = (int)$arChain['ID'];
 	$bOptHideNew = $arChainIds && (bool)CIBlockSection::GetList([], ['IBLOCK_ID' => $arParams['IBLOCK_ID'], 'ID' => $arChainIds, 'UF_OPT_HIDE_NEW' => 1], false, ['ID'], ['nTopCount' => 1])->Fetch();
+	// 25.12 п.58: «Новинки» только в основных категориях — разделы 1-го уровня и плитки главной (UF_OPT_MAIN), в остальных подразделах нет
+	if (!$bOptHideNew && count($arChainIds) > 1) {
+		$bOptHideNew = !CIBlockSection::GetList([], ['IBLOCK_ID' => $arParams['IBLOCK_ID'], 'ID' => $arResult['VARIABLES']['SECTION_ID'], 'UF_OPT_MAIN' => 1], false, ['ID'])->Fetch();
+	}
 }
 if ($arResult['VARIABLES']['SECTION_ID'] > 0 && !$bOptHideNew && !CMax::checkAjaxRequest()) {
 	include $_SERVER["DOCUMENT_ROOT"]."/catalog/_catalog_param.php";
