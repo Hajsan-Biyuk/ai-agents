@@ -118,6 +118,19 @@ Fancybox.bind("[data-fancybox]", {
 
 });
 
+// 25.12 п.8: превью в ленте галереи бралось из ещё не загруженного фото (прозрачная заглушка) — перед открытием даём ссылке настоящий адрес
+window.addEventListener(
+	'click',
+	function (e) {
+		if (!e.target.closest || !e.target.closest('[data-fancybox]')) return;
+		document.querySelectorAll('[data-fancybox]:not([data-thumb])').forEach(function (a) {
+			var img = a.querySelector('img[data-src][src^="data:"]');
+			if (img) a.setAttribute('data-thumb', img.getAttribute('data-src'));
+		});
+	},
+	true
+);
+
 /*complect*/
     $('.complect-card__tabs a').click(function(event) {
     event.preventDefault();
