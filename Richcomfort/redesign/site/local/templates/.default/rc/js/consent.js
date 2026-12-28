@@ -32,11 +32,21 @@
   // отказ после согласия: стереть cookie счётчиков (Метрика, VK, Google)
   function dropCookies() {
     var host = location.hostname.replace(/^www\./, "");
+    // Аспро пишет cookie без path — с путём страницы (/kitchens), стирать по всем префиксам пути
+    var paths = ["/"];
+    location.pathname.split("/").reduce(function (acc, seg) {
+      if (!seg) return acc;
+      acc += "/" + seg;
+      paths.push(acc, acc + "/");
+      return acc;
+    }, "");
     document.cookie.split(";").forEach(function (c) {
       var name = c.split("=")[0].trim();
       if (!/^(_ym|_ga|_gid|tmr_|_tmr)/.test(name)) return;
-      ["", "; domain=" + host, "; domain=." + host].forEach(function (d) {
-        document.cookie = name + "=; path=/; max-age=0" + d;
+      paths.forEach(function (p) {
+        ["", "; domain=" + host, "; domain=." + host].forEach(function (d) {
+          document.cookie = name + "=; path=" + p + "; max-age=0" + d;
+        });
       });
     });
   }
