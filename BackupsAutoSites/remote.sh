@@ -13,7 +13,7 @@ if [ "$MODE" = files ]; then
       --exclude=./bitrix/cache --exclude=./bitrix/managed_cache --exclude=./bitrix/stack_cache \
       --exclude=./bitrix/html_pages --exclude=./bitrix/backup --exclude=./upload/resize_cache \
       --exclude=./upload/tmp --exclude=./wp-content/cache --exclude=./wp-content/ai1wm-backups \
-      --exclude=./wp-content/updraft --exclude=./assets/cache . </dev/null
+      --exclude=./wp-content/updraft --exclude=./wp-content/duplicator-backups --exclude=./assets/cache . </dev/null
     rc=$?
     [ "$rc" -le 1 ] || exit "$rc"
   } | nice -n 19 gzip -1
