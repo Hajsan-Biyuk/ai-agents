@@ -13,10 +13,10 @@ $arOptNewFilter = OptNewFilter();
 <div class="topic__heading iq-catalog-title opt-catalog-title">
 	<h1 id="pagetitle"><?$APPLICATION->ShowTitle(false)?></h1>
 </div>
-<div class="opt-novinki catalog_block_wrapper">
+<div class="opt-novinki catalog_block_wrapper js-load-block"><?// js-load-block: «Показать ещё» обрабатывает custom.js?>
 	<?$APPLICATION->IncludeComponent("bitrix:catalog.section", "catalog_block", array_merge($_catalog_param, [
 		"FILTER_NAME" => "arOptNewFilter",
-		"PAGE_ELEMENT_COUNT" => 24,
+		"PAGE_ELEMENT_COUNT" => 20, // кратно 5, 4 и 2 в ряд — последний ряд без пустых мест
 		"LINE_ELEMENT_COUNT" => 4,
 		"DISPLAY_TYPE" => "block",
 		"IS_CATALOG_PAGE" => "Y",

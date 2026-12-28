@@ -3013,6 +3013,7 @@ html .wrapper1 .ba__products a.btn-exlg.in-cart {
 }
 
 /* Каталог: вместо номеров страниц кнопка подгрузки. Ссылки номеров остаются в разметке для AJAX. */
+.opt-novinki .bottom_nav .ajax_load_btn,
 .catalog1 .bottom_nav .ajax_load_btn,
 .wrapper1.catalog_page .bottom_nav .ajax_load_btn {
 	display: flex !important;
@@ -3033,11 +3034,13 @@ html .wrapper1 .ba__products a.btn-exlg.in-cart {
 	line-height: 1.3;
 	cursor: pointer;
 }
+.opt-novinki .bottom_nav .ajax_load_btn:hover,
 .catalog1 .bottom_nav .ajax_load_btn:hover,
 .wrapper1.catalog_page .bottom_nav .ajax_load_btn:hover {
 	background: #1a3a29 !important;
 	border-color: transparent !important;
 }
+.opt-novinki .bottom_nav .ajax_load_btn .more_text_ajax,
 .catalog1 .bottom_nav .ajax_load_btn .more_text_ajax,
 .wrapper1.catalog_page .bottom_nav .ajax_load_btn .more_text_ajax {
 	padding: 0 !important;
