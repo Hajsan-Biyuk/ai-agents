@@ -1,0 +1,75 @@
+/* Sheer: плашка согласия на cookie (rc/consent.php). Без rc.css — работает и в старом виде Аспро. */
+.rc-consent {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 3000;
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  max-width: 560px;
+  padding: 20px 24px;
+  border: 1px solid #3a3531;
+  border-radius: 12px;
+  background: #191c20;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  color: #e9e5df;
+  font:
+    400 14px/1.5 "RC Inter",
+    Inter,
+    Arial,
+    sans-serif;
+}
+.rc-consent[hidden] {
+  display: none;
+}
+.rc-consent__text a {
+  color: #84c800;
+  text-decoration: underline;
+}
+.rc-consent__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.rc-consent__btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid #4a453f;
+  border-radius: 8px;
+  background: transparent;
+  color: #e9e5df;
+  font:
+    600 15px/1.2 "RC Inter",
+    Inter,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.rc-consent__btn:hover,
+.rc-consent__btn:focus-visible {
+  border-color: #84c800;
+}
+.rc-consent__btn--ok {
+  border-color: #84c800;
+  background: #84c800;
+  color: #191c20;
+}
+.rc-consent__btn--ok:hover,
+.rc-consent__btn--ok:focus-visible {
+  border-color: #96dc0a;
+  background: #96dc0a;
+}
+
+/* над нижним меню Аспро .bottom-icons-panel (62px) */
+@media (max-width: 991px) {
+  .rc-consent {
+    left: 12px;
+    bottom: 74px;
+    width: calc(100% - 24px);
+    padding: 16px;
+  }
+  .rc-consent__btn {
+    flex: 1;
+  }
+}

@@ -14,16 +14,14 @@ foreach ($d["files"] as $f) {
         $fail("битый файл {$f["path"]}");
     }
     $cur = file_exists($abs) ? md5_file($abs) : null;
-    if ($f["orig"] !== null) {
-        // форк файла Аспро: на сайте оригинал (как в orig/) или уже наша версия
-        if ($cur === null) {
-            $fail("{$f["path"]} пропал с сайта");
-        }
-        if ($cur !== $f["md5"] && $cur !== $f["orig"]) {
-            $fail("{$f["path"]} на сайте изменился (md5 $cur), сверить с orig/");
-        }
-    } elseif ($cur !== null && $cur !== $f["md5"] && strpos($f["path"], "/local/templates/.default/") !== 0) {
-        $fail("{$f["path"]} уже есть на сайте и он чужой");
+    // на сайте должна лежать версия из последнего коммита (prev), уже новая или — у форка Аспро — оригинал из orig/;
+    // иначе файл правили на сервере мимо git: не затирать, перенести правку в репо
+    $known = array_filter([$f["md5"], $f["orig"], $f["prev"]]);
+    if ($f["orig"] !== null && $cur === null) {
+        $fail("{$f["path"]} пропал с сайта");
+    }
+    if ($cur !== null && !in_array($cur, $known, true)) {
+        $fail("{$f["path"]} на сайте не совпадает с git (md5 $cur) — правили на сервере, сверить");
     }
     if (substr($f["path"], -4) === ".php") {
         try {

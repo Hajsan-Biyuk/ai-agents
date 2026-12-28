@@ -36,7 +36,12 @@ ALL_ON = (
 NEW, OLD = ("", "?rc_preview=0") if ALL_ON else ("?rc_preview=1", "")
 CHECKS = [
     # старый вид
-    {"path": "/" + OLD, "has": ['id="footer"'], "not": ["rc-header", "/rc/css/"]},
+    {
+        "path": "/" + OLD,
+        "has": ['id="footer"'],
+        # rc/css/consent.css (плашка cookie) есть и в старом виде — ищем именно стили редизайна
+        "not": ["rc-header", "/rc/css/rc.css", "/rc/css/A.rc.css"],
+    },
     {"path": SALE + OLD, "has": ["detail-maxwidth"], "not": ["rc-shero", "rc-header"]},
     # новый вид
     {
@@ -51,9 +56,29 @@ CHECKS = [
             'class="rc-first"',
             'class="rc-first__kpi"',
             'id="zayavka"',
+            # 152-ФЗ: плашка cookie, счётчики выключены до «Принять» (rc/consent.php), отдельная галочка рекламы
+            'id="rc-consent"',
+            "data-rc-consent",
+            "data-rc-consent-open",
+            'name="rc_subscribe_ads"',
         ],
-        "not": ['id="mobileheader"', 'id="footer"', "rc-hero__slides"],
+        "not": [
+            'id="mobileheader"',
+            'id="footer"',
+            "rc-hero__slides",
+            "googletagmanager.com",  # Google Analytics убран 28.12
+            "G-RKZ3K520WD",
+            "top-fwz1.mail.ru/counter",  # noscript-пиксель
+        ],
         "h1": 1,
+    },
+    {
+        "path": "/cabinet/subscribe/",
+        "has": [
+            'name="licenses_subscribe"',
+            'name="licenses_subscribe_ads"',
+            'id="rc-consent"',
+        ],
     },
     # посадка распродажи включена для всех с 24.12 (ИБ 195, элемент 19216 активен).
     # Если посадку выключат в админке — здесь вернуть 'class="rc-shero"' вместо lp-классов.
@@ -87,6 +112,17 @@ CHECKS = [
 ]
 
 
+def git_md5(src):
+    """md5 файла в последнем коммите: такая версия должна лежать на сайте (или уже новая)."""
+    r = subprocess.run(
+        ["git", "show", "HEAD:./" + src.name],
+        cwd=src.parent,
+        capture_output=True,
+        check=False,
+    )
+    return hashlib.md5(r.stdout).hexdigest() if r.returncode == 0 else None
+
+
 def main():
     files = []
     for src in sorted(
@@ -101,6 +137,7 @@ def main():
                 "b64": base64.b64encode(data).decode(),
                 "md5": hashlib.md5(data).hexdigest(),
                 "orig": hashlib.md5(orig.read_bytes()).hexdigest() if orig else None,
+                "prev": git_md5(src),
             }
         )
     assert all(any(f["path"] == p for f in files) for p in ORIG), (

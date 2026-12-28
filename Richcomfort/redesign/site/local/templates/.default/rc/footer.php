@@ -51,6 +51,12 @@ $rcMenu = function ($type) use ($APPLICATION) {
                     <span class="rc-check__box"></span>
                     <span class="rc-check__text"><?php rc_inc("include/licenses_text.php"); ?></span>
                 </label>
+                <?php // подписка = рекламная рассылка — отдельное согласие (38-ФЗ ст. 18), без галочки по умолчанию ?>
+                <label class="rc-check">
+                    <input type="checkbox" name="rc_subscribe_ads" value="Y" required>
+                    <span class="rc-check__box"></span>
+                    <span class="rc-check__text"><?php rc_inc("include/rc_subscribe_ads.php"); ?></span>
+                </label>
             </form>
             <?php \Bitrix\Main\Page\Frame::getInstance()->finishDynamicWithID("rc-subscribe", ""); ?>
         </div>
@@ -88,7 +94,7 @@ $rcMenu = function ($type) use ($APPLICATION) {
 
         <div class="rc-footer__bottom">
             <div class="rc-footer__copy"><?php rc_inc("include/footer/copy.php"); ?></div>
-            <div class="rc-footer__legal"><?php rc_inc("include/footer/confidentiality.php"); ?></div>
+            <div class="rc-footer__legal"><?php rc_inc("include/footer/confidentiality.php"); ?><button class="rc-footer__cookie" type="button" data-rc-consent-open>Настройки cookie</button></div>
             <div class="rc-footer__dev">Сделано в&nbsp;<a href="https://sheer.ru/" target="_blank" rel="noopener">Sheer</a></div>
         </div>
     </div>

@@ -18,33 +18,13 @@ if (is_file($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/flag.php')) 
 // Sheer: canonical, noindex служебных, разметка цены и крошек, главное фото. Откат: RC_SEO_ON = false в файле.
 if (is_file($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/seo.php'))
 	include_once($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/seo.php');
+// Sheer: согласие на cookie — счётчики только после «Принять» (152-ФЗ). Откат: убрать эти две строки.
+if (is_file($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/consent.php'))
+	include_once($_SERVER['DOCUMENT_ROOT'].'/local/templates/.default/rc/consent.php');
 ?><!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?=LANGUAGE_ID?>" lang="<?=LANGUAGE_ID?>" class="<?=($_SESSION['SESS_INCLUDE_AREAS'] ? 'bx_editmode ' : '')?><?=strpos( $_SERVER['HTTP_USER_AGENT'], 'MSIE 7.0' ) ? 'ie ie7' : ''?> <?=strpos( $_SERVER['HTTP_USER_AGENT'], 'MSIE 8.0' ) ? 'ie ie8' : ''?> <?=strpos( $_SERVER['HTTP_USER_AGENT'], 'MSIE 7.0' ) ? 'ie ie9' : ''?>">
 	<head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C0LRB753KT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-C0LRB753KT');
-</script>
-<!-- Google tag (gtag.js) -->
-<!-- Top.Mail.Ru counter -->
-<script type="text/javascript">
-var _tmr = window._tmr || (window._tmr = []);
-_tmr.push({id: "3631672", type: "pageView", start: (new Date()).getTime()});
-(function (d, w, id) {
-  if (d.getElementById(id)) return;
-  var ts = d.createElement("script"); ts.type = "text/javascript"; ts.async = true; ts.id = id;
-  ts.src = "https://top-fwz1.mail.ru/js/code.js";
-  var f = function () {var s = d.getElementsByTagName("script")[0]; s.parentNode.insertBefore(ts, s);};
-  if (w.opera == "[object Opera]") { d.addEventListener("DOMContentLoaded", f, false); } else { f(); }
-})(document, window, "tmr-code");
-</script>
-<noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3631672;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru" /></div></noscript>
-<!-- /Top.Mail.Ru counter -->
+<?// Sheer 28.12.2026: Google Analytics G-C0LRB753KT убран (152-ФЗ, передача за рубеж); Top.Mail.Ru 3631672 ставит модуль vkads.pixel — дубль убран?>
 		<title><?$APPLICATION->ShowTitle()?></title>
 		<?$APPLICATION->ShowMeta("viewport");?>
 		<?$APPLICATION->ShowMeta("HandheldFriendly");?>

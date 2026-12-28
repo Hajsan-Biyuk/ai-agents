@@ -1878,6 +1878,20 @@
 .rc-on .rc-footer__bottom a:hover {
   color: var(--rc-green);
 }
+/* «Настройки cookie» — снова показать плашку согласия (rc/js/consent.js) */
+.rc-on .rc-footer__cookie {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rc-on .rc-footer__cookie:hover {
+  color: var(--rc-green);
+}
 
 /* ---------- страница акции ---------- */
 .rc-on .rc-shero,
