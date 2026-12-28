@@ -1268,18 +1268,20 @@
     padding: 13px 0 8px;
   }
 
+  /* Крошки: весь путь с переносом строк; стрелка — часть ссылки на уровень выше */
   .pks-m .breadcrumbs {
     position: relative;
-    display: flex;
-    flex-wrap: nowrap;
-    overflow: hidden;
-    margin: 0;
+    display: block;
+    margin: -2px 0;
     padding: 0 0 0 19px;
-    white-space: nowrap;
+    color: #6b6d74;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
   }
 
   .pks-m section:not(.page-catalog, .page-card) .breadcrumbs {
-    margin-top: 13px;
+    margin-top: 11px;
   }
 
   .pks-m section .breadcrumbs + :not(.head-section, h1) {
@@ -1290,69 +1292,51 @@
     padding-top: 26px;
   }
 
-  .pks-m .breadcrumbs::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 15px;
-    height: 16px;
-    background: #6b6d74;
-    content: "";
-    -webkit-mask: var(--i-back) center / contain no-repeat;
-    mask: var(--i-back) center / contain no-repeat;
-  }
-
   .pks-m .breadcrumbs li {
-    display: flex;
+    display: inline-block;
     margin: 0;
     padding: 0;
-    color: #6b6d74;
-    font-size: 11.5px;
-    font-weight: 400;
-    line-height: 16px;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
   }
 
   .pks-m .breadcrumbs li a {
+    padding: 3px 0;
     border: 0;
     color: inherit;
     font-size: inherit;
     font-weight: inherit;
   }
 
-  .pks-m .breadcrumbs__item:first-child:not(:nth-last-child(-n + 2)),
-  .pks-m .page-card .breadcrumbs__item:not(:nth-last-child(2)) {
+  .pks-m .breadcrumbs li::before {
     display: none;
   }
 
-  .pks-m .breadcrumbs li::before,
   .pks-m .breadcrumbs li::after {
-    display: none;
-  }
-
-  .pks-m
-    :is(
-      .breadcrumbs li + li + li,
-      .breadcrumbs li:first-child:nth-last-child(2) + li
-    )::before {
-    position: static;
-    display: inline;
-    width: auto;
-    height: auto;
     margin: 0;
-    padding: 0 0.28em;
-    background: none;
-    color: inherit;
     content: "/";
   }
 
-  .pks-m .page-card .breadcrumbs__item::before {
-    display: none !important;
+  .pks-m .breadcrumbs__item:nth-last-child(2) a::before {
+    position: absolute;
+    top: -6px;
+    left: -7px;
+    width: 29px;
+    height: 32px;
+    background: #6b6d74;
+    content: "";
+    -webkit-mask: var(--i-back) center / 15px no-repeat;
+    mask: var(--i-back) center / 15px no-repeat;
   }
 
-  .pks-m .breadcrumbs__item:last-child {
-    overflow: hidden;
-    min-width: 0;
-    text-overflow: ellipsis;
+  /* В карточке и статье название — сразу под крошками, в заголовке */
+  .pks-m :is(.page-card, .page-article) .breadcrumbs__item:last-child,
+  .pks-m
+    :is(.page-card, .page-article)
+    .breadcrumbs__item:nth-last-child(2)::after {
+    display: none;
   }
 
   .pks-m .head-section {
@@ -2376,8 +2360,22 @@
     line-height: 1.4;
   }
 
-  /* Чужие плавающие элементы: чат и капча не должны закрывать панель; текст о reCAPTCHA выводится в формах */
-  .pks-m .b24-widget-button-wrapper,
+  /* Чат Битрикс24: над нижней панелью и под шторками; раскрытое меню — поверх всего, как у самого виджета */
+  .pks-m .b24-widget-button-wrapper {
+    z-index: 880;
+    right: 6px;
+    bottom: calc(var(--m-nav) + var(--m-bar, 0px) + 6px);
+  }
+
+  .pks-m .b24-widget-button-wrapper.b24-widget-button-bottom {
+    z-index: 10150;
+  }
+
+  .pks-m .b24-widget-button-wrapper .b24-widget-button-inner-container {
+    transform: scale(0.73);
+  }
+
+  /* Значок капчи не должен закрывать панель; текст о reCAPTCHA выводится в формах */
   .pks-m .grecaptcha-badge {
     visibility: hidden !important;
     pointer-events: none !important;
