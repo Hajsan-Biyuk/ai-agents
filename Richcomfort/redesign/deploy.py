@@ -72,6 +72,12 @@ CHECKS = [
         ],
         "h1": 1,
     },
+    # окна форм Аспро приходят AJAX-ом со скриптом VK-пикселя — тоже выключен до согласия (s1/init.php)
+    {
+        "path": "/ajax/form.php?id=155",
+        "has": ["data-rc-consent"],
+        "not": ["<script>var _tmr", '<script type="text/javascript"> var _tmr'],
+    },
     {
         "path": "/cabinet/subscribe/",
         "has": [

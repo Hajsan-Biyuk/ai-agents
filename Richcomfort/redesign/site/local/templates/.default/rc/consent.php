@@ -5,7 +5,8 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 // Sheer: согласие на cookie (152-ФЗ ст. 6, 9). Счётчики до «Принять» не выполняются: их <script>
 // на выходе страницы становится type="text/plain", включает rc/js/consent.js. Код счётчиков
 // остаётся где был — модули «Яндекс.Метрика» и «VK Реклама: пиксель» (настройки в админке).
-// Текст плашки — /include/rc_cookie_text.php. Подключается из header.php Аспро; откат — убрать там include.
+// Текст плашки — /include/rc_cookie_text.php. Подключается из /local/php_interface/s1/init.php — для всех
+// ответов, в т.ч. AJAX Аспро (окна форм приходят со скриптами счётчиков). Откат — удалить тот файл.
 
 if (!function_exists("rc_consent_buffer")) {
     // скрипт счётчика: грузит или вызывает сервисы аналитики
@@ -38,7 +39,8 @@ if (!function_exists("rc_consent_buffer")) {
 
     function rc_consent_buffer(&$content)
     {
-        if (defined("ADMIN_SECTION") || stripos($content, "</body>") === false) {
+        // и страницы, и HTML из AJAX (окна форм Аспро) — плашка только там, где есть </body>
+        if (defined("ADMIN_SECTION") || (stripos($content, "<script") === false && stripos($content, "<noscript") === false)) {
             return;
         }
         $new = preg_replace_callback(
@@ -61,7 +63,8 @@ if (!function_exists("rc_consent_buffer")) {
         if ($new === null) {
             return; // ошибка PCRE — страницу не трогаем
         }
-        $content = substr_replace($new, rc_consent_html(), strripos($new, "</body>"), 0);
+        $end = strripos($new, "</body>");
+        $content = $end === false ? $new : substr_replace($new, rc_consent_html(), $end, 0);
     }
 
     AddEventHandler("main", "OnEndBufferContent", "rc_consent_buffer");

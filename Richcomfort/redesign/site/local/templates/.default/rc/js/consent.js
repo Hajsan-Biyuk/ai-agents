@@ -47,6 +47,14 @@
   var choice = read();
   if (choice === "all") runCounters();
   else if (!choice) show(true);
+  // general.js Аспро при каждом заходе пишет _ym_debug=null — без согласия убрать
+  if (choice !== "all") {
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (read() !== "all") dropCookies();
+      }, 1500);
+    });
+  }
 
   document.addEventListener("click", function (e) {
     var set = e.target.closest("[data-rc-consent-set]");

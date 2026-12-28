@@ -19,8 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RC = ROOT.parent
-# 18.12.2026 оператор сменён с ИП Авакян на ООО «СТАНДАРТ» — копии боевых файлов до смены
-BACKUP = RC / "backup" / "2026-12-18-ooo"
+# копии боевых файлов до последней выкладки (сверка md5): 18.12 — смена оператора на ООО «СТАНДАРТ»,
+# 28.12 — политика под плашку cookie и без Google Analytics (152-ФЗ)
+BACKUP = RC / "backup" / "2026-12-28-consent"
 
 # путь на сайте → исходник
 FILES = {
@@ -48,8 +49,11 @@ CHECKS = [
             CONSENT,
             "ООО «СТАНДАРТ»",
             'font_13">Политика конфиденциальности',
+            "Дата редакции: 28.12.2026",
+            "VK Реклама",
+            "Настройки cookie",
         ],
-        "not": [OLD_INN],
+        "not": [OLD_INN, "Google Analytics"],
     },
     {
         "path": CONSENT,
