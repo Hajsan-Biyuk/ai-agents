@@ -9,11 +9,11 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) {
 // ответов, в т.ч. AJAX Аспро (окна форм приходят со скриптами счётчиков). Откат — удалить тот файл.
 
 if (!function_exists("rc_consent_buffer")) {
-    // скрипт счётчика: грузит или вызывает сервисы аналитики
+    // скрипт счётчика: грузит или вызывает сервисы аналитики; «Поделиться» Яндекса сам грузит Метрику
     function rc_consent_is_counter($html)
     {
         return (bool) preg_match(
-            '~mc\.yandex\.ru/(metrika|watch)|top-fwz1\.mail\.ru|googletagmanager\.com|google-analytics\.com|\bgtag\(~i',
+            '~mc\.yandex\.ru/(metrika|watch)|top-fwz1\.mail\.ru|googletagmanager\.com|google-analytics\.com|\bgtag\(|yastatic\.net/share2~i',
             $html,
         );
     }
