@@ -587,8 +587,8 @@ foreach ($this->basketItems as $row)
 	}
 
 
-	if($result['GRID']['ROWS'][$rowData['ID']]['MEASURE_CODE'] == 7) {
-		$rowData['MEASURE_CONVERT'] = round($rowData['QUANTITY']/$rowData['MEASURE_RATIO'], 0);
+	if($tile = atriumOptTileRatio($rowData['PRODUCT_ID'])) { // плитка: рядом с метрами — штуки (init_opt_tile.php)
+		$rowData['MEASURE_CONVERT'] = atriumOptTilePieces($rowData['QUANTITY'], $tile);
 	}
 
 	// $rowData['NAME'] = '11';

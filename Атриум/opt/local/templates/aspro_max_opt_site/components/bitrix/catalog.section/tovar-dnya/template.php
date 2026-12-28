@@ -13,11 +13,11 @@ $this->AddEditAction($item['ID'], $item['EDIT_LINK'], CIBlock::GetArrayByID($ite
 		<span class="opt-day__badge">Товар дня</span>
 		<span class="opt-day__bottom">
 			<span class="opt-day__name"><?=$item['NAME']?></span>
-			<?if($price && $price['RATIO_PRICE'] > 0):?>
+			<?if($price && $price['PRICE'] > 0):?>
 				<span class="opt-day__prices">
-					<span class="opt-day__price"><?=$price['PRINT_RATIO_PRICE']?></span>
-					<?if($price['RATIO_BASE_PRICE'] > $price['RATIO_PRICE']):?>
-						<span class="opt-day__old"><?=$price['PRINT_RATIO_BASE_PRICE']?></span>
+					<span class="opt-day__price"><?=$price['PRINT_PRICE']?></span>
+					<?if($price['BASE_PRICE'] > $price['PRICE']):?>
+						<span class="opt-day__old"><?=$price['PRINT_BASE_PRICE']?></span>
 					<?endif;?>
 				</span>
 				<span class="opt-day__tag">Перейти к товару</span>

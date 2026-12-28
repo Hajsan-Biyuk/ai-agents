@@ -669,12 +669,35 @@ if (location.hash === '#props' && window.history && history.replaceState) {
   if (!$) return;
   var url = "/include/opt_basket_qty.php", timers = {};
   var counters = function (id) { return $('.counter_block[data-item="' + id + '"]').not(".basket"); };
+  // Плитка (28.12.2026): заказ целыми плитками. data-tile — площадь плитки, м² (init_opt_tile.php), на странице корзины — шаг товара.
+  var pieces = function (m2, tile) { return Math.max(1, Math.ceil(+(m2 / tile).toFixed(6))); };
+  var tileOf = function (input) {
+    var row = input.closest('[data-entity="basket-item"]');
+    if (row) {
+      var item = BX.Sale.BasketComponent.items[row.getAttribute("data-id")];
+      return item && item.MEASURE_CONVERT ? parseFloat(item.MEASURE_RATIO) : 0;
+    }
+    return parseFloat($(input).data("tile") || $(input).closest(".counter_wrapp").find(".opt-pcs").data("tile")) || 0; // боковая корзина | карточка
+  };
+  var showPieces = function ($inputs) {
+    $inputs.each(function () {
+      var tile = tileOf(this);
+      if (tile) $(this).closest(".counter_wrapp").find(".opt-pcs").text(pieces(parseFloat(this.value) || 0, tile));
+    });
+  };
+  // введённые метры — вверх до целой плитки; ловим раньше темы и корзины, они округляют до ближайшей
+  document.addEventListener("change", function (e) {
+    if (!e.target.matches || !e.target.matches('.counter_block input[type=text], [data-entity="basket-item-quantity-field"]')) return;
+    var tile = tileOf(e.target), m2 = parseFloat(e.target.value.replace(",", "."));
+    if (tile && m2 > 0) e.target.value = +(pieces(m2, tile) * tile).toFixed(4);
+  }, true);
   var inBasket = function (id) { return !!(window.arBasketAspro && arBasketAspro.BASKET && arBasketAspro.BASKET[id]); };
   var load = function (ids) {
     if (!ids.length) return;
     $.getJSON(url, { ids: ids.join(",") }, function (q) {
       $.each(q, function (id, v) {
         counters(id).show().closest(".counter_block_inner").show().end().find("input[type=text]").val(v);
+        showPieces(counters(id).find("input[type=text]"));
       });
     });
   };
@@ -690,11 +713,12 @@ if (location.hash === '#props' && window.history && history.replaceState) {
   });
   $(document).on("change", ".counter_block:not(.basket) input[type=text]", function () {
     var input = $(this), id = input.closest(".counter_block").data("item");
+    showPieces(input);
     if (!id || !inBasket(id)) return;
     clearTimeout(timers[id]);
     timers[id] = setTimeout(function () {
       $.post(url, { id: id, quantity: input.val(), sessid: BX.bitrix_sessid() }, function (r) {
-        if (r && r.quantity) counters(id).find("input[type=text]").val(r.quantity);
+        if (r && r.quantity) showPieces(counters(id).find("input[type=text]").val(r.quantity));
         if (typeof window.getActualBasket === "function") window.getActualBasket(80);
       }, "json");
     }, 500);

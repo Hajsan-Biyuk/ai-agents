@@ -357,7 +357,7 @@ if (!empty($arParams['LABEL_PROP_POSITION']))
 				</div>
 
 				{{#MEASURE_CONVERT}}
-						<div class="text-center measure-convert">{{MEASURE_CONVERT}} шт.</div>
+						<div class="text-center measure-convert">{{MEASURE_TEXT}} = {{MEASURE_CONVERT}} шт.</div>
 				{{/MEASURE_CONVERT}}				
 				<?
 					if ($usePriceInAdditionalColumn)

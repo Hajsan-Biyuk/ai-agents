@@ -8,6 +8,7 @@ require_once __DIR__ . '/init_opt_lock1c.php'; // товары RGW с сайта
 require_once __DIR__ . '/init_opt_admin.php';
 require_once __DIR__ . '/init_opt_price_switch.php'; // корзина по переключателю РРЦ/В2В
 require_once __DIR__ . '/init_opt_order.php'; // оформление заказа: карточка покупателя из регистрации
+require_once __DIR__ . '/init_opt_tile.php'; // плитка: заказ целыми плитками, шаг из 1С
 
 function pre ($c){
    global $USER;
@@ -172,10 +173,12 @@ class CSendOrderTable {
                }
             }
             $ratio = $arBasket['MEASURE_NAME'] ?: 'шт'; // единица из корзины, раньше было пусто: «1 .»
+            $tile = atriumOptTileRatio($arBasket['PRODUCT_ID']); // плитка: рядом с метрами — штуки
+            $pieces = $tile ? ' = ' . atriumOptTilePieces($arBasket['QUANTITY'], $tile) . ' шт' : '';
             $arFields['ORDER_LIST'] .= '<tr valign="top">'
                                  . '<td>'.($arPicture ? '<img src="https://'.$GLOBALS['SERVER_NAME'].(str_replace(array('+', ' '), '%20', $arPicture['src'])).'" width="'.$arPicture['SIZE'][0].'" height="'.$arPicture['SIZE'][1].'" alt="">' : '').'</td>'
                                  . '<td><a href="https://'.$GLOBALS['SERVER_NAME'].$url.'">'.$arBasket['NAME'].'</a></td>'
-                                 . '<td style="white-space: nowrap">'.(float)$arBasket['QUANTITY'].' ' . $ratio . '.</td>'
+                                 . '<td style="white-space: nowrap">'.(float)$arBasket['QUANTITY'].' ' . $ratio . $pieces . '.</td>'
                                  . '<td style="white-space: nowrap">'.SaleFormatCurrency($arBasket['PRICE'], $arBasket['CURRENCY']).'</td>'
                               . '</tr>';
          }

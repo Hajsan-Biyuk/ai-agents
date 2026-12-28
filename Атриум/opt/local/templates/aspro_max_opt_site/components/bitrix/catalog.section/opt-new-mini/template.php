@@ -19,10 +19,10 @@ if (empty($arResult['ITEMS'])) return;?>
 					<?if(!empty($img['src'])):?><img class="lazy" src="<?=\Aspro\Functions\CAsproMax::showBlankImg($img['src'])?>" data-src="<?=$img['src']?>" alt="<?=htmlspecialcharsbx($item['~NAME'])?>"><?endif;?>
 					<?if($price && $price['PERCENT'] > 0):?><span class="opt-new__sale">-<?=round($price['PERCENT'])?>%</span><?endif;?>
 				</span>
-				<?if($price && $price['RATIO_PRICE'] > 0):?>
+				<?if($price && $price['PRICE'] > 0):?>
 					<span class="opt-new__prices">
-						<span class="opt-new__price"><?=$price['PRINT_RATIO_PRICE'].$unit?></span>
-						<?if($price['RATIO_BASE_PRICE'] > $price['RATIO_PRICE']):?><span class="opt-new__old"><?=$price['PRINT_RATIO_BASE_PRICE'].$unit?></span><?endif;?>
+						<span class="opt-new__price"><?=$price['PRINT_PRICE'].$unit?></span>
+						<?if($price['BASE_PRICE'] > $price['PRICE']):?><span class="opt-new__old"><?=$price['PRINT_BASE_PRICE'].$unit?></span><?endif;?>
 					</span>
 				<?endif;?>
 			</a>
