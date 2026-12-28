@@ -1,6 +1,6 @@
 {
  "include/main-section-categories.php": "a9395ee21a1c9d656704555089663da4b7b60c812da601ad394802bc9fef27a8",
- "local/templates/pks/components/bitrix/catalog.element/bootstrap_v4/template.php": "554ab9d4799c8e2356b552da16bebf6b92673e31bd4093c996eb6c70d31ac3b2",
+ "local/templates/pks/components/bitrix/catalog.element/bootstrap_v4/template.php": "3112daafb3fd6e4a1a9d19f4b745dfca5e7bf1c388fd7dc8df9e420f357a2b8a",
  "local/templates/pks/components/bitrix/catalog.element/bootstrap_v4/template_v2.php": "0acca6b7c8151318e87cdfffffa5f9f15ce8d9cb19e6f8d0022878605298154f",
  "local/templates/pks/components/bitrix/catalog.item/bootstrap_v4/card/template.php": "ca6586f06d24da96d44d9687088223cface43b2cb0390d7d3aafda67b6765e1f",
  "local/templates/pks/components/bitrix/catalog.section/mob-grid/template.php": "0e650db8f36684f6e527886d375c10169123a9b8fd3cde349abb1a36d24cfa04",
@@ -12,15 +12,15 @@
  "local/templates/pks/header.php": "148ab5d2649a98d8274705ff840a9188b40510d06900a7708e6ef368129372b3",
  "local/templates/pks/mob/api.php": "ce080ce8d1d74ea394b64313572403b18aeb2701aaf0f34d0469e589eb9f53e3",
  "local/templates/pks/mob/bans.php": "8113508ac0939037767637ceec32dcc206036dd4a1d94bd1199c7ee9b213ec00",
- "local/templates/pks/mob/buy.php": "448b4d7f2cdba62a0e03285da3496ecf884a2c3a91c845e8752a5bb503ec95d5",
+ "local/templates/pks/mob/buy.php": "42810983d2a6edb4aeb278211f208a959d1c43f35c8b423a7cd786b50189e6f2",
  "local/templates/pks/mob/cart-page.php": "5ea7ecc560202e06fce58156749862d630b333d4c608028e827ff2e2434d9faf",
  "local/templates/pks/mob/cart.php": "7fa02393e408f17e4be956fec27612ef14d4f2225df25d4e96738ed01bd1b2ed",
  "local/templates/pks/mob/cats.php": "39efef79cd3c184852bf47530b80e290d725304b96c5008b805e466f57057e11",
  "local/templates/pks/mob/mail.php": "3b36f26f58a9e77c5925e5d5908acf58c6987a5aac3ba377e7ed0eaa8e8ebd63",
- "local/templates/pks/mob/mob.css": "eacb4a0d836f0a9fcdf8cf14e82a91479282e4f923d6a906822644b194482d66",
- "local/templates/pks/mob/mob.js": "2482219081babcf81e3813d1ebbf3adf70a1c5f61f06f9e3287b25595ccfb8ba",
+ "local/templates/pks/mob/mob.css": "e4ca4e4d73b6ec98f3109649672f1c5c9f9b612236ae4abef9da577790974cc3",
+ "local/templates/pks/mob/mob.js": "b67d8ce265691e4bac0e0f9509c721774ca86e0b088d691ea4e09f38993d6359",
  "local/templates/pks/mob/nav.php": "e46bce8f05d556305c430dd00bfc318a44a5861e8efa0bf1d544386e44c4da5d",
- "local/templates/pks/mob/on.php": "bcd65507867da5880fba800e335a5c8b03f75fc9a0878a317f3571dd8966e2b6",
+ "local/templates/pks/mob/on.php": "318fa9ad90191c9b5926146e074236ab1afbd501ca9484ebb5c2eb962d8af295",
  "local/templates/pks/mob/order.php": "4473ae812c808843f9efa6a5866c99ad75b68c0c7c6b060bb6e9c06a2c362084",
  "local/templates/pks/mob/section.php": "af7654efeb1c980ccd8368ccb9ba766cf4fd3c8e0199857f9ad571c2e7db1b17"
 }

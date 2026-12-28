@@ -328,6 +328,7 @@ foreach($basket as $basketItem){
 								<input class="quantity-num" type="text" inputmode="numeric" value="<?= (int)($arResult['USER_CART'][$arResult['ID']] ?? 1) ?: 1 ?>" aria-label="Количество">
 								<button type="button" class="pks-qty__btn" data-dir="1" aria-label="Больше">+</button>
 							</div>
+<?php if (!empty($GLOBALS['PKS_M_CALC'])) { ?><button type="button" class="m-calc-open" data-m-sheet="m-calc"><i class="fas fa-calculator" aria-hidden="true"></i> Рассчитать количество</button><?php } ?>
 							<? if(isset($arResult['USER_CART'][$arResult['ID']])){ ?>
 								<a href="#" class="btn-main js-buy-product"><i class="fal fa-shopping-cart"></i> В корзине <?=$arResult['USER_CART'][$arResult['ID']]?>шт</a>
 							<? }else{ ?>

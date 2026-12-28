@@ -22,7 +22,7 @@ $GLOBALS['PKS_M_CARD'] = true;
 	}
 	$photos = array_values(array_unique($photos)) ?: [TMPL_URL . '/img/no_photo.png'];
 
-	// Калькулятор: площадь заполнена явно либо это лист (гипсокартон, плиты, шифер). У утеплителя длина и ширина — одной плиты, а продаётся упаковка.
+	// Калькулятор: площадь заполнена явно либо это лист (гипсокартон, плиты). У утеплителя длина и ширина — одной плиты, а продаётся упаковка.
 	$area = pksMobArea($arResult);
 	?>
 <div class="m-card m-only" data-m-card="<?=$id?>" data-price="<?=$mPrice?>">
@@ -63,7 +63,8 @@ $GLOBALS['PKS_M_CARD'] = true;
 		<button type="button" class="m-btn m-btn--red" data-m-order="<?=$h($mName)?>" data-title="Под заказ">Под заказ</button>
 		<?php } ?>
 	</div>
-	<?php if ($canBuy && $area > 0) { ?>
+</div>
+	<?php if ($canBuy && $area > 0) { $GLOBALS['PKS_M_CALC'] = true; // окно общее: на компьютере его открывает кнопка в template.php ?>
 	<div class="m-sheet" id="m-calc" role="dialog" aria-modal="true" aria-label="Рассчитать количество" data-area="<?=$area?>" data-grams="<?=$grams?>" hidden>
 		<div class="m-sheet__box">
 			<div class="m-sheet__head"><b>Рассчитать количество</b><button type="button" class="m-sheet__x" data-m-close aria-label="Закрыть"><?=pksMobIcon('close')?></button></div>
@@ -71,11 +72,10 @@ $GLOBALS['PKS_M_CARD'] = true;
 			<div class="m-calc__l">Запас на подрезку</div>
 			<div class="m-seg m-seg--3"><label><input type="radio" name="m-reserve" value="0"><span>Без запаса</span></label><label><input type="radio" name="m-reserve" value="10" checked><span>10%</span></label><label><input type="radio" name="m-reserve" value="15"><span>15%</span></label></div>
 			<div class="m-calc__r"><div>Нужно<b data-m-calc-n></b></div><div>Стоимость<b data-m-calc-sum></b></div><?php if ($grams > 0) { ?><div>Вес<b data-m-calc-w></b></div><?php } ?></div>
-			<p class="m-calc__n">1 <?=$h($unit ?: 'шт.')?> — <?=str_replace('.', ',', (string)round($area, 2))?> м². Расчёт примерный, точное количество подскажет менеджер.</p>
+			<p class="m-calc__n">1 <?=$h($unit ?: 'шт.')?> — <?=str_replace('.', ',', (string)round($area, 3))?> м². Расчёт примерный, точное количество подскажет менеджер.</p>
 			<button type="button" class="m-btn m-btn--red" data-m-calc-ok>Подставить количество</button>
 		</div>
 	</div>
 	<?php } ?>
-</div>
 	<?php
 })($arResult, $showPrice ? (float)$price['RATIO_PRICE'] : 0.0, (string)$name);

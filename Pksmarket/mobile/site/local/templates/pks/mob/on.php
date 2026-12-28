@@ -3,7 +3,7 @@
  * Мобильная версия по макету Figma (12.2026). Флаг и общие помощники; подключается первой строкой header.php.
  * Скрытый просмотр: ?pks_m=1 включает себе, ?pks_m=0 выключает (cookie на всех городах).
  * Включить всем: COption::SetOptionString('main', 'pks_mob', 'Y'); выключить: 'N'.
- * Флаг выключен — страницы те же, что были. Вся вёрстка действует только при ширине до 767 px.
+ * Флаг выключен — страницы те же, что были. Вёрстка действует при ширине до 767 px, шире — только калькулятор в карточке товара.
  */
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
@@ -90,7 +90,12 @@ if (!function_exists('pksMob')) {
 		$area = (float)($r['V2']['area'] ?? 0);
 		$explicit = (float)str_replace(',', '.', (string)($r['PROPERTIES']['V2_UNIT_AREA']['VALUE'] ?? '')) > 0;
 		if ($area <= 0 || $explicit) return $area;
-		$sheets = [1428, 1429, 1430, 1432, 1433, 1434, 1435, 1436, 1475]; // гипсокартон, древесно-плитные, шифер
-		return in_array((int)($r['IBLOCK_SECTION_ID'] ?? 0), $sheets, true) ? $area : 0.0;
+		$sheets = [1428, 1429, 1430, 1432, 1433, 1434, 1435, 1436]; // гипсокартон, древесно-плитные. Шифер (1475) — внахлёст: считать только по V2_UNIT_AREA (полезная площадь)
+		if (!in_array((int)($r['IBLOCK_SECTION_ID'] ?? 0), $sheets, true)) return 0.0;
+		// Длина × ширина надёжнее «Покрытия»: у OSB 1250×2800 там 3,125 вместо 3,5
+		$mm = static function (string $code) use ($r): int {
+			return preg_match('/^\s*(\d[\d\s]*)мм/u', (string)($r['PROPERTIES'][$code]['VALUE'] ?? ''), $m) ? (int)preg_replace('/\D/', '', $m[1]) : 0;
+		};
+		return $mm('PROP_4') * $mm('PROP_6') / 1e6 ?: $area;
 	}
 }

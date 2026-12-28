@@ -1,4 +1,4 @@
-/* Мобильная версия по макету Figma (12.2026), до 767 px. Включается классом pks-m на body (mob/on.php).
+/* Мобильная версия по макету Figma (12.2026), до 767 px; калькулятор — на любой ширине. Включается классом pks-m на body (mob/on.php).
    Иконки — маски из макета, цвет берут от текста. */
 @font-face {
   font-family: "Open Sans M";
@@ -154,6 +154,305 @@
 
 .m-i--chat {
   --i: var(--i-chat);
+}
+
+/* Кнопки, шторки, поля и калькулятор — общие для телефона и компьютера */
+.pks-m .m-i {
+  display: inline-block;
+  flex: none;
+  width: var(--w, 20px);
+  height: var(--h, var(--w, 20px));
+  background: currentcolor;
+  -webkit-mask: var(--i) center / contain no-repeat;
+  mask: var(--i) center / contain no-repeat;
+}
+
+.pks-m .m-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: none;
+  color: #303237;
+  font-family: var(--m-font);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: none;
+}
+
+.pks-m .m-btn--red {
+  background: var(--m-red);
+  color: #fff;
+}
+
+.pks-m .m-btn--red:active {
+  background: #960d13;
+}
+
+.pks-m .m-btn[disabled] {
+  opacity: 0.6;
+}
+
+.pks-m .m-sheet {
+  position: fixed;
+  z-index: 9000;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(24 25 27 / 45%);
+  font-family: var(--m-font);
+}
+
+.pks-m .m-sheet__box {
+  width: 100%;
+  max-height: 88vh;
+  padding: 6px 15px 18px;
+  overflow-y: auto;
+  border-radius: 16px 16px 0 0;
+  background: #fff;
+  overscroll-behavior: contain;
+}
+
+.pks-m .m-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.pks-m .m-sheet__x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #60646e;
+}
+
+.pks-m .m-field {
+  position: relative;
+  display: block;
+  margin: 7px 0 0;
+}
+
+.pks-m .m-field input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 14px 12px 0;
+  border: 1px solid #dcdee2;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--m-ink);
+  font-size: 16px;
+  appearance: none;
+}
+
+.pks-m .m-field input::placeholder {
+  color: transparent;
+}
+
+.pks-m .m-field span {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  color: #777c82;
+  font-size: 13px;
+  line-height: 18px;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.12s;
+}
+
+.pks-m .m-field input:focus + span,
+.pks-m .m-field input:not(:placeholder-shown) + span {
+  transform: translateY(-9px) scale(0.77);
+}
+
+.pks-m .m-seg {
+  display: flex;
+  height: 46px;
+  padding: 2px;
+  border: 1px solid #dedfe3;
+  border-radius: 9px;
+  background: #f4f5f6;
+}
+
+.pks-m .m-seg label {
+  position: relative;
+  flex: 1;
+  margin: 0;
+}
+
+.pks-m .m-seg input,
+.pks-m .m-way2 input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.pks-m .m-seg span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: 7px;
+  color: #62666d;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.pks-m .m-seg input:checked + span {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(26 27 34 / 13%);
+  color: var(--m-red);
+}
+
+.pks-m :is(.m-seg, .m-way2) input:focus-visible + span {
+  outline: 2px solid var(--m-red);
+  outline-offset: 1px;
+}
+
+.pks-m .m-calc__l {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pks-m .m-calc__r {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  color: #686d74;
+  font-size: 11px;
+}
+
+.pks-m .m-calc__r b {
+  display: block;
+  color: var(--m-ink);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.pks-m .m-calc__n {
+  margin: 10px 0 12px;
+  color: #6b7076;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pks-m .m-sheet[hidden] {
+  display: none;
+}
+
+/* Компьютер и планшет: из мобильной версии работает только калькулятор (кнопка в карточке и окно) */
+@media (min-width: 768px) {
+  .pks-m {
+    --m-red: #b51411;
+    --m-ink: #18191b;
+    --m-font: "Inter", sans-serif;
+  }
+
+  .pks-m .m-calc-open {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--m-red);
+    font-family: var(--m-font);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .pks-m .m-calc-open:hover {
+    color: #7d0d0b;
+  }
+
+  .pks-m .m-sheet {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .pks-m .m-sheet__box {
+    max-width: 480px;
+    max-height: 100%;
+    padding: 22px 32px 32px;
+    border-radius: 12px;
+  }
+
+  .pks-m .m-sheet__head {
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+
+  .pks-m .m-sheet__head b {
+    font-weight: 600;
+  }
+
+  .pks-m .m-sheet .m-btn {
+    height: 48px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .pks-m .m-sheet :is(.m-btn, .m-sheet__x, .m-seg label) {
+    cursor: pointer;
+  }
+
+  .pks-m .m-sheet .m-btn:hover {
+    background: #960d13;
+  }
+
+  .pks-m .m-field input {
+    height: 50px;
+    font-family: var(--m-font);
+  }
+
+  .pks-m .m-field span {
+    top: 16px;
+  }
+
+  .pks-m .m-calc__l,
+  .pks-m .m-seg span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pks-m .m-calc__r,
+  .pks-m .m-calc__n {
+    font-size: 13px;
+  }
+
+  .pks-m .m-calc__r b {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
 }
 
 @media (max-width: 767px) {
@@ -504,46 +803,6 @@
   }
 
   /* Кнопки и иконки */
-  .pks-m .m-i {
-    display: inline-block;
-    flex: none;
-    width: var(--w, 20px);
-    height: var(--h, var(--w, 20px));
-    background: currentcolor;
-    -webkit-mask: var(--i) center / contain no-repeat;
-    mask: var(--i) center / contain no-repeat;
-  }
-
-  .pks-m .m-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 44px;
-    margin: 0;
-    padding: 4px 10px;
-    border: 1px solid transparent;
-    border-radius: 9px;
-    background: none;
-    color: #303237;
-    font-family: var(--m-font);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.2;
-    text-align: center;
-    text-transform: none;
-  }
-
-  .pks-m .m-btn--red {
-    background: var(--m-red);
-    color: #fff;
-  }
-
-  .pks-m .m-btn--red:active {
-    background: #960d13;
-  }
-
   .pks-m .m-btn--line {
     border-color: var(--m-line);
     background: #fff;
@@ -553,10 +812,6 @@
   .pks-m .m-btn--text {
     color: var(--m-red);
     font-size: 13px;
-  }
-
-  .pks-m .m-btn[disabled] {
-    opacity: 0.6;
   }
 
   .pks-m .m-step {
@@ -1550,46 +1805,6 @@
   }
 
   /* Шторки */
-  .pks-m .m-sheet {
-    position: fixed;
-    z-index: 9000;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    background: rgb(24 25 27 / 45%);
-  }
-
-  .pks-m .m-sheet__box {
-    width: 100%;
-    max-height: 88vh;
-    padding: 6px 15px 18px;
-    overflow-y: auto;
-    border-radius: 16px 16px 0 0;
-    background: #fff;
-    overscroll-behavior: contain;
-  }
-
-  .pks-m .m-sheet__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 18px;
-    font-weight: 750;
-  }
-
-  .pks-m .m-sheet__x {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin-right: -12px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #60646e;
-  }
-
   .pks-m .m-link {
     display: flex;
     align-items: center;
@@ -1698,46 +1913,6 @@
   }
 
   /* Поля */
-  .pks-m .m-field {
-    position: relative;
-    display: block;
-    margin: 7px 0 0;
-  }
-
-  .pks-m .m-field input {
-    width: 100%;
-    height: 44px;
-    margin: 0;
-    padding: 14px 12px 0;
-    border: 1px solid #dcdee2;
-    border-radius: 9px;
-    background: #fff;
-    color: var(--m-ink);
-    font-size: 16px;
-    appearance: none;
-  }
-
-  .pks-m .m-field input::placeholder {
-    color: transparent;
-  }
-
-  .pks-m .m-field span {
-    position: absolute;
-    top: 13px;
-    left: 13px;
-    color: #777c82;
-    font-size: 13px;
-    line-height: 18px;
-    pointer-events: none;
-    transform-origin: 0 0;
-    transition: transform 0.12s;
-  }
-
-  .pks-m .m-field input:focus + span,
-  .pks-m .m-field input:not(:placeholder-shown) + span {
-    transform: translateY(-9px) scale(0.77);
-  }
-
   .pks-m .m-field em {
     color: var(--m-red);
     font-style: normal;
@@ -1768,53 +1943,6 @@
     color: var(--m-red);
     font-size: 11px;
     line-height: 1.36;
-  }
-
-  .pks-m .m-seg {
-    display: flex;
-    height: 46px;
-    padding: 2px;
-    border: 1px solid #dedfe3;
-    border-radius: 9px;
-    background: #f4f5f6;
-  }
-
-  .pks-m .m-seg label {
-    position: relative;
-    flex: 1;
-    margin: 0;
-  }
-
-  .pks-m .m-seg input,
-  .pks-m .m-way2 input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-  }
-
-  .pks-m .m-seg span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    border-radius: 7px;
-    color: #62666d;
-    font-size: 12px;
-    font-weight: 650;
-  }
-
-  .pks-m .m-seg input:checked + span {
-    background: #fff;
-    box-shadow: 0 1px 3px rgb(26 27 34 / 13%);
-    color: var(--m-red);
-  }
-
-  .pks-m :is(.m-seg, .m-way2) input:focus-visible + span {
-    outline: 2px solid var(--m-red);
-    outline-offset: 1px;
   }
 
   .pks-m .m-check {
@@ -1857,36 +1985,6 @@
 
   .pks-m .m-check.is-bad > input {
     box-shadow: 0 0 0 2px rgb(184 18 25 / 25%);
-  }
-
-  /* Калькулятор */
-  .pks-m .m-calc__l {
-    margin: 12px 0 6px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .pks-m .m-calc__r {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 14px;
-    color: #686d74;
-    font-size: 11px;
-  }
-
-  .pks-m .m-calc__r b {
-    display: block;
-    color: var(--m-ink);
-    font-size: 18px;
-    font-weight: 750;
-  }
-
-  .pks-m .m-calc__n {
-    margin: 10px 0 12px;
-    color: #6b7076;
-    font-size: 11px;
-    line-height: 1.4;
   }
 
   /* Корзина и оформление: штатные блоки на телефоне скрыты, вместо них свои */

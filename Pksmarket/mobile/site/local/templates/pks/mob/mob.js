@@ -261,7 +261,9 @@ jQuery(function ($) {
       sheet.addEventListener("input", calc);
       sheet.addEventListener("change", calc);
       qs("[data-m-calc-ok]", sheet).addEventListener("click", function () {
-        changed(qty.closest("[data-m-step]"), calc());
+        var desk = window.matchMedia("(min-width: 768px)").matches;
+        if (desk) qs(".card-details .quantity-num").value = calc();
+        else changed(qty.closest("[data-m-step]"), calc());
         closeSheet();
       });
       calc();
@@ -297,6 +299,7 @@ jQuery(function ($) {
     if (!s) return;
     s.hidden = true;
     body.style.overflow = "";
+    document.documentElement.style.scrollbarGutter = "";
     if (opener) opener.focus({ preventScroll: true });
   }
   on("[data-m-sheet]", "click", function () {
@@ -304,6 +307,8 @@ jQuery(function ($) {
     if (!s) return;
     opener = this;
     s.hidden = false;
+    // На компьютере место под полосу прокрутки сохраняем, чтобы страница не прыгала
+    document.documentElement.style.scrollbarGutter = "stable";
     body.style.overflow = "hidden";
     qs("[data-m-close]", s).focus({ preventScroll: true });
   });
