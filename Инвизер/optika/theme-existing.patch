@@ -1,0 +1,95 @@
+--- orig/category.php
++++ new/category.php
+@@ -11,7 +11,8 @@
+         <?php
+         if (is_category()) {
+             $current_category = get_queried_object();
+-            echo '<h1 class="title-section">' . $current_category->name . '</h1>';
++            // H1 рубрики не должен повторять раздел «Оптика».
++            echo '<h1 class="title-section">' . ( is_category( 'optika' ) ? 'Статьи об оптике' : $current_category->name ) . '</h1>';
+         } else {
+             echo '<h1 class="title-section">Блог врача</h1>';
+         }
+@@ -39,6 +40,9 @@
+             <li <?php if( get_term_link($term) == $url) { ?>class="active"<?php } ?>><a href="<?php echo get_term_link($term); ?>"><?php echo $term->name;?></a></li>
+             <?php } ?>   
+         </ul>
++      <?php if ( is_category( 'optika' ) ) { ?>
++        <p style="margin: 0 0 32px"><a href="/optika/" class="btn-main">Каталог оптики</a></p>
++      <?php } ?>
+       <?php
+       $paged = get_query_var('paged') ?: 1;
+       $post_arg = array(
+--- orig/footer.php
++++ new/footer.php
+@@ -168,7 +168,7 @@
+ 	<script src="<?php bloginfo('template_directory'); ?>/libs/datetimepicker/jquery.datetimepicker.js"></script>
+ 	<script src="<?php bloginfo('template_directory'); ?>/libs/mask/jquery.maskedinput.js"></script>
+ 	<script src="<?php bloginfo('template_directory'); ?>/libs/jQueryFormStyler-master/jquery.formstyler.min.js"></script>
+-	<script src="<?php bloginfo('template_directory'); ?>/js/common.js?ver=1.62"></script>
++	<script src="<?php bloginfo('template_directory'); ?>/js/common.js?ver=1.63"></script>
+ 
+ 
+ <? if($_SERVER['REQUEST_URI']=='/kontakty/'){?>
+--- orig/functions.php
++++ new/functions.php
+@@ -371,6 +371,10 @@
+ <script type="text/javascript">     
+ document.addEventListener( 'wpcf7mailsent', function( event ) { 
+ 	console.log(event.detail.contactFormId);
++	// Заказ оптики: сообщение показывает само окно заказа, без перехода на /spasibo/.
++	if ( <?php echo (int) optika_form_id( 'order' ); ?> == event.detail.contactFormId ) {
++		return;
++	}
+ 	if ( '167' == event.detail.contactFormId ) {  
+ 		(function($){   
+ 			window.location.href = "<?php echo get_site_url();?>/spasibo-za-otzyv/";		
+@@ -439,6 +443,7 @@
+ 
+ 
+ require get_template_directory() . '/inc/service-quiz.php';
++require get_template_directory() . '/inc/optika.php';
+ 
+ /* FAQ под таблицей прейскуранта: поля ACF */
+ if ( file_exists( get_template_directory() . '/inc/acf-price-faq.php' ) ) {
+--- orig/js/common.js
++++ new/js/common.js
+@@ -98,6 +98,11 @@
+ 	});
+ 
+ 	$(".menu-item-has-children > a").click(function(e) {
++		/* «Оптика»: с мышью клик сразу открывает страницу, на сенсорном экране — второе нажатие */
++		var li = $(this).parent();
++		if (li.hasClass("menu-item_optika") && (li.hasClass("active") || (!li.closest(".menu-mobile").length && window.matchMedia("(hover: hover)").matches))) {
++			return;
++		}
+ 		e.preventDefault();
+ 		$(this).parent().siblings().removeClass("active");
+ 		$(this).parent().siblings().find("ul").slideUp(200);
+@@ -403,6 +408,7 @@
+     const searchInput = document.getElementById('service-search');
+     const searchClear = document.getElementById('search-clear');
+     const table = document.getElementById('services-table');
++    if (!table) return; // таблица есть только на странице прейскуранта
+     const rows = table.querySelectorAll('tbody tr');
+     const resultsInfo = document.getElementById('search-results-info');
+     
+--- orig/single-service.php
++++ new/single-service.php
+@@ -29,9 +29,14 @@
+                     <div class="billbord-page__content">
+                         <h1 class="title-section"><?php echo get_field('баннер')['заголовок']; ?></h1>
+ 						<?php if(!empty(get_field('баннер')['ссылка'])){ ?>
+-							<a href="<?php echo get_field('баннер')['ссылка']; ?>" class="btn-main" target="_blank">Записаться на прием</a>
++							<a href="<?php echo get_field('баннер')['ссылка']; ?>" class="btn-main" style="margin-right: 8px" target="_blank">Записаться на прием</a>
+ 						<?php } else { ?>
+-                        	<a href="#order-modal" class="btn-main fancybox" data-title="<?php the_title(); ?>">Записаться на прием</a>
++                        	<a href="#order-modal" class="btn-main fancybox" style="margin-right: 8px" data-title="<?php the_title(); ?>">Записаться на прием</a>
++						<?php } ?>
++						<?php if ( is_single( 'optika' ) ) { ?>
++							<a href="/optika/" class="btn-main btn-main_dark">Каталог оптики</a>
++						<?php } elseif ( is_single( 'kontaktnaya-korrektsiya' ) ) { ?>
++							<a href="/optika/linzy/#kontaktnye" class="btn-main btn-main_dark">Контактные линзы</a>
+ 						<?php } ?>
+                     </div>
+                 </div>

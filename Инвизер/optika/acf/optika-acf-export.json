@@ -1,0 +1,2917 @@
+[
+    {
+        "key": "group_opt_frame",
+        "title": "Оптика: карточка оправы",
+        "fields": [
+            {
+                "key": "field_opt_tab_frame_main",
+                "label": "Основное",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_frame_brand",
+                "label": "Бренд",
+                "name": "frame_brand",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "Выберите из списка. Нового бренда нет — нажмите «+» справа. Название товара соберётся само: «Бренд Модель»",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "field_type": "select",
+                "add_term": 1,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "object",
+                "allow_null": 1,
+                "taxonomy": "optika_brand",
+                "multiple": 0,
+                "bidirectional_target": []
+            },
+            {
+                "key": "field_opt_frame_model",
+                "label": "Модель",
+                "name": "frame_model",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: N 4021",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_frame_sku",
+                "label": "Артикул",
+                "name": "frame_sku",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: A-1024. Приходит менеджеру в заявке",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_frame_price",
+                "label": "Цена",
+                "name": "frame_price",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Целое число без пробелов, например: 7900",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "step": 1,
+                "append": "₽",
+                "default_value": "",
+                "max": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_frame_gender",
+                "label": "Для кого",
+                "name": "frame_gender",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Унисекс виден и в женских, и в мужских",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "women": "женская",
+                    "men": "мужская",
+                    "unisex": "унисекс",
+                    "kids": "детская"
+                },
+                "allow_null": 1,
+                "placeholder": "Выберите",
+                "return_format": "value",
+                "multiple": 0,
+                "default_value": false,
+                "ui": 0,
+                "ajax": 0,
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_opt_frame_age",
+                "label": "Возраст ребёнка",
+                "name": "frame_age",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "Отметьте все подходящие. Например: 0–3 и 4–7 на сайте станут «0–7 лет»",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_frame_gender",
+                            "operator": "==",
+                            "value": "kids"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "0-3": "0–3 года",
+                    "4-7": "4–7 лет",
+                    "8-12": "8–12 лет",
+                    "13": "от 13 лет"
+                },
+                "layout": "horizontal",
+                "return_format": "value",
+                "default_value": [],
+                "allow_custom": 0,
+                "save_custom": 0,
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_opt_frame_colors",
+                "label": "Цвета",
+                "name": "frame_colors",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Одна строка — один цвет со своими фото. Первый цвет показывается в каталоге. Фото: формат WebP, от 1200×900, соотношение сторон 4:3, светлый фон.",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "layout": "block",
+                "button_label": "Добавить цвет",
+                "max": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_color_key",
+                        "label": "Цвет для фильтра",
+                        "name": "color",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "Самый близкий из списка",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "black": "чёрный",
+                            "brown": "коричневый",
+                            "grey": "серый",
+                            "silver": "серебристый",
+                            "gold": "золотистый",
+                            "red": "красный",
+                            "pink": "розовый",
+                            "violet": "фиолетовый",
+                            "blue": "синий",
+                            "green": "зелёный",
+                            "orange": "оранжевый"
+                        },
+                        "allow_null": 1,
+                        "placeholder": "Выберите",
+                        "return_format": "value",
+                        "multiple": 0,
+                        "default_value": false,
+                        "ui": 0,
+                        "ajax": 0,
+                        "create_options": 0,
+                        "save_options": 0,
+                        "parent_repeater": "field_opt_frame_colors"
+                    },
+                    {
+                        "key": "field_opt_color_hex",
+                        "label": "Оттенок кружка",
+                        "name": "hex",
+                        "aria-label": "",
+                        "type": "color_picker",
+                        "instructions": "Например: #33343a. Пусто — обычный оттенок этого цвета",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "enable_opacity": false,
+                        "return_format": "string",
+                        "parent_repeater": "field_opt_frame_colors"
+                    },
+                    {
+                        "key": "field_opt_color_front",
+                        "label": "Фото спереди",
+                        "name": "front",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Обязательное",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "33",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_opt_frame_colors"
+                    },
+                    {
+                        "key": "field_opt_color_side",
+                        "label": "Фото сбоку",
+                        "name": "side",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Если есть",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "33",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_opt_frame_colors"
+                    },
+                    {
+                        "key": "field_opt_color_face",
+                        "label": "Фото на лице",
+                        "name": "face",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Если есть",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "34",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_opt_frame_colors"
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_frame_desc",
+                "label": "Описание",
+                "name": "frame_desc",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "Вкладка «Описание» в карточке: 2–3 предложения. Например: Лёгкая оправа из пластика, форма панто.",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "default_value": "",
+                "delay": 0
+            },
+            {
+                "key": "field_opt_tab_frame_specs",
+                "label": "Характеристики",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_frame_lens_width",
+                "label": "Ширина линзы",
+                "name": "frame_lens_width",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Первое число на заушнике, например: 50. По нему считается размер в фильтре",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "max": 200,
+                "step": 1,
+                "append": "мм",
+                "default_value": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_frame_bridge",
+                "label": "Переносица",
+                "name": "frame_bridge",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Второе число на заушнике, например: 19",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "max": 200,
+                "step": 1,
+                "append": "мм",
+                "default_value": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_frame_temple",
+                "label": "Длина заушника",
+                "name": "frame_temple",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Третье число на заушнике, например: 145",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "max": 200,
+                "step": 1,
+                "append": "мм",
+                "default_value": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_frame_type",
+                "label": "Тип оправы",
+                "name": "frame_type",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Например: ободковая — линза закрыта оправой со всех сторон",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "full": "ободковая",
+                    "half": "полуободковая",
+                    "rimless": "безободковая"
+                },
+                "allow_null": 1,
+                "placeholder": "Выберите",
+                "return_format": "value",
+                "multiple": 0,
+                "default_value": false,
+                "ui": 0,
+                "ajax": 0,
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_opt_frame_shape",
+                "label": "Форма",
+                "name": "frame_shape",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "Например: панто. Новую форму можно добавить кнопкой «+»",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "field_type": "select",
+                "add_term": 1,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "object",
+                "allow_null": 1,
+                "taxonomy": "optika_shape",
+                "multiple": 0,
+                "bidirectional_target": []
+            },
+            {
+                "key": "field_opt_frame_country",
+                "label": "Страна производителя",
+                "name": "frame_country",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Испания. Пусто — строка на сайте не выводится",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_frame_material",
+                "label": "Материал",
+                "name": "frame_material",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "По нему работает фильтр",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "plastic": "пластик",
+                    "metal": "металл",
+                    "titan": "титан",
+                    "combo": "комбинированный"
+                },
+                "allow_null": 1,
+                "placeholder": "Выберите",
+                "return_format": "value",
+                "multiple": 0,
+                "default_value": false,
+                "ui": 0,
+                "ajax": 0,
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_opt_frame_material_note",
+                "label": "Материал, уточнение",
+                "name": "frame_material_note",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: SILIFLEX. На сайте показывается вместо общего названия материала",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "67",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_tab_frame_show",
+                "label": "Показ на сайте",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_frame_on_main",
+                "label": "Показывать на странице «Оптика»",
+                "name": "frame_on_main",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Там 4 оправы. Отмечено меньше — добавятся первые по порядку",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "ui": 1,
+                "ui_on_text": "Да",
+                "ui_off_text": "Нет",
+                "default_value": 0,
+                "message": ""
+            },
+            {
+                "key": "field_opt_frame_order",
+                "label": "Порядок",
+                "name": "frame_order",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Меньше число — выше в списке, например: 10. Без числа — после пронумерованных, новые выше",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "step": 1,
+                "min": 0,
+                "default_value": "",
+                "max": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "optika_frame"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_opt_lens",
+        "title": "Оптика: карточка линз",
+        "fields": [
+            {
+                "key": "field_opt_tab_lens_main",
+                "label": "Основное",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_lens_kind",
+                "label": "Вид",
+                "name": "lens_kind",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "От вида зависят остальные поля",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "contact": "контактные",
+                    "glass": "для очков"
+                },
+                "allow_null": 1,
+                "placeholder": "Выберите",
+                "return_format": "value",
+                "multiple": 0,
+                "default_value": false,
+                "ui": 0,
+                "ajax": 0,
+                "create_options": 0,
+                "save_options": 0
+            },
+            {
+                "key": "field_opt_lens_note",
+                "label": "Короткое пояснение",
+                "name": "lens_note",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Строка под названием, до 60 знаков. Например: 30 штук в упаковке",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "67",
+                    "class": "",
+                    "id": ""
+                },
+                "maxlength": 60,
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_sku",
+                "label": "Артикул",
+                "name": "lens_sku",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: L-205. Для контактных линз обязателен",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_price",
+                "label": "Цена",
+                "name": "lens_price",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Целое число без пробелов, например: 2100",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "step": 1,
+                "append": "₽",
+                "default_value": "",
+                "max": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_lens_from",
+                "label": "Цена «от»",
+                "name": "lens_from",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Включите, если это наименьшая цена: на сайте будет «от 2 500 ₽». Обычно нужно линзам для очков",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "ui": 1,
+                "ui_on_text": "Да",
+                "ui_off_text": "Нет",
+                "default_value": 0,
+                "message": ""
+            },
+            {
+                "key": "field_opt_lens_photos",
+                "label": "Фото",
+                "name": "lens_photos",
+                "aria-label": "",
+                "type": "gallery",
+                "instructions": "Минимум одно, первое показывается в каталоге. Фото: формат WebP, от 1200×900, соотношение сторон 4:3, светлый фон.",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "insert": "append",
+                "return_format": "id",
+                "preview_size": "medium",
+                "library": "all",
+                "mime_types": "webp, jpg, jpeg, png",
+                "max": 0,
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0
+            },
+            {
+                "key": "field_opt_lens_desc",
+                "label": "Описание",
+                "name": "lens_desc",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "Вкладка «Описание» в карточке: 2–3 предложения. Например: Линзы надевают утром и выбрасывают вечером.",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "default_value": "",
+                "delay": 0
+            },
+            {
+                "key": "field_opt_tab_lens_specs",
+                "label": "Характеристики",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_lens_brand",
+                "label": "Бренд, производитель",
+                "name": "lens_brand",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Acuvue",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_material",
+                "label": "Материал",
+                "name": "lens_material",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: силикон-гидрогель или поликарбонат",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_replace",
+                "label": "Срок замены",
+                "name": "lens_replace",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Каждый день",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "contact"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_pack",
+                "label": "Штук в упаковке",
+                "name": "lens_pack",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Например: 30",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "contact"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "step": 1,
+                "default_value": "",
+                "max": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_power",
+                "label": "Оптическая сила",
+                "name": "lens_power",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: От −0,50 до −6,00",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "contact"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_radius",
+                "label": "Радиус кривизны",
+                "name": "lens_radius",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Только число, например: 8,6",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "contact"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "append": "мм",
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_lens_diameter",
+                "label": "Диаметр",
+                "name": "lens_diameter",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Только число, например: 14,2",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "contact"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "append": "мм",
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": ""
+            },
+            {
+                "key": "field_opt_lens_index",
+                "label": "Индекс преломления",
+                "name": "lens_index",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: 1,59",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "glass"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_coating",
+                "label": "Покрытие",
+                "name": "lens_coating",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Упрочняющее",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "glass"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "33",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lens_purpose",
+                "label": "Назначение",
+                "name": "lens_purpose",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Близорукость, дальнозоркость, астигматизм",
+                "required": 1,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opt_lens_kind",
+                            "operator": "==",
+                            "value": "glass"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "34",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_tab_lens_show",
+                "label": "Показ на сайте",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_lens_on_main",
+                "label": "Показывать на странице «Оптика»",
+                "name": "lens_on_main",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Там 4 вида линз. Отмечено меньше — добавятся первые по порядку",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "ui": 1,
+                "ui_on_text": "Да",
+                "ui_off_text": "Нет",
+                "default_value": 0,
+                "message": ""
+            },
+            {
+                "key": "field_opt_lens_order",
+                "label": "Порядок",
+                "name": "lens_order",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Меньше число — выше в списке, например: 10. Без числа — после пронумерованных, новые выше",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "step": 1,
+                "min": 0,
+                "default_value": "",
+                "max": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "optika_lens"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_opt_main",
+        "title": "Оптика: страница «Оптика»",
+        "fields": [
+            {
+                "key": "field_opt_tab_main_hero",
+                "label": "Баннер",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_main_h1",
+                "label": "Заголовок H1",
+                "name": "opt_h1",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Главный заголовок страницы. Пусто — выведется название страницы. Например: Оптика в Симферополе",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_sub",
+                "label": "Подзаголовок",
+                "name": "opt_sub",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Одна строка под заголовком. Например: Оправы и линзы для взрослых и детей",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_btn_frames",
+                "label": "Кнопка к оправам",
+                "name": "opt_btn_frames",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Ведёт на список оправ. Например: Выбрать оправу",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_btn_lenses",
+                "label": "Кнопка к линзам",
+                "name": "opt_btn_lenses",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Ведёт на список линз. Например: Выбрать линзы",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_hero_images",
+                "label": "Изображения справа",
+                "name": "opt_hero_images",
+                "aria-label": "",
+                "type": "gallery",
+                "instructions": "4 картинки оправ на белом или прозрачном фоне, ширина от 440",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "max": 4,
+                "insert": "append",
+                "return_format": "id",
+                "preview_size": "medium",
+                "library": "all",
+                "mime_types": "webp, jpg, jpeg, png",
+                "min": 0,
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0
+            },
+            {
+                "key": "field_opt_tab_main_sections",
+                "label": "Плашки разделов",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_opt_sec_frames",
+                "label": "Плашка «Оправы»",
+                "name": "opt_sec_frames",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_opt_sec_frames_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Оправы. Пустое название убирает блок с сайта",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_sec_frames_text",
+                        "label": "Пояснение",
+                        "name": "text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Одна короткая строка, например: Женские, мужские и детские",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "40",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_sec_frames_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Лучше PNG или WebP с прозрачным фоном, ширина от 440",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_opt_sec_lenses",
+                "label": "Плашка «Линзы»",
+                "name": "opt_sec_lenses",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_opt_sec_lenses_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Линзы. Пустое название убирает блок с сайта",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_sec_lenses_text",
+                        "label": "Пояснение",
+                        "name": "text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Одна короткая строка, например: Женские, мужские и детские",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "40",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_sec_lenses_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Лучше PNG или WebP с прозрачным фоном, ширина от 440",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_tab_main_for",
+                "label": "Выберите оправу",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_main_for_title",
+                "label": "Заголовок блока",
+                "name": "opt_for_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Пустой заголовок убирает блок с сайта. Например: Выберите оправу",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_opt_for_women",
+                "label": "Плитка «Женские»",
+                "name": "opt_for_women",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_opt_for_women_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Женские. Пустое название убирает блок с сайта",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_for_women_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Лучше PNG или WebP с прозрачным фоном, ширина от 440",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_opt_for_men",
+                "label": "Плитка «Мужские»",
+                "name": "opt_for_men",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_opt_for_men_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Мужские. Пустое название убирает блок с сайта",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_for_men_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Лучше PNG или WebP с прозрачным фоном, ширина от 440",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_opt_for_unisex",
+                "label": "Плитка «Унисекс»",
+                "name": "opt_for_unisex",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_opt_for_unisex_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Унисекс. Пустое название убирает блок с сайта",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_for_unisex_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Лучше PNG или WebP с прозрачным фоном, ширина от 440",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_opt_for_kids",
+                "label": "Плитка «Детские»",
+                "name": "opt_for_kids",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_opt_for_kids_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Детские. Пустое название убирает блок с сайта",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_opt_opt_for_kids_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "Лучше PNG или WebP с прозрачным фоном, ширина от 440",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "id",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "webp, jpg, jpeg, png",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_tab_main_catalog",
+                "label": "Товары",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_main_frames_title",
+                "label": "Заголовок блока с оправами",
+                "name": "opt_frames_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Пустой заголовок убирает блок с сайта. Например: Оправы в каталоге. Сами товары отмечаются в карточке оправы: «Показывать на странице „Оптика“»",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_lenses_title",
+                "label": "Заголовок блока с линзами",
+                "name": "opt_lenses_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Пустой заголовок убирает блок с сайта. Например: Линзы в каталоге. Сами товары отмечаются в карточке линз",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_tab_main_faq",
+                "label": "Частые вопросы",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_main_faq_title",
+                "label": "Заголовок блока",
+                "name": "opt_faq_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Пустой заголовок убирает блок с сайта. Например: Частые вопросы",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_faq",
+                "label": "Вопросы",
+                "name": "opt_faq",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Одна строка — один вопрос с ответом, число любое",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "button_label": "Добавить вопрос",
+                "min": 0,
+                "max": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_main_faq_q",
+                        "label": "Вопрос",
+                        "name": "question",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Можно ли примерить оправу до покупки?",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_opt_main_faq"
+                    },
+                    {
+                        "key": "field_opt_main_faq_a",
+                        "label": "Ответ",
+                        "name": "answer",
+                        "aria-label": "",
+                        "type": "wysiwyg",
+                        "instructions": "Например: Да. Оставьте заявку, и мы согласуем время примерки.",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "tabs": "all",
+                        "toolbar": "basic",
+                        "media_upload": 0,
+                        "default_value": "",
+                        "delay": 0,
+                        "parent_repeater": "field_opt_main_faq"
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_tab_main_read",
+                "label": "Полезно прочитать",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_main_read_title",
+                "label": "Заголовок блока",
+                "name": "opt_read_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Пустой заголовок убирает блок с сайта. Например: Полезно прочитать",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_main_read",
+                "label": "Статьи",
+                "name": "opt_read",
+                "aria-label": "",
+                "type": "relationship",
+                "instructions": "До 3 статей блога: выберите слева, порядок меняется справа",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "post"
+                ],
+                "filters": [
+                    "search",
+                    "taxonomy"
+                ],
+                "max": 3,
+                "return_format": "id",
+                "taxonomy": [],
+                "min": 0,
+                "elements": [],
+                "bidirectional_target": []
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-optika.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content",
+            "excerpt",
+            "discussion",
+            "comments",
+            "featured_image"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_opt_frames",
+        "title": "Оптика: страница «Оправы»",
+        "fields": [
+            {
+                "key": "field_opt_frames_h1",
+                "label": "Заголовок H1",
+                "name": "opt_h1",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Главный заголовок страницы. Пусто — выведется название страницы. Например: Оправы для очков",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_frames_lead",
+                "label": "Вводный текст",
+                "name": "opt_lead",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Одно-два предложения под заголовком. Например: Женские, мужские и детские модели.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 3,
+                "default_value": "",
+                "new_lines": "",
+                "maxlength": "",
+                "placeholder": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-opravy.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content",
+            "excerpt",
+            "discussion",
+            "comments",
+            "featured_image"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_opt_lenses",
+        "title": "Оптика: страница «Линзы»",
+        "fields": [
+            {
+                "key": "field_opt_lenses_h1",
+                "label": "Заголовок H1",
+                "name": "opt_h1",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Главный заголовок страницы. Пусто — выведется название страницы. Например: Контактные линзы и линзы для очков",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lenses_lead",
+                "label": "Вводный текст",
+                "name": "opt_lead",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Одно-два предложения под заголовком. Например: Линзы подбираем по рецепту.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 3,
+                "default_value": "",
+                "new_lines": "",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_opt_lenses_contact_title",
+                "label": "Заголовок раздела контактных линз",
+                "name": "opt_contact_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Контактные линзы. Раздел без товаров скрывается сам",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lenses_glass_title",
+                "label": "Заголовок раздела линз для очков",
+                "name": "opt_glass_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Линзы для очков. Раздел без товаров скрывается сам",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_lenses_glass_note",
+                "label": "Примечание под линзами для очков",
+                "name": "opt_glass_note",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Окончательная цена зависит от рецепта и выбранной оправы.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-linzy.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content",
+            "excerpt",
+            "discussion",
+            "comments",
+            "featured_image"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_opt_settings",
+        "title": "Оптика: настройки",
+        "fields": [
+            {
+                "key": "field_opt_tab_os_way_frame",
+                "label": "Как заказать очки",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_os_way_frame_title",
+                "label": "Заголовок",
+                "name": "os_way_frame_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Страница «Оптика» и карточки оправ. Пустой заголовок убирает блок с сайта. Например: Как заказать очки",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_way_frame",
+                "label": "Шаги",
+                "name": "os_way_frame",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Один шаг — одна строка, от 3 до 6 строк. Порядок меняется перетаскиванием.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "button_label": "Добавить шаг",
+                "max": 6,
+                "min": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_os_way_frame_step_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Мы перезвоним",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_opt_os_way_frame"
+                    },
+                    {
+                        "key": "field_opt_os_way_frame_step_text",
+                        "label": "Текст",
+                        "name": "text",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "Например: Уточним наличие и ответим на вопросы.",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "rows": 2,
+                        "default_value": "",
+                        "new_lines": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "parent_repeater": "field_opt_os_way_frame"
+                    },
+                    {
+                        "key": "field_opt_os_way_frame_step_icon",
+                        "label": "Рисунок",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "Рисунок на плашке шага",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "glasses": "очки",
+                            "phone": "телефон",
+                            "recipe": "рецепт",
+                            "lenses": "линзы",
+                            "bag": "пакет"
+                        },
+                        "default_value": "glasses",
+                        "return_format": "value",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "ui": 0,
+                        "ajax": 0,
+                        "placeholder": "",
+                        "create_options": 0,
+                        "save_options": 0,
+                        "parent_repeater": "field_opt_os_way_frame"
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_tab_os_way_lens",
+                "label": "Как заказать линзы",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_os_way_lens_title",
+                "label": "Заголовок",
+                "name": "os_way_lens_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Страница «Линзы» и карточки линз. Пустой заголовок убирает блок с сайта. Например: Как заказать линзы",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_way_lens",
+                "label": "Шаги",
+                "name": "os_way_lens",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Один шаг — одна строка, от 3 до 6 строк. Порядок меняется перетаскиванием.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "button_label": "Добавить шаг",
+                "max": 6,
+                "min": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_os_way_lens_step_title",
+                        "label": "Название",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Мы перезвоним",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_opt_os_way_lens"
+                    },
+                    {
+                        "key": "field_opt_os_way_lens_step_text",
+                        "label": "Текст",
+                        "name": "text",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "Например: Уточним наличие и ответим на вопросы.",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "rows": 2,
+                        "default_value": "",
+                        "new_lines": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "parent_repeater": "field_opt_os_way_lens"
+                    },
+                    {
+                        "key": "field_opt_os_way_lens_step_icon",
+                        "label": "Рисунок",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "Рисунок на плашке шага",
+                        "required": 0,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "glasses": "очки",
+                            "phone": "телефон",
+                            "recipe": "рецепт",
+                            "lenses": "линзы",
+                            "bag": "пакет"
+                        },
+                        "default_value": "glasses",
+                        "return_format": "value",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "ui": 0,
+                        "ajax": 0,
+                        "placeholder": "",
+                        "create_options": 0,
+                        "save_options": 0,
+                        "parent_repeater": "field_opt_os_way_lens"
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_tab_os_get",
+                "label": "Адреса и доставка",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_os_address",
+                "label": "Адреса примерки и самовывоза",
+                "name": "os_address",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Карточки товаров. Например: Мичурина, 14 и Белоглинка, Парковая, 2, корп. 3",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_delivery_short",
+                "label": "Короткий текст о доставке",
+                "name": "os_delivery_short",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Карточки товаров. Например: По Крыму, от 10 000 ₽ бесплатно",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_delivery",
+                "label": "Текст о доставке под шагами",
+                "name": "os_delivery",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "Страница «Оптика». Второй строкой здесь же можно добавить предупреждение или ссылку на правила продажи",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "default_value": "",
+                "delay": 0
+            },
+            {
+                "key": "field_opt_os_get",
+                "label": "Варианты «Как получить»",
+                "name": "os_get",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Форма заказа. «Доставка по Крыму» добавится последней сама, вводить её не нужно",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "button_label": "Добавить вариант",
+                "min": 0,
+                "max": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_opt_os_get_name",
+                        "label": "Название",
+                        "name": "name",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Например: Клиника на Мичурина, 14",
+                        "required": 1,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_opt_os_get"
+                    }
+                ]
+            },
+            {
+                "key": "field_opt_tab_os_notes",
+                "label": "Тексты под ценой",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_os_note_frame",
+                "label": "Под ценой оправы",
+                "name": "os_note_frame",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Цена за оправу. Стоимость линз рассчитаем по рецепту.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_note_contact",
+                "label": "Под ценой контактных линз",
+                "name": "os_note_contact",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Цена за упаковку.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_note_glass",
+                "label": "Под ценой линз для очков",
+                "name": "os_note_glass",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Окончательная цена зависит от рецепта и оправы.",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_tab_os_messages",
+                "label": "Сообщения формы заказа",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_os_done",
+                "label": "После отправки заявки",
+                "name": "os_done",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "Например: Заявка отправлена. Мы перезвоним в рабочее время.",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "default_value": "",
+                "delay": 0
+            },
+            {
+                "key": "field_opt_os_fail",
+                "label": "При ошибке отправки",
+                "name": "os_fail",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Не удалось отправить заявку. Позвоните нам: +7 (978) 977-03-03",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_tab_os_help",
+                "label": "Не знаете, что выбрать?",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opt_os_help_title",
+                "label": "Заголовок",
+                "name": "os_help_title",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Низ страниц «Оптика», «Оправы», «Линзы». Пустой заголовок убирает блок. Перенос строки сохраняется",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 2,
+                "default_value": "",
+                "new_lines": "",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_opt_os_help_1",
+                "label": "Первый пункт списка",
+                "name": "os_help_1",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Оставьте имя и телефон",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_help_2",
+                "label": "Второй пункт списка",
+                "name": "os_help_2",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Мы перезвоним и поможем с выбором",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_help_btn",
+                "label": "Текст кнопки",
+                "name": "os_help_btn",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Например: Перезвоните мне",
+                "required": 1,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_opt_os_help_image",
+                "label": "Изображение",
+                "name": "os_help_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Между текстом и формой. Лучше с прозрачным фоном, ширина от 440",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "id",
+                "preview_size": "medium",
+                "library": "all",
+                "mime_types": "webp, jpg, jpeg, png",
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "optika-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    }
+]
