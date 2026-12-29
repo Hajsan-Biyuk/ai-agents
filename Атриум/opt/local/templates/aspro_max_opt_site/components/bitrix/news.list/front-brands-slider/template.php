@@ -11,7 +11,8 @@
 			?>
 			<?if( is_array($arItem["PREVIEW_PICTURE"]) ){?>
 			<?
-				$preview_picture = CFile::ResizeImageGet($arItem['PREVIEW_PICTURE']['ID'], ['width'=>120, 'height'=>60], BX_RESIZE_IMAGE_PROPORTIONAL);
+				// 29.12: крупный логотип (детальная) в тройном размере — на телефоне 120×60 было мутным; на экране держит 120×60 custom.css
+				$preview_picture = CFile::ResizeImageGet($arItem['DETAIL_PICTURE']['ID'] ?? $arItem['PREVIEW_PICTURE']['ID'], ['width'=>360, 'height'=>180], BX_RESIZE_IMAGE_PROPORTIONAL);
 				if(empty($preview_picture['src'])) $arItem['PREVIEW_PICTURE']['SRC'] = '/images/no_photo.png';
 				else $arItem['PREVIEW_PICTURE']['SRC'] = $preview_picture['src'];
 			?>

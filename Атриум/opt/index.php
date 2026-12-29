@@ -108,7 +108,7 @@ $arOptCatsFilter = [];
 			"IBLOCK_TYPE" => "aspro_max_content",
 			"IBLOCK_ID" => "68",
 			"NEWS_COUNT" => "100",
-			"FIELD_CODE" => ["NAME", "PREVIEW_PICTURE"],
+			"FIELD_CODE" => ["NAME", "PREVIEW_PICTURE", "DETAIL_PICTURE"],
 			"PROPERTY_CODE" => [],
 			"SORT_BY1" => "SORT", "SORT_ORDER1" => "ASC",
 			"SORT_BY2" => "NAME", "SORT_ORDER2" => "ASC",
