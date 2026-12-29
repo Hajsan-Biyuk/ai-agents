@@ -296,6 +296,77 @@
   text-transform: uppercase;
 }
 
+/* ---------- бегущая строка: над шапкой и под первым экраном посадки ---------- */
+.rc-on .rc-tick {
+  display: flex;
+  overflow: hidden;
+  font-family: var(--rc-font);
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+.rc-on .rc-tick__g {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  min-width: 100%;
+  animation: rc-tick 70s linear infinite;
+}
+.rc-on .rc-tick:hover .rc-tick__g {
+  animation-play-state: paused;
+}
+@keyframes rc-tick {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.rc-on .rc-tick span {
+  display: flex;
+  align-items: center;
+}
+.rc-on .rc-tick span::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 32px;
+  border-radius: 50%;
+  background: var(--rc-green);
+}
+.rc-on .rc-tick--top {
+  height: 40px;
+  background: var(--rc-dark);
+  border-bottom: 1px solid var(--rc-line-beige);
+  color: var(--rc-beige);
+  font-size: 15px;
+  font-weight: 500;
+}
+/* шапка поверх баннера лежит от верха страницы — сдвигаем под строку */
+.rc-on.rc-overlay .rc-tick--top + .rc-header:not(.is-fixed) {
+  top: 40px;
+}
+.rc-on .rc-tick--sale {
+  height: 64px;
+  background: var(--rc-beige);
+  color: var(--rc-dark);
+  font-size: 22px;
+  font-weight: 700;
+}
+.rc-on .rc-tick--sale span::before {
+  width: 8px;
+  height: 8px;
+  margin: 0 40px;
+  background: #6a7f1e;
+}
+@media (max-width: 767px) {
+  .rc-on .rc-tick--top {
+    font-size: 14px;
+  }
+  .rc-on .rc-tick--sale {
+    height: 52px;
+    font-size: 18px;
+  }
+}
+
 /* ---------- шапка ---------- */
 .rc-on .rc-header {
   position: sticky;

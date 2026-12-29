@@ -446,6 +446,24 @@ function rc_card(array $it)
 <?php return ob_get_clean();
 }
 
+// Бегущая строка. Две одинаковые группы едут подряд; вслух читается только первая фраза.
+// $until — время, после которого rc.js убирает строку и из сохранённой композитом страницы.
+function rc_ticker($text, $mod, $until = 0)
+{
+    $copy = '<span aria-hidden="true">' . rc_h($text) . "</span>";
+    return '<div class="rc-tick rc-tick--' .
+        rc_h($mod) .
+        '"' .
+        ($until ? ' data-rc-until="' . (int) $until . '"' : "") .
+        '><div class="rc-tick__g"><span>' .
+        rc_h($text) .
+        "</span>" .
+        str_repeat($copy, 7) .
+        '</div><div class="rc-tick__g" aria-hidden="true">' .
+        str_repeat($copy, 8) .
+        "</div></div>\n";
+}
+
 // Заголовок секции: маленькая строка сверху + крупный заголовок.
 function rc_head($sub, $title, $tag = "h2")
 {

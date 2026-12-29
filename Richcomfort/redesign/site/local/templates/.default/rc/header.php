@@ -24,6 +24,11 @@ $rcAddr = trim(
         ),
     ),
 );
+// объявление над шапкой до 10.01.2027 18:00, потом не выводится (блок можно удалить)
+$rcTickEnd = strtotime("2027-01-10T18:00:00+03:00");
+if (time() < $rcTickEnd) {
+    echo rc_ticker("Режим работы в праздничные дни: с 11:00 до 18:00", "top", $rcTickEnd);
+}
 ?>
 <header class="rc-header" id="rc-header">
     <div class="rc-wrap rc-header__inner">

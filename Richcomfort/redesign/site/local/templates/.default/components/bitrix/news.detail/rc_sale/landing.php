@@ -193,6 +193,8 @@ $consImg = $pimg("CONS_IMG", 1600);
     </div>
 </section>
 
+<?= $one("TICKER") !== "" ? rc_ticker($one("TICKER"), "sale") : "" ?>
+
 <section class="lp-sec lp-cat" id="obrazcy"><div class="lp-w">
     <h2 class="lp-h2"><?= $t($one("CAT_TITLE")) ?></h2>
     <?php if ($one("CAT_TEXT") !== ""): ?><p class="lp-lead"><?= $t($one("CAT_TEXT")) ?></p><?php endif; ?>
@@ -215,7 +217,7 @@ $consImg = $pimg("CONS_IMG", 1600);
                 <?php if ($c["img"]): ?><img src="<?= rc_h($c["img"]) ?>" alt="<?= rc_h($alt) ?>" loading="lazy" decoding="async"><?php endif; ?>
                 <?php if ($c["pct"]): ?><span class="lp-badge">−<?= $c["pct"] ?>%</span><?php endif; ?>
                 <?php if ($one("CAT_STATUS") !== ""): ?><span class="lp-st"><span class="lp-dot"></span><?= $t($one("CAT_STATUS")) ?></span><?php endif; ?>
-                <?php if ($c["gift"] !== ""): ?><span class="lp-gtag" title="<?= rc_h($c["gift"]) ?>">Техника в подарок</span><?php endif; ?>
+                <?php if ($c["gift"] !== ""): ?><span class="lp-gtag"><?= rc_h($c["gift"]) ?></span><?php endif; ?>
             </a>
             <div class="lp-card__bd">
                 <h3 class="lp-card__t"><?php if ($one("CAT_BRAND") !== ""): ?><small><?= $t($one("CAT_BRAND")) ?></small><?php endif; ?><?= rc_h($c["title"]) ?></h3>

@@ -2,6 +2,13 @@
 (function () {
   "use strict";
 
+  // объявление с датой: срок вышел — убрать и со страницы из кеша
+  function initUntil() {
+    document.querySelectorAll("[data-rc-until]").forEach(function (el) {
+      if (Date.now() >= el.dataset.rcUntil * 1000) el.remove();
+    });
+  }
+
   function initHeader() {
     var header = document.getElementById("rc-header");
     if (!header) return;
@@ -186,6 +193,7 @@
       });
   }
   function init() {
+    initUntil();
     initHeader();
     initCart();
     initTabs();
