@@ -21,6 +21,8 @@ exec > >(tee -a "$LOG_DIR/$DATE.log") 2>&1
 . "$DIR/.env.yandex"
 # shellcheck source=/dev/null
 [ -f "$DIR/.env.telegram" ] && . "$DIR/.env.telegram" # TG_BOT_TOKEN, TG_CHAT_ID
+# shellcheck source=/dev/null
+[ -f "$DIR/.env.sheet" ] && . "$DIR/.env.sheet" # SHEET_URL
 AUTH="Authorization: OAuth $YADISK_TOKEN"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
@@ -201,4 +203,9 @@ log "Итог:"$'\n'"$summary"
 href=$(api GET /resources/upload --data-urlencode "path=$BASE/_отчёт.txt" --data-urlencode overwrite=true | jq -r .href) &&
   curl -sS --fail -o /dev/null -T - "$href" <<<"$summary"
 tg "$summary"
+# Статусы в таблице «Бекапы сайтов» (код скрипта таблицы — sheet-status.gs).
+if [ -n "${SHEET_URL:-}" ]; then
+  reply=$(curl -sSL --fail -m 90 --data-binary "$summary" -H 'Content-Type: text/plain; charset=utf-8' "$SHEET_URL")
+  if [[ $reply == ok* ]]; then log "Таблица: $reply"; else log "не удалось обновить статусы в таблице"; fi
+fi
 [ "$failed" -eq 0 ]
