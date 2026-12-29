@@ -5,21 +5,26 @@
     python3 santehcentr_sync.py                  # dry-run: только отчёт, на сайте ничего не меняется
     python3 santehcentr_sync.py --apply          # записать на сайт
     python3 santehcentr_sync.py --stock-only     # без цен (быстро, для дневных запусков)
-    python3 santehcentr_sync.py --content FILE   # «Контент» из файла (xlsx/zip) вместо скачивания из кабинета
-    python3 santehcentr_sync.py --seed FILE      # разово: старый каталог (xlsx) — его товары тоже считать товарами ЦС
+    python3 santehcentr_sync.py --content FILE   # «Контент» из файла (csv/zip/xlsx) вместо скачивания из кабинета
+    python3 santehcentr_sync.py --seed FILE      # старый каталог (xlsx); по умолчанию — все *.xlsx из data/santehcentr_api/seed/
     python3 santehcentr_sync.py --force          # пропустить защиту от массовых изменений
 
-Связка: остатки API (своя нумерация) → по точному названию → строка «Контента» из кабинета поставщика →
-«Артикул производителя» = артикул на сайте. Цена — individual_prices по «Код товара» + артикулу (розница, rrc).
+Товары ЦС на сайте = артикулы старого каталога (07.08) + уже помеченные (ATR_SUPPLIER). Остальные товары сайта,
+даже если их артикул есть в «Контенте» (другие поставщики), не трогаем.
+Связка: остатки API (своя нумерация) → по точному названию → строка «Контента» (CSV-выгрузка из кабинета;
+кого там нет — строка старого каталога) → «Артикул полный» = артикул на сайте.
+Цена — individual_prices по «Код» + артикулу (розница, rrc): у товаров старого каталога только повышаем
+(решение 29.12), у остальных ставим ровно РРЦ.
 Наличие: остаток > 0 на любом складе → «В наличии» (500), иначе 0 → «Ожидается поставка…» (сайт).
-Нет в «Контенте» → 0; нет absent_days дней подряд → снять с публикации (вернуть, если появился снова).
-Название не нашлось в API → остаток не трогаем, только в отчёт. Новые товары не создаются.
+Нет ни в «Контенте», ни в остатках API → 0; так absent_days дней подряд → снять с публикации (вернуть, если появился).
+Название не нашлось в API (а в «Контенте» есть) → остаток не трогаем, только в отчёт. Новые товары не создаются.
 Сайт: local/tools/import/sc_sync.php (тот же токен, что у receive.php).
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import fcntl
 import http.cookiejar
 import io
@@ -50,7 +55,7 @@ CABINET = "https://crimea.cs-online.su"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
 BATCH = 500
 DEFAULTS = {
-    "absent_days": 30,  # нет в «Контенте» столько дней → снять с публикации
+    "absent_days": 30,  # нет ни в «Контенте», ни в остатках API столько дней → снять с публикации
     "max_out_share": 0.3,  # доля товаров, ушедших в «нет в наличии» за раз, выше — стоп
     "max_deactivate": 200,
     "max_price_jump": 3.0,  # цена изменилась больше чем в N раз — не ставим, в отчёт
@@ -127,10 +132,11 @@ def fetch_price(sc: dict, row: dict) -> float | None:
 
 
 def download_content(sc: dict) -> Path:
-    """«Контент» из кабинета (zip с Excel) → data/santehcentr_api/content_YYYY-MM-DD.xlsx, раз в сутки."""
-    dest = WORK / f"content_{date.today():%Y-%m-%d}.xlsx"
-    if dest.is_file():
-        return dest
+    """«Контент» из кабинета (zip с CSV-выгрузкой) → data/santehcentr_api/content_YYYY-MM-DD.csv, раз в сутки."""
+    for suffix in (".csv", ".xlsx"):
+        done = WORK / f"content_{date.today():%Y-%m-%d}{suffix}"
+        if done.is_file():
+            return done
     cj = http.cookiejar.CookieJar()
     op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
     op.addheaders = [("User-Agent", UA)]
@@ -157,37 +163,80 @@ def download_content(sc: dict) -> Path:
             "вход в кабинет поставщика не удался (логин/пароль в config.yaml)"
         )
     data = op.open(f"{CABINET}/download_content.php", timeout=600).read()
-    xlsx = extract_xlsx(data)
+    body, suffix = extract_content(data)
+    dest = WORK / f"content_{date.today():%Y-%m-%d}{suffix}"
     WORK.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp")
-    tmp.write_bytes(xlsx)
+    tmp.write_bytes(body)
     tmp.rename(dest)
-    for old in sorted(WORK.glob("content_*.xlsx"))[:-5]:
-        old.unlink()
+    for pattern in ("content_*.csv", "content_*.xlsx"):
+        for old in sorted(WORK.glob(pattern))[:-5]:
+            old.unlink()
     return dest
 
 
-def extract_xlsx(data: bytes) -> bytes:
+def extract_content(data: bytes) -> tuple[bytes, str]:
+    """Архив «Контента» → (файл, суффикс). С 12.2026 это zip из CSV по разделам + «_Общий.csv» (самый большой)."""
     if not data.startswith(b"PK"):
-        raise RuntimeError("«Контент»: пришёл не архив/Excel (сессия кабинета?)")
+        raise RuntimeError("«Контент»: пришёл не архив (сессия кабинета?)")
     zf = zipfile.ZipFile(io.BytesIO(data))
     names = zf.namelist()
     if "[Content_Types].xml" in names:  # это сам xlsx, не архив
-        return data
-    members = [i for i in zf.infolist() if i.filename.lower().endswith(".xlsx")]
-    if not members:
-        raise RuntimeError(f"«Контент»: в архиве нет .xlsx ({names[:5]})")
-    best = max(members, key=lambda i: i.file_size)
-    if best.file_size > 300 * 1024 * 1024:
-        raise RuntimeError("«Контент»: файл в архиве больше 300 МБ")
-    return zf.read(best)
+        return data, ".xlsx"
+    for suffix in (".csv", ".xlsx"):
+        members = [i for i in zf.infolist() if i.filename.lower().endswith(suffix)]
+        if members:
+            best = max(members, key=lambda i: i.file_size)
+            if best.file_size > 300 * 1024 * 1024:
+                raise RuntimeError("«Контент»: файл в архиве больше 300 МБ")
+            return zf.read(best), suffix
+    raise RuntimeError(f"«Контент»: в архиве нет .csv/.xlsx ({names[:5]})")
+
+
+CSV_COLUMNS = ("Артикул полный", "Код", "NAME")
+
+
+def read_content_csv(data: bytes) -> list[dict]:
+    """CSV-выгрузка каталога поставщика (cp1251, «;»): «Артикул полный», «Код» (= «Код товара»), NAME."""
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1251")
+    csv.field_size_limit(1 << 30)  # в DETAIL_TEXT длинный HTML
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=";")
+    missing = [c for c in CSV_COLUMNS if c not in (reader.fieldnames or [])]
+    if missing:
+        raise RuntimeError(f"«Контент»: в CSV нет колонок {missing} — формат поменялся")
+    rows: list[dict] = []
+    seen: set[str] = set()
+    for r in reader:
+        raw = (r.get("Артикул полный") or r.get("Артикул краткий") or "").strip()
+        article = normalize_article(raw)
+        if not article or article in seen:
+            continue
+        seen.add(article)
+        rows.append(
+            {
+                "article": article,
+                "article_raw": raw,
+                "code": (r.get("Код") or "").strip(),
+                "name": name_key(r.get("NAME")),
+            }
+        )
+    return rows
 
 
 def read_content(path: Path) -> list[dict]:
     """Строки каталога поставщика: article (как на сайте), article_raw, code («Код товара»), name."""
+    suffix = path.suffix.lower()
+    if suffix == ".csv":
+        return read_content_csv(path.read_bytes())
     source = path
-    if zipfile.is_zipfile(path) and path.suffix.lower() != ".xlsx":
-        source = io.BytesIO(extract_xlsx(path.read_bytes()))
+    if suffix != ".xlsx" and zipfile.is_zipfile(path):
+        data, suffix = extract_content(path.read_bytes())
+        if suffix == ".csv":
+            return read_content_csv(data)
+        source = io.BytesIO(data)
     xl = pd.ExcelFile(source)
     rows: list[dict] = []
     seen: set[str] = set()
@@ -290,6 +339,32 @@ def site_apply(
 # ------------------------------------------------------------------ main
 
 
+def stock_decision(
+    row: dict | None, in_content: bool, api_by_name: dict, names: Counter
+) -> tuple[bool, bool | None]:
+    """(есть у поставщика, в наличии). None — название не связалось однозначно, остаток не трогаем.
+    «Контент» — не весь ассортимент: товар без строки там, но живой в остатках API, — есть у поставщика."""
+    totals = api_by_name.get(row["name"]) if row and row["name"] else None
+    if totals:
+        if len(totals) == 1 and names[row["name"]] == 1:
+            return True, totals[0] > 0
+        return True, None
+    return in_content, None
+
+
+def price_decision(
+    rrc: float | None, cur: float | None, old: bool, max_jump: float
+) -> tuple[float | None, str]:
+    """(цена для сайта или None, пометка в отчёт). Старый товар (каталог 07.08) — только повышаем, прочие — ровно РРЦ."""
+    if not rrc:
+        return None, ""
+    if cur and max(rrc / cur, cur / rrc) > max_jump:
+        return None, f"отличие больше чем в {max_jump:g} раза — не меняем"
+    if old and cur and rrc <= cur:
+        return None, "РРЦ не выше нашей — не снижаем"
+    return rrc, ""
+
+
 def load_state() -> dict:
     if STATE_FILE.is_file():
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
@@ -352,11 +427,17 @@ def main() -> int:
         return 2
     by_article = {r["article"]: r for r in content}
 
-    seed_articles: set[str] = set()
-    for path in args.seed:
-        seed_articles |= {r["article"] for r in read_content(path)}
-    if seed_articles:
-        log(f"старый каталог: {len(seed_articles)} артикулов")
+    # старый каталог: его товары на сайте — товары ЦС, цену им только повышаем (cron запускается без --seed)
+    seeds = args.seed or sorted((WORK / "seed").glob("*.xlsx"))
+    seed_rows: dict[str, dict] = {}
+    for path in seeds:
+        for r in read_content(path):
+            seed_rows.setdefault(r["article"], r)
+    log(
+        f"старый каталог ({', '.join(p.name for p in seeds) or 'нет'}): {len(seed_rows)} артикулов"
+    )
+    # строка товара: из свежего «Контента», а кого там нет — из старого каталога (название для остатков, код для цены)
+    rows_by_article = {**seed_rows, **by_article}
 
     # 2. Остатки API → по названию
     stock = fetch_stock(sc)
@@ -370,19 +451,10 @@ def main() -> int:
     api_by_name: dict[str, list[float]] = defaultdict(list)
     for item in stock.values():
         api_by_name[name_key(item.get("NAME"))].append(stock_total(item.get("STORES")))
-    content_names = Counter(r["name"] for r in content)
-    in_stock: dict[str, bool | None] = {}
-    for r in content:
-        totals = api_by_name.get(r["name"])
-        if content_names[r["name"]] > 1 or not totals or len(totals) > 1:
-            in_stock[r["article"]] = None  # не связали — остаток не трогаем
-        else:
-            in_stock[r["article"]] = totals[0] > 0
+    names = Counter(r["name"] for r in rows_by_article.values())
 
-    # 3. Что из этого есть на сайте
-    st = site_post(
-        config, {"action": "state", "articles": sorted(set(by_article) | seed_articles)}
-    )
+    # 3. Товары ЦС на сайте: артикулы старого каталога + помеченные (сайт отдаёт их сам)
+    st = site_post(config, {"action": "state", "articles": sorted(seed_rows)})
     site_items = st["items"]
     site_by_article: dict[str, list[dict]] = defaultdict(list)
     for it in site_items:
@@ -392,12 +464,13 @@ def main() -> int:
     # 4. Цены (по одному товару)
     prices: dict[str, float] = {}
     fetched: dict[str, float] = {}
+    price_notes: dict[str, str] = {}
     price_skipped: list[dict] = []
     if not args.stock_only:
         want = [
             a
             for a in sorted(site_by_article)
-            if a in by_article and by_article[a]["code"]
+            if a in rows_by_article and rows_by_article[a]["code"]
         ]
         if args.limit_prices:
             want = want[: args.limit_prices]
@@ -405,7 +478,7 @@ def main() -> int:
         t0 = time.time()
         for n, article in enumerate(want, 1):
             try:
-                rrc = fetch_price(sc, by_article[article])
+                rrc = fetch_price(sc, rows_by_article[article])
             except Exception as e:  # noqa: BLE001
                 errors += 1
                 rrc = None
@@ -417,12 +490,17 @@ def main() -> int:
                     (s["price"] for s in site_by_article[article] if s.get("price")),
                     None,
                 )
-                if cur and max(rrc / cur, cur / rrc) > opt["max_price_jump"]:
-                    price_skipped.append(
-                        {"article": article, "site": cur, "supplier": rrc}
-                    )
-                else:
-                    prices[article] = rrc
+                price, note = price_decision(
+                    rrc, cur, article in seed_rows, opt["max_price_jump"]
+                )
+                if price:
+                    prices[article] = price
+                elif note:
+                    price_notes[article] = note
+                    if not note.startswith("РРЦ"):
+                        price_skipped.append(
+                            {"article": article, "site": cur, "supplier": rrc}
+                        )
             if n >= 100 and errors / n > 0.2:
                 log(f"СТОП цен: {errors} ошибок из {n} — цены не меняем")
                 prices = {}
@@ -439,18 +517,21 @@ def main() -> int:
     absent_since = dict(state["absent_since"])
     deactivated = set(state["deactivated"])
     for article, rows in site_by_article.items():
-        if article in by_article:
+        present, in_stock = stock_decision(
+            rows_by_article.get(article), article in by_article, api_by_name, names
+        )
+        if present:
             absent_since.pop(article, None)
             items.append(
                 {
                     "article": article,
-                    "in_stock": in_stock.get(article),
+                    "in_stock": in_stock,
                     "price": prices.get(article),
                 }
             )
             if article in deactivated and any(r["active"] == "N" for r in rows):
                 activate.append(article)
-        else:  # был у поставщика (метка или старый каталог), в «Контенте» больше нет
+        else:  # был у поставщика (метка или старый каталог), нет ни в «Контенте», ни в остатках API
             since = absent_since.setdefault(article, today.isoformat())
             absent.append(article)
             items.append({"article": article, "in_stock": False, "price": None})
@@ -458,9 +539,8 @@ def main() -> int:
             if days >= opt["absent_days"] and any(r["active"] == "Y" for r in rows):
                 deactivate.append(article)
 
-    nomatch = [
-        a for a in site_by_article if a in by_article and in_stock.get(a) is None
-    ]
+    absent_set = set(absent)
+    nomatch = [i["article"] for i in items if i["in_stock"] is None]
     # Таблица «было → станет» по каждому товару — для заказчика (reports/*.json → Excel)
     table = []
     for it in items:
@@ -469,18 +549,19 @@ def main() -> int:
         stock_new = {True: "в наличии", False: "ожидается поставка"}.get(
             it["in_stock"], "не связали по названию — без изменений"
         )
-        note = ""
-        if a in fetched and a not in prices:
-            note = f"отличие больше чем в {opt['max_price_jump']:g} раза — не меняем"
+        if a in absent_set:
+            stock_new = "нет у поставщика — ожидается поставка"
         table.append(
             {
                 "article": a,
                 "ids": [r["id"] for r in rows],
-                "name": by_article[a]["name"] if a in by_article else "",
+                "name": rows_by_article[a]["name"] if a in rows_by_article else "",
+                "old": a in seed_rows,
                 "in_content": a in by_article,
                 "site_price": next((r["price"] for r in rows if r.get("price")), None),
                 "supplier_price": fetched.get(a),
-                "price_note": note,
+                "price_new": prices.get(a),
+                "price_note": price_notes.get(a, ""),
                 "site_qty": rows[0].get("qty"),
                 "stock_new": stock_new,
             }
@@ -492,7 +573,12 @@ def main() -> int:
         "in_stock": sum(1 for i in items if i["in_stock"] is True),
         "out_of_stock": sum(1 for i in items if i["in_stock"] is False),
         "stock_unknown_nomatch": len(nomatch),
-        "absent_from_content": len(absent),
+        "old_articles": sum(1 for a in site_by_article if a in seed_rows),
+        "not_in_content_but_in_api": sum(
+            1 for a in site_by_article if a not in by_article and a not in absent_set
+        ),
+        "absent": len(absent),
+        "price_kept_lower": sum(1 for n in price_notes.values() if n.startswith("РРЦ")),
         "deactivate": len(deactivate),
         "activate": len(activate),
         "prices": len(prices),
