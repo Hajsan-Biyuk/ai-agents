@@ -1,6 +1,11 @@
 <?php
 get_header();
 the_post();
+// Карточка v2: пока только для товара test_tovar или по адресу с ?card=v2 (для проверки на любой карточке)
+if ( ( get_post_field( 'post_name', get_the_ID() ) === 'test_tovar' || ( isset( $_GET['card'] ) && $_GET['card'] === 'v2' ) ) && file_exists( __DIR__ . '/single-product-v2.php' ) ) {
+	include __DIR__ . '/single-product-v2.php';
+	return;
+}
 global $product;
 $terms = get_the_terms($product->get_id(), 'product_cat');
 $url = ((!empty($_SERVER['HTTPS'])) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
