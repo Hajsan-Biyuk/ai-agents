@@ -38,6 +38,8 @@ export const SLOTS = {
       ['Split_Squat_with_Dumbbells', 'Сплит-присед с гантелями', 0, 'k'],
       ['Barbell_Walking_Lunge', 'Выпады со штангой в ходьбе', 1, 'bk'],
       ['Smith_Single-Leg_Split_Squat', 'Сплит-присед в Смите', 0, 'k'],
+      ['Dumbbell_Step_Ups', 'Заступы на куб с гантелями', 0, 'k'],
+      ['Front_Box_Jump', 'Прыжки на куб с весом', 1, 'kw'],
     ],
   },
   legext: {
@@ -121,6 +123,7 @@ export const SLOTS = {
       ['Close-Grip_Front_Lat_Pulldown', 'Тяга верхнего блока узким хватом', 0, ''],
       ['Chin-Up', 'Подтягивания обратным хватом', 2, 'w'],
       ['Underhand_Cable_Pulldowns', 'Тяга верхнего блока обратным хватом', 0, ''],
+      ['Leverage_High_Row', 'Тяга сверху в рычажном тренажёре', 0, ''],
     ],
   },
   hpull: {

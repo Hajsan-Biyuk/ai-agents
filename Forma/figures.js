@@ -675,6 +675,9 @@ const block = (x, w) =>
 const panel = (x, y, w, h) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#fgPad)"/>`;
 
+const box = (x1, x2, y) =>
+  `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="${FLOOR - y}" rx="3" fill="url(#fgPad)" stroke="#34312c"/>`;
+
 // ---------- Позы ----------
 
 const STAND = {
@@ -934,6 +937,43 @@ export const FIG = {
     b: { hip: [214, 180] },
     back: () => rails(203),
     front: barOnBack,
+  },
+  Dumbbell_Step_Ups: {
+    a: {
+      hip: [214, 150],
+      torso: -82,
+      neck: -84,
+      ankle: [262, 194],
+      ankle2: [200, 238],
+      knee: -1,
+      knee2: -1,
+      toe: 0,
+      toe2: 0,
+      ...HANG,
+    },
+    b: { hip: [254, 102], torso: -88, neck: -86, ankle2: [246, 194] },
+    back: (J) => box(236, 300, 200) + dbs.back(J),
+    front: dbs.front,
+  },
+  Front_Box_Jump: {
+    a: {
+      ankle: [196, 238],
+      hipA: [-0.34, -0.66],
+      torso: -58,
+      neck: -70,
+      knee: -1,
+      handS: [-0.3, 0.9],
+      elbow: 1,
+    },
+    b: {
+      ankle: [266, 192],
+      hipA: [-0.26, -0.78],
+      torso: -66,
+      neck: -74,
+      handS: [0.3, 0.7],
+    },
+    back: (J) => box(234, 300, 198) + dbs.back(J),
+    front: dbs.front,
   },
   Leg_Extensions: {
     a: LEGX,
@@ -1295,6 +1335,21 @@ export const FIG = {
     b: { handS: [0.24, 0.04], torso: -104 },
     back: (J) =>
       seat(160, 222, 198) + beam(150, 260, 12) + cable([194, 18], J.wrist),
+    front: (J) => kneePad(J) + dot(J.wrist, 4),
+  },
+  Leverage_High_Row: {
+    a: LAT,
+    b: { handS: [0.22, 0.02], torso: -106 },
+    back: (J) => {
+      const pv = [120, 104]; // ось рычага позади и выше плеч
+      const pl = add(pv, mul(unit(sub(pv, J.wrist)), 26)); // блины на заднем плече рычага
+      return (
+        rod(pv, [120, FLOOR], 7) +
+        seat(160, 222, 198) +
+        rod(pl, J.wrist, 6) +
+        plate(pl, 15)
+      );
+    },
     front: (J) => kneePad(J) + dot(J.wrist, 4),
   },
   Bent_Over_Barbell_Row: {

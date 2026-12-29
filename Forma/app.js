@@ -20,6 +20,7 @@ import {
   e1rm,
   isBar,
   isDb,
+  isPlyo,
   metrics,
   phase,
   suggest,
@@ -482,7 +483,7 @@ function card(it, i) {
   const done = sets.every((s) => s.ok);
   const w = sets[0].w ?? sg.w;
   const bar = isBar(it.id) ? S.p.bar || 20 : 0;
-  const wu = it.base && w ? warmup(w, bar) : [];
+  const wu = it.base && w && !isPlyo(it.id) ? warmup(w, bar) : [];
   const pl = bar && w > bar ? plates(w, bar) : null;
   return `<article class="ex ${done ? 'done' : ''}">
     <div class="media">${pic(it.id, 'card', it.ru)}

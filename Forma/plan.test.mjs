@@ -131,6 +131,10 @@ assert.equal(suggest([s(100, 5), s(100, 4)], it, ds, 2).w, 90); // два под
 assert.equal(suggest([s(90, 5), s(100, 4)], it, ds, 2).w, 100); // разный вес — не считаем
 assert.equal(suggest([s(100, 10)], it, ds, 4).w, 85);
 assert.deepEqual([dose(it, P, 3).sets, dose(it, P, 4).sets], [5, 3]);
+// Прыжки на куб: 3 × 4–6 (разгрузка — 2), вес не растёт даже на верхней границе.
+const jump = { ...it, id: "Front_Box_Jump" };
+assert.deepEqual([dose(jump, P, 3).sets, dose(jump, P, 3).reps, dose(jump, P, 4).sets], [3, "4–6", 2]);
+assert.equal(suggest([s(10, 6)], jump, dose(jump, P, 2), 2).w, 10);
 
 // Резервная копия: своя проходит, мусор и HTML — нет.
 const ok = {

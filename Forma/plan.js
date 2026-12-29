@@ -218,6 +218,7 @@ export function dose(it, p, week) {
     const { sets, lo, hi } = it.edit; // ручные подходы/повторы, недельная волна сохраняется
     return { sets: Math.max(1, sets + delta), reps: `${lo}–${hi}`, rest: dose({ ...it, edit: null }, p, week).rest };
   }
+  if (PLYO.has(it.id)) return { sets: ph.d < 0 ? 2 : 3, reps: '4–6', rest: 180 }; // прыжки: мало повторов, без волны
   const sets = (it.base && mass ? [3, 4, 4][p.level] : 3) + delta;
   const reps = it.base ? (mass ? (p.level && p.age < 50 ? '6–10' : '8–12') : '10–12') : mass ? '10–15' : '12–15';
   const rest = it.base ? 180 : 120; // база — 3 мин, изоляция — 2 мин
@@ -233,7 +234,13 @@ const work = (e) => e?.sets.filter((s) => s?.ok && s.w > 0) || [];
 export function suggest(prevs, it, ds, week) {
   if (it.slot === 'cardio') return { w: null, text: 'Пульс 120–140: говорить можешь, петь уже нет' };
   const done = work(prevs.at(-1));
-  if (!done.length) return { w: null, text: 'Подбери вес: последние 2 повтора с усилием, техника чистая' };
+  if (!done.length)
+    return {
+      w: null,
+      text: PLYO.has(it.id)
+        ? 'Начни с лёгкого веса: гантели 2–5 кг или жилет'
+        : 'Подбери вес: последние 2 повтора с усилием, техника чистая',
+    };
   const w = Math.max(...done.map((s) => s.w));
   const [low, top] = ds.reps.split('–').map((x) => parseInt(x, 10));
   const miss = (e) => work(e).some((s) => s.w === w && s.r < low);
@@ -241,6 +248,7 @@ export function suggest(prevs, it, ds, week) {
     const x = half(w * 0.85);
     return { w: x, text: `Разгрузка: ${x} кг, без отказа` };
   }
+  if (PLYO.has(it.id)) return { w, text: `Держи ${w} кг: в прыжках важны скорость и мягкое приземление, вес не прибавляем` };
   if (done.filter((s) => s.w === w).every((s) => s.r >= top)) {
     const x = w + (it.base ? (it.lower ? 5 : 2.5) : 1);
     return { w: x, text: `В прошлый раз ${w} кг × ${top}. Прибавляем: ${x} кг` };
@@ -381,6 +389,7 @@ const DB = new Set([
   'Arnold_Dumbbell_Press',
   'Dumbbell_Flyes',
   'Incline_Dumbbell_Flyes',
+  'Dumbbell_Step_Ups',
   'One-Arm_Dumbbell_Row',
   'Side_Lateral_Raise',
   'One-Arm_Incline_Lateral_Raise',
@@ -390,6 +399,9 @@ const DB = new Set([
   'Seated_Triceps_Press',
 ]);
 export const isDb = (id) => DB.has(id);
+// Прыжковые упражнения с весом: 4–6 повторов, без разминки и автоприбавки веса.
+const PLYO = new Set(['Front_Box_Jump']);
+export const isPlyo = (id) => PLYO.has(id);
 
 export const e1rm = (w, r) => Math.round(w * (1 + r / 30) * 10) / 10; // формула Эпли
 
