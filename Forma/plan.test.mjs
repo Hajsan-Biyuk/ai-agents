@@ -18,6 +18,7 @@ import {
   plates,
   suggest,
   validBackup,
+  validMoves,
   validProfile,
   warmup,
 } from "./plan.js";
@@ -149,6 +150,10 @@ assert.ok(
   }),
 );
 assert.ok(!validBackup({ ...ok, swaps: null }));
+// переносы тренировок
+assert.ok(validMoves({ "3-2": 1 }) && validBackup({ ...ok, moves: { "3-2": 1 } }));
+for (const bad of [{ "3-2": 7 }, { "3-2": "1" }, { x: 1 }, [1], null])
+  assert.ok(!validBackup({ ...ok, moves: bad }), JSON.stringify(bad));
 assert.ok(
   !validBackup({
     ...ok,

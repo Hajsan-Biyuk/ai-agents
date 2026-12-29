@@ -220,10 +220,12 @@ function open() {
 }
 
 // пропущенная тренировка не сгорает: открываем первую несделанную на этой неделе
+const wdOf = (d) => S.moves?.[`${week}-${d}`] ?? plan[d].wd; // день недели с учётом переноса
 function pickDay() {
-  const i = plan.findIndex((_, d) => progress(d) < 1);
-  const c = plan.findIndex((d) => d.wd >= todayWd());
-  day = i >= 0 ? i : c < 0 ? 0 : c;
+  const byDay = plan.map((_, d) => d).sort((a, b) => wdOf(a) - wdOf(b));
+  const i = byDay.find((d) => progress(d) < 1);
+  const c = byDay.find((d) => wdOf(d) >= todayWd());
+  day = i ?? c ?? 0;
 }
 
 const entry = (id) => S.log[id]?.find((e) => e.wk === week && e.d === day);
@@ -333,6 +335,7 @@ function finish() {
   S.p = p;
   S.swaps = {}; // индексы дней меняются вместе с анкетой
   S.mods = {};
+  delete S.moves; // дни недели могли поменяться
   delete S.run;
   if (!S.start) {
     const d = new Date();
@@ -370,7 +373,7 @@ function planView() {
   const pr = progress(day);
   const now = week === curWeek();
   const monday = S.start + (week - 1) * WEEK;
-  const byWd = Object.fromEntries(plan.map((x, i) => [x.wd, i]));
+  const byWd = Object.fromEntries(plan.map((_, i) => [wdOf(i), i]));
   return `<main class="wrap">
     <header class="top"><div class="logo">FORMA<i>.</i></div>
       <button class="iconbtn" data-act="edit" aria-label="Анкета и настройки">${ICON.user}</button></header>
@@ -395,7 +398,7 @@ function planView() {
     <section class="today">
       <div class="today-top">
         <div>
-          <p class="eyebrow">${d.day}${now && d.wd === todayWd() ? ' · сегодня' : ''} · тренировка ${day + 1} из ${plan.length}</p>
+          <p class="eyebrow">${WD[wdOf(day)]}${now && wdOf(day) === todayWd() ? ' · сегодня' : ''} · тренировка ${day + 1} из ${plan.length}</p>
           <h2>${d.title}</h2>
           <p class="today-meta">${d.items.length} упражнений · ~${Math.round(mins / 5) * 5} мин</p>
         </div>
@@ -404,6 +407,10 @@ function planView() {
       <button class="cta start" data-act="start">${
         S.run ? `Продолжить · <span data-clock>${clock()}</span>` : 'Начать тренировку'
       }</button>
+      <label class="move"><span>Перенести</span><select data-move aria-label="Перенести тренировку на другой день этой недели">${WD.map(
+        (w, j) =>
+          `<option value="${j}" ${j === wdOf(day) ? 'selected' : ''} ${byWd[j] !== undefined && byWd[j] !== day ? 'disabled' : ''}>${w}, ${new Date(monday + j * 864e5).getDate()}</option>`,
+      ).join('')}</select></label>
       <button class="link" data-act="edit-split">Настроить группы мышц по дням</button>
     </section>
 
@@ -1109,6 +1116,13 @@ app.addEventListener('change', async (e) => {
     if (!confirm('Заменить текущие данные данными из файла?')) return;
     localStorage.setItem(KEY, JSON.stringify(b));
     return location.reload();
+  }
+  if (t.matches('[data-move]')) {
+    const k = `${week}-${day}`;
+    S.moves = { ...S.moves, [k]: +t.value };
+    if (+t.value === plan[day].wd) delete S.moves[k]; // вернули на свой день
+    save();
+    return render();
   }
   if (!t.dataset.f) return;
   const s = (entryFor(item(t.dataset.k).id).sets[+t.dataset.i] ||= {});

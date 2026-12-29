@@ -1996,6 +1996,26 @@ body::after {
   margin-top: 18px;
 }
 
+.today .move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--mu);
+  font-size: 14px;
+}
+
+.today .move select {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--s2);
+  color: var(--tx);
+  font: inherit;
+  font-size: 16px; /* меньше 16px — iOS приближает страницу при выборе */
+}
+
 .today .link {
   display: block;
   margin: 10px auto 0;

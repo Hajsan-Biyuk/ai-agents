@@ -331,6 +331,13 @@ export const validMods = (m) =>
           num(e.hi, e.lo, 60),
       )));
 
+// Переносы тренировок: { 'неделя-номер тренировки': день недели 0–6 }.
+export const validMoves = (m) =>
+  !!m &&
+  typeof m === 'object' &&
+  !Array.isArray(m) &&
+  Object.entries(m).every(([k, v]) => /^\d+-\d$/.test(k) && Number.isInteger(v) && v >= 0 && v <= 6);
+
 export const validBackup = (b) =>
   !!b &&
   validProfile(b.p) &&
@@ -344,6 +351,7 @@ export const validBackup = (b) =>
   (b.body === undefined || (Array.isArray(b.body) && b.body.every(okBody))) &&
   (b.sessions === undefined || (Array.isArray(b.sessions) && b.sessions.every(okSession))) &&
   (b.mods === undefined || validMods(b.mods)) &&
+  (b.moves === undefined || validMoves(b.moves)) &&
   (b.run === undefined || (okEntry({ ...b.run, sets: [] }) && num(b.run.start, 0, 1e14)));
 
 // Штанга с олимпийским грифом 20 кг — для калькулятора блинов и разминки «пустой гриф».
