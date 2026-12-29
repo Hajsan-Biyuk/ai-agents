@@ -15,7 +15,7 @@
 кого там нет — строка старого каталога) → «Артикул полный» = артикул на сайте.
 Цена — individual_prices по «Код» + артикулу (розница, rrc): у товаров старого каталога только повышаем
 (решение 29.12), у остальных ставим ровно РРЦ.
-Наличие: остаток > 0 на любом складе → «В наличии» (500), иначе 0 → «Ожидается поставка…» (сайт).
+Наличие: остаток > 0 на любом складе → «В наличии» (500), иначе 0 → «Уточните у менеджера», цена скрыта (сайт).
 Нет ни в «Контенте», ни в остатках API → 0; так absent_days дней подряд → снять с публикации (вернуть, если появился).
 Название не нашлось в API (а в «Контенте» есть) → остаток не трогаем, только в отчёт. Новые товары не создаются.
 Сайт: local/tools/import/sc_sync.php (тот же токен, что у receive.php).
@@ -546,11 +546,11 @@ def main() -> int:
     for it in items:
         a = it["article"]
         rows = site_by_article[a]
-        stock_new = {True: "в наличии", False: "ожидается поставка"}.get(
+        stock_new = {True: "в наличии", False: "уточните у менеджера"}.get(
             it["in_stock"], "не связали по названию — без изменений"
         )
         if a in absent_set:
-            stock_new = "нет у поставщика — ожидается поставка"
+            stock_new = "нет у поставщика — уточните у менеджера"
         table.append(
             {
                 "article": a,
@@ -588,7 +588,7 @@ def main() -> int:
     # 6. Сначала всегда dry-run на сайте — он считает, что реально поменяется
     dry = site_apply(config, items, deactivate, activate, dry_run=True)
     log(
-        "сайт (проверка): помечено {marked}, в наличие {to_in_stock}, в «ожидается» {to_out_of_stock}, "
+        "сайт (проверка): помечено {marked}, в наличие {to_in_stock}, в «уточните» {to_out_of_stock}, "
         "остаток → 500 {qty_normalized}, цен {price_changed}, снять {deactivated}, вернуть {activated}, "
         "не найдено {not_found}, ошибок {e}".format(
             e=len(dry.get("errors", [])),
@@ -635,7 +635,7 @@ def main() -> int:
     if not args.force:
         if dry.get("to_out_of_stock", 0) > base * opt["max_out_share"]:
             log(
-                f"СТОП: в «ожидается» уходят {dry['to_out_of_stock']} из {base} — проверить, запуск с --force"
+                f"СТОП: в «уточните у менеджера» уходят {dry['to_out_of_stock']} из {base} — проверить, запуск с --force"
             )
             return 3
         if len(deactivate) > opt["max_deactivate"]:
@@ -646,7 +646,7 @@ def main() -> int:
 
     res = site_apply(config, items, deactivate, activate, dry_run=False)
     log(
-        "ЗАПИСАНО: изменено {changed}, цен {price_changed}, в наличие {to_in_stock}, в «ожидается» {to_out_of_stock}, "
+        "ЗАПИСАНО: изменено {changed}, цен {price_changed}, в наличие {to_in_stock}, в «уточните» {to_out_of_stock}, "
         "снято {deactivated}, возвращено {activated}, ошибок {e}".format(
             e=len(res.get("errors", [])),
             **{
