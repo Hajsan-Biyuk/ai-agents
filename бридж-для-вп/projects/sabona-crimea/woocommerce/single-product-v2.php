@@ -581,7 +581,7 @@ $sbc_order_title = esc_attr( get_the_title() );
 				<div class="tv-ship">
 					<div class="tv-ship-row"><i class="fas fa-truck"></i><div><b>Бесплатная доставка</b>по Крыму от 3&nbsp;000&nbsp;₽, по новым территориям от 20&nbsp;000&nbsp;₽</div></div>
 					<div class="tv-ship-row"><i class="fas fa-warehouse"></i><div><b>Склад в Симферополе</b>ул. Объездная, 4. Заказы принимаем пн–пт, 8:00–17:00</div></div>
-					<div class="tv-ship-row"><i class="fas fa-credit-card"></i><div><b>Оплата</b>наличными со скидкой 5%, безналично с НДС или без</div></div>
+					<div class="tv-ship-row"><i class="fas fa-credit-card"></i><div><b>Оплата</b>безналично с НДС или без</div></div>
 				</div>
 			</aside>
 
@@ -650,7 +650,6 @@ $sbc_order_title = esc_attr( get_the_title() );
 				<div>
 					<h3>Оплата</h3>
 					<ul class="tv-list">
-						<li>Наличными — скидка 5%.</li>
 						<li>Безналичный расчёт с НДС или без НДС.</li>
 					</ul>
 				</div>

@@ -355,7 +355,6 @@ if ( class_exists( 'Advanced_Reviews_Database' ) ) {
 									по Крыму — от 3 000 ₽<br>
 									Новые территории — от 20 000 ₽</p>
 								<p><strong>Оплата:</strong><br>
-									Наличными (−5% скидка)<br>
 									Безналично с НДС / без НДС
 								</p>
 							</div>
