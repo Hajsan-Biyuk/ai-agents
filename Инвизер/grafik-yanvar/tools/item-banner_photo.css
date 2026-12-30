@@ -1,0 +1,98 @@
+/*start item-banner_photo: слайд главной, где заполнен только «Фон»*/
+.item-banner_photo {
+  background: #fdf8f2;
+}
+.item-banner.item-banner_photo .title-section {
+  max-width: 620px;
+  margin-bottom: 28px;
+  line-height: 1.08;
+}
+.item-banner.item-banner_photo .title-section span {
+  font-size: 50px;
+}
+.item-banner.item-banner_photo .title-middle {
+  margin-bottom: 40px;
+  font-size: 24px;
+  line-height: 1.55;
+}
+.item-banner_photo .title-middle b {
+  font-weight: 700;
+  color: #00559f;
+}
+.slider-banner:has(.slick-current .item-banner_photo)
+  .slick-dots
+  li:not(.slick-active)
+  button {
+  background: #79afdc;
+}
+@media only screen and (max-width: 1600px) {
+  .item-banner.item-banner_photo .title-section {
+    margin-bottom: 22px;
+  }
+  .item-banner.item-banner_photo .title-section span {
+    font-size: 40px;
+  }
+  .item-banner.item-banner_photo .title-middle {
+    margin-bottom: 30px;
+    font-size: 20px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .item-banner.item-banner_photo .title-section span {
+    font-size: 32px;
+  }
+  .item-banner.item-banner_photo .title-middle {
+    margin-bottom: 24px;
+    font-size: 17px;
+  }
+}
+@media only screen and (max-width: 992px) {
+  .item-banner.item-banner_photo .title-section {
+    margin-bottom: 10px;
+  }
+  .item-banner.item-banner_photo .title-section span {
+    font-size: 26px;
+  }
+  .item-banner.item-banner_photo .title-middle {
+    margin-bottom: 16px;
+    font-size: 16px;
+    background: none;
+  }
+  .item-banner_photo .item-banner__back img {
+    object-position: 45% 50%;
+  }
+}
+/* телефон: текст сверху на светлом фоне, дети снизу справа */
+@media only screen and (max-width: 767px) {
+  .item-banner.item-banner_photo {
+    padding-top: 20px;
+  }
+  .item-banner.item-banner_photo .title-section span {
+    font-size: 24px;
+  }
+  .item-banner.item-banner_photo .title-middle {
+    margin-bottom: 12px;
+    padding-right: 0;
+    font-size: clamp(13px, 4.1vw, 15px);
+    line-height: 1.45;
+  }
+  .item-banner_photo .btn-main {
+    height: 46px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+  .item-banner_photo .item-banner__back {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(100%, 380px);
+    height: 190px;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%);
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .item-banner_photo .item-banner__back img {
+    object-position: 47% 50%;
+  }
+}
+/*end item-banner_photo*/
